@@ -1,0 +1,5 @@
+# build output
+/result
+result-*
+# internal QA / review notes — never deploy
+/.review/

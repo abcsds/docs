@@ -1,0 +1,204 @@
+# docs.albertobarradas.com — gallery data model.
+# Hand-edit this file; `generate.py` turns it into index.html. Adding a project =
+# one [[project]] block. Adding a hosted knowledge base = drop a folder in kbs/ and
+# add one [[kb]] block whose `slug` matches the folder name.
+
+[site]
+title   = "Alberto Barradas — Projects & Docs"
+tagline = "Public-facing projects, tools, and scientific knowledge bases."
+author  = "Alberto Barradas"
+domain  = "docs.albertobarradas.com"
+home    = "https://albertobarradas.com"
+github  = "https://github.com/abcsds"
+
+# Section order + display labels. Any project/kb whose `section` isn't listed here is dropped.
+[sections]
+order = ["showcase", "creative", "science", "knowledge_bases", "archive"]
+[sections.labels]
+showcase        = "Showcase"
+creative        = "Creative & hobby"
+science         = "Science toolchain"
+knowledge_bases = "Knowledge bases"
+archive         = "Archive"
+[sections.blurbs]
+showcase        = "Polished, most-used projects."
+creative        = "Generative art, geometry, and things I make for fun."
+science         = "Psychophysiology, BCI, and Lab-Streaming-Layer tooling."
+knowledge_bases = "Long-form scientific documentation, hosted here."
+archive         = "Older or one-off projects, kept for the record."
+
+# ─────────────────────────── Showcase ───────────────────────────
+[[project]]
+section = "showcase"
+title   = "Koram"
+blurb   = "Interactive face co-occurrence graph for Immich — self-hosted, force-directed, exportable."
+url     = "https://abcsds.github.io/Koram/"
+repo    = "abcsds/Koram"
+tags    = ["Rust", "graph-viz", "self-hosted"]
+
+[[project]]
+section = "showcase"
+title   = "N-back"
+blurb   = "The classic n-back working-memory task, implemented in PsychoPy."
+url     = "https://abcsds.github.io/Nback/"
+repo    = "abcsds/Nback"
+tags    = ["PsychoPy", "cognition"]
+
+[[project]]
+section = "showcase"
+title   = "RRStreamer"
+blurb   = "Android client streaming BLE heart-rate (HR + R-R intervals) to Lab Streaming Layer."
+url     = "https://abcsds.github.io/RRStreamer/"
+repo    = "abcsds/RRStreamer"
+tags    = ["Kotlin", "Android", "LSL", "HRV"]
+
+[[project]]
+section = "showcase"
+title   = "HRBand-LSL"
+blurb   = "Connect BLE heart-rate bands to Lab Streaming Layer, in Rust."
+url     = "https://abcsds.github.io/HRBand-LSL/"
+repo    = "abcsds/HRBand-LSL"
+tags    = ["Rust", "BLE", "LSL"]
+
+[[project]]
+section = "showcase"
+title   = "WorldTime"
+blurb   = "A terminal utility for viewing world time across multiple timezones."
+url     = "https://abcsds.github.io/WorldTime/"
+repo    = "abcsds/WorldTime"
+tags    = ["Rust", "TUI"]
+
+# ─────────────────────────── Creative & hobby ───────────────────────────
+[[project]]
+section = "creative"
+title   = "Radial Automata"
+blurb   = "Elementary cellular automata rendered as concentric rings — patterns that double as charts for crocheting in the round."
+url     = "https://abcsds.github.io/RadialAutomata/"
+repo    = "abcsds/RadialAutomata"
+tags    = ["generative", "crochet", "JavaScript"]
+featured = true
+
+[[project]]
+section = "creative"
+title   = "Pulsar Map"
+blurb   = "My fork of the Voyager/Pioneer-style interstellar pulsar-map generator (Joy-Division aesthetic)."
+url     = "https://abcsds.github.io/pulsarMap/"
+repo    = "abcsds/pulsarMap"
+tags    = ["generative", "fork", "SVG"]
+featured = true
+note    = "Live render needs GitHub Pages enabled on the fork at go-live."
+
+[[project]]
+section = "creative"
+title   = "SkinsGAN"
+blurb   = "WGAN-GP that generates Minecraft skins."
+url     = "https://github.com/abcsds/SkinsGAN"
+repo    = "abcsds/SkinsGAN"
+tags    = ["ML", "GAN", "generative"]
+
+[[project]]
+section = "creative"
+title   = "SkinsVAE"
+blurb   = "A generative β-VAE for Minecraft skins."
+url     = "https://github.com/abcsds/SkinsVAE"
+repo    = "abcsds/SkinsVAE"
+tags    = ["ML", "VAE", "generative"]
+
+[[project]]
+section = "archive"
+title   = "Icosahedron"
+blurb   = "A small geometric web project."
+url     = "http://icosahedron.xyz/"
+repo    = "abcsds/Icosahedron"
+tags    = ["archived", "geometry", "web"]
+
+[[project]]
+section = "creative"
+title   = "Terpsichore"
+blurb   = "A digital art project."
+url     = "https://github.com/abcsds/Terpsichore"
+repo    = "abcsds/Terpsichore"
+tags    = ["digital-art"]
+
+[[project]]
+section = "creative"
+title   = "UAI"
+blurb   = "An artificial whistled language."
+url     = "https://github.com/abcsds/UAI"
+repo    = "abcsds/UAI"
+tags    = ["linguistics", "conlang"]
+
+# ─────────────────────────── Science toolchain ───────────────────────────
+[[project]]
+section = "science"
+title   = "OnlineBCI"
+blurb   = "An online 2-class brain-computer interface using motor imagery of right hand and feet."
+url     = "https://github.com/abcsds/OnlineBCI/tree/HEAD/docs"
+repo    = "abcsds/OnlineBCI"
+tags    = ["Julia", "BCI", "EEG"]
+
+[[project]]
+section = "science"
+title   = "AssettoCorsaLSL"
+blurb   = "Streaming Assetto Corsa car state over Lab-Streaming-Layer streams."
+url     = "https://github.com/abcsds/AssettoCorsaLSL/tree/HEAD/docs"
+repo    = "abcsds/AssettoCorsaLSL"
+tags    = ["Python", "LSL", "sim-racing"]
+
+[[project]]
+section = "science"
+title   = "Psychopy-NixOS"
+blurb   = "A reliable, nix-managed PsychoPy launcher for any NixOS host."
+url     = "https://abcsds.github.io/Psychopy-NixOS/"
+repo    = "abcsds/Psychopy-NixOS"
+tags    = ["Nix", "PsychoPy"]
+
+[[project]]
+section = "science"
+title   = "ANT"
+blurb   = "The Attention Network Task in PsychoPy."
+url     = "https://abcsds.github.io/ANT/"
+repo    = "abcsds/ANT"
+tags    = ["PsychoPy", "attention"]
+
+[[project]]
+section = "science"
+title   = "VizHRV"
+blurb   = "Visualize HRV variables from an LSL stream of R-R intervals using GLMakie in Julia."
+url     = "https://github.com/abcsds/VizHRV"
+repo    = "abcsds/VizHRV"
+tags    = ["Julia", "HRV", "LSL"]
+
+# ─────────────────────────── Knowledge bases (hosted here) ───────────────────────────
+[[kb]]
+section = "knowledge_bases"
+title   = "HRV in Cognitive Science"
+blurb   = "A knowledge base on heart-rate variability in cognitive modeling and the cognitive sciences."
+slug    = "hrv-cogsci-kb"
+kind    = "Research knowledge base"
+tags    = ["HRV", "cognition", "review"]
+
+# ─────────────────────────── Archive ───────────────────────────
+[[project]]
+section = "archive"
+title   = "Mercutio"
+blurb   = "Twitter emotion sonification (archived)."
+url     = "https://github.com/abcsds/Mercutio"
+repo    = "abcsds/Mercutio"
+tags    = ["archived", "sonification"]
+
+[[project]]
+section = "archive"
+title   = "EmotionInText"
+blurb   = "Talk on text emotional analysis."
+url     = "https://github.com/abcsds/EmotionInText"
+repo    = "abcsds/EmotionInText"
+tags    = ["NLP", "talk"]
+
+[[project]]
+section = "archive"
+title   = "VAEs in CogSci"
+blurb   = "Material for a talk on variational autoencoders in cognitive science."
+url     = "https://github.com/abcsds/VAEs-in-CogSci"
+repo    = "abcsds/VAEs-in-CogSci"
+tags    = ["ML", "talk"]

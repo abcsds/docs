@@ -1,0 +1,288 @@
+[
+  {
+    "cite_key": "baig2025arrhythmiavision",
+    "title": "ArrhythmiaVision: Resource-Conscious Deep Learning Models with Visual Explanations for ECG Arrhythmia Classification",
+    "authors": "Zuraiz Baig, Sidra Nasir, Rizwan Ahmed Khan, Muhammad Zeeshan Ul Haque",
+    "authors_list": [
+      "Zuraiz Baig",
+      "Sidra Nasir",
+      "Rizwan Ahmed Khan",
+      "Muhammad Zeeshan Ul Haque"
+    ],
+    "first_surname": "Baig",
+    "year": "2025",
+    "venue": "arXiv preprint arXiv:2505.03787",
+    "doi": "",
+    "arxiv_id": "2505.03787",
+    "url": "https://arxiv.org/abs/2505.03787",
+    "abstract": "Cardiac arrhythmias are a leading cause of life-threatening cardiac events, highlighting the urgent need for accurate and timely detection. Electrocardiography (ECG) remains the clinical gold standard for arrhythmia diagnosis; however, manual interpretation is time-consuming, dependent on clinical expertise, and prone to human error. Although deep learning has advanced automated ECG analysis, many existing models abstract away the signal's intrinsic temporal and morphological features, lack interpretability, and are computationally intensive-hindering their deployment on resource-constrained platforms. In this work, we propose two novel lightweight 1D convolutional neural networks, ArrhythmiNet V1 and V2, optimized for efficient, real-time arrhythmia classification on edge devices. Inspire...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "bose2026meditation",
+    "title": "Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems",
+    "authors": "Joy Bose",
+    "authors_list": [
+      "Joy Bose"
+    ],
+    "first_surname": "Bose",
+    "year": "2026",
+    "venue": "arXiv preprint arXiv:2605.28223",
+    "doi": "",
+    "arxiv_id": "2605.28223",
+    "url": "https://arxiv.org/abs/2605.28223",
+    "abstract": "Consumer EEG headbands, HRV biofeedback devices, and closed-loop neurostimulation systems share a fundamental design flaw: they reward measurable proxy signals rather than the outcomes they claim to produce. When a user optimises for calm EEG, HRV coherence, or breathing resonance, their brain learns to produce those signals through whatever strategy is most efficient, including strategies unrelated to the intended benefit. We formalise this as reward misspecification: the policy maximising proxy reward R_proxy is not the policy maximising true intended outcome V_target. This produces three failure modes: proxy mismatch, strategy shortcutting, and transfer failure. We review how existing devices including Muse, HeartMath, Unyte IOM2, and clinical neurofeedback systems instantiate these fai...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "calvetti2021mining",
+    "title": "Mining the Mind: Linear Discriminant Analysis of MEG source reconstruction time series supports dynamic changes in deep brain regions during meditation sessions",
+    "authors": "D. Calvetti, B. Johnson, A. Pascarella, F. Pitolli, E. Somersalo, B. Vantaggi",
+    "authors_list": [
+      "D. Calvetti",
+      "B. Johnson",
+      "A. Pascarella",
+      "F. Pitolli",
+      "E. Somersalo",
+      "B. Vantaggi"
+    ],
+    "first_surname": "Calvetti",
+    "year": "2021",
+    "venue": "arXiv preprint arXiv:2101.12559",
+    "doi": "10.1007/s10548-021-00874-w",
+    "arxiv_id": "2101.12559",
+    "url": "https://arxiv.org/abs/2101.12559",
+    "abstract": "Meditation practices have been claimed to have a positive effect on the regulation of mood and emotion for quite some time by practitioners, and in recent times there has been a sustained effort to provide a more precise description of the changes induced by meditation on human brain. Longitudinal studies have reported morphological changes in cortical thickness and volume in selected brain regions due to meditation practice, which is interpreted as evidence for effectiveness of it beyond the subjective self reporting. Evidence based on real time monitoring of meditating brain by functional imaging modalities such as MEG or EEG remains a challenge. In this article we consider MEG data collected during meditation sessions of experienced Buddhist monks practicing focused attention (Samatha) ...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "cobb2025beyond",
+    "title": "Beyond Cortisol! Physiological Indicators of Welfare for Dogs: Deficits, Misunderstandings and Opportunities",
+    "authors": "ML Cobb, AG Jimenez, NA Dreschel",
+    "authors_list": [
+      "ML Cobb",
+      "AG Jimenez",
+      "NA Dreschel"
+    ],
+    "first_surname": "Cobb",
+    "year": "2025",
+    "venue": "arXiv preprint arXiv:2502.11384",
+    "doi": "10.1080/10888705.2025.2572616",
+    "arxiv_id": "2502.11384",
+    "url": "https://arxiv.org/abs/2502.11384",
+    "abstract": "This paper aims to initiate new conversations about the use of physiological indicators when assessing the welfare of dogs. There are significant concerns about construct validity - whether the measures used accurately reflect welfare. The goal is to provide recommendations for future inquiry and encourage debate. We acknowledge that the scientific understanding of animal welfare has evolved and bring attention to the shortcomings of commonly used biomarkers like cortisol. These indicators are frequently used in isolation and with limited salient dog descriptors, so fail to reflect the canine experience adequately. Using a systems approach, we explore various physiological systems and alternative indicators, such as heart rate variability and oxidative stress, to address this limitation. I...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "cukic2021heart",
+    "title": "When heart beats differently in depression: a review of HRV measures",
+    "authors": "Milena Čukić, Danka Savić, Julia Sidorova",
+    "authors_list": [
+      "Milena Čukić",
+      "Danka Savić",
+      "Julia Sidorova"
+    ],
+    "first_surname": "Čukić",
+    "year": "2021",
+    "venue": "arXiv preprint arXiv:2110.08621",
+    "doi": "",
+    "arxiv_id": "2110.08621",
+    "url": "https://arxiv.org/abs/2110.08621",
+    "abstract": "Background and Objective: The connection between depression and autonomous nervous system (ANS) is well documented in scientific literature. Heart rate variability (HRV) is a rich source of information for studying the dynamics of this relation. Disturbed heart dynamics in depression seriously increases mortality risk. Technical sciences help improve early detection and monitoring and offer more accurate management of treatment. Based on advances in computational power, information theory, complex systems dynamics, and nonlinear analysis applied to physiological complexity, we can now turn to novel biomarkers extracted from electrophysiological signals. This work is a cross-sectional analysis with methodological commentary of application of nonlinear measures of HRV related to depression.",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "kang2020interoception",
+    "title": "Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial",
+    "authors": "Seung Suk Kang, Ph. D., Scott R. Sponheim, Ph. D., Kelvin O. Lim, M. D",
+    "authors_list": [
+      "Seung Suk Kang",
+      "Ph. D.",
+      "Scott R. Sponheim",
+      "Ph. D.",
+      "Kelvin O. Lim",
+      "M. D"
+    ],
+    "first_surname": "Kang",
+    "year": "2020",
+    "venue": "arXiv preprint arXiv:2010.06078",
+    "doi": "",
+    "arxiv_id": "2010.06078",
+    "url": "https://arxiv.org/abs/2010.06078",
+    "abstract": "Mindfulness-based interventions have proven its efficacy in treating post-traumatic stress disorder (PTSD), but the underlying neurobiological mechanism is unknown. To determine the neurobiological mechanism of action of mindfulness-based stress reduction (MBSR) treating PTSD, we conducted a randomized clinical trial (RCT) in which 98 veterans with PTSD were randomly assigned to receive MBSR therapy (n = 47) or present-centered group therapy (PCGT; n = 51; an active-control condition). Pre- and post-intervention measures of PTSD symptom severity (PTSD Checklist) and brain activity measures of electroencephalography (EEG) were assessed, including spectral power of spontaneous neural oscillatory activities during resting and meditation periods, time-frequency (TF) power of cognitive task-rel...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "keskin2026fast",
+    "title": "The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff",
+    "authors": "Esila Keskin",
+    "authors_list": [
+      "Esila Keskin"
+    ],
+    "first_surname": "Keskin",
+    "year": "2026",
+    "venue": "arXiv preprint arXiv:2604.09229",
+    "doi": "",
+    "arxiv_id": "2604.09229",
+    "url": "https://arxiv.org/abs/2604.09229",
+    "abstract": "Von Economo neurons (VENs) are large bipolar projection neurons found exclusively in the anterior cingulate cortex (ACC) and frontal insula of species with complex social cognition, including humans, great apes, and cetaceans. Their selective depletion in frontotemporal dementia (FTD) and altered development in autism implicate them in rapid social decision-making, yet no computational model of VEN function has previously existed. We introduce the Fast Lane Hypothesis: VENs implement a biological speed-accuracy tradeoff (SAT) by providing a sparse, fast projection pathway that enables rapid social decisions at the cost of deliberate processing accuracy. We model VENs as fast leaky integrate-and-fire (LIF) neurons with membrane time constant 5 ms and sparse dendritic fan-in of eight afferen...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "kosch2020workloadaware",
+    "title": "Workload-Aware Systems and Interfaces for Cognitive Augmentation",
+    "authors": "Thomas Kosch",
+    "authors_list": [
+      "Thomas Kosch"
+    ],
+    "first_surname": "Kosch",
+    "year": "2020",
+    "venue": "arXiv preprint arXiv:2010.07703",
+    "doi": "",
+    "arxiv_id": "2010.07703",
+    "url": "https://arxiv.org/abs/2010.07703",
+    "abstract": "In today's society, our cognition is constantly influenced by information intake, attention switching, and task interruptions. This increases the difficulty of a given task, adding to the existing workload and leading to compromised cognitive performances. The human body expresses the use of cognitive resources through physiological responses when confronted with a plethora of cognitive workload. This temporarily mobilizes additional resources to deal with the workload at the cost of accelerated mental exhaustion. We predict that recent developments in physiological sensing will increasingly create user interfaces that are aware of the user's cognitive capacities, hence able to intervene when high or low states of cognitive workload are detected.",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "li2025beyond",
+    "title": "Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers",
+    "authors": "Xiaoyan Li, Shixin Xu, Faisal Habib, Arvind Gupta, Huaxiong Huang",
+    "authors_list": [
+      "Xiaoyan Li",
+      "Shixin Xu",
+      "Faisal Habib",
+      "Arvind Gupta",
+      "Huaxiong Huang"
+    ],
+    "first_surname": "Li",
+    "year": "2025",
+    "venue": "arXiv preprint arXiv:2505.21767",
+    "doi": "",
+    "arxiv_id": "2505.21767",
+    "url": "https://arxiv.org/abs/2505.21767",
+    "abstract": "Reconstructing ECG from PPG is a promising yet challenging task. While recent advancements in generative models have significantly improved ECG reconstruction, accurately capturing fine-grained waveform features remains a key challenge. To address this, we propose a novel PPG-to-ECG reconstruction method that leverages a Vision Transformer (ViT) as the core network. Unlike conventional approaches that rely on single-channel PPG, our method employs a four-channel signal image representation, incorporating the original PPG, its first-order difference, second-order difference, and area under the curve. This multi-channel design enriches feature extraction by preserving both temporal and physiological variations within the PPG. By leveraging the self-attention mechanism in ViT, our approach ef...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "niu2021hrnvcalc",
+    "title": "HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis",
+    "authors": "Chenglin Niu, Dagang Guo, Marcus Eng Hock Ong, Zhi Xiong Koh, Andrew Fu Wah Ho, Zhiping Lin, Chengyu Liu, Gari D. Clifford, Nan Liu",
+    "authors_list": [
+      "Chenglin Niu",
+      "Dagang Guo",
+      "Marcus Eng Hock Ong",
+      "Zhi Xiong Koh",
+      "Andrew Fu Wah Ho",
+      "Zhiping Lin",
+      "Chengyu Liu",
+      "Gari D. Clifford",
+      "Nan Liu"
+    ],
+    "first_surname": "Niu",
+    "year": "2021",
+    "venue": "arXiv preprint arXiv:2111.09649",
+    "doi": "",
+    "arxiv_id": "2111.09649",
+    "url": "https://arxiv.org/abs/2111.09649",
+    "abstract": "Objective: Heart rate variability (HRV) has been proven to be an important indicator of physiological status for numerous applications. Despite the progress and active developments made in HRV metric research over the last few decades, the representation of the heartbeat sequence upon which HRV is based has received relatively little attention. The recently introduced heart rate n-variability (HRnV) offers an alternative to R-to-R peak interval representations which complements conventional HRV analysis by considering HRV behavior on varying scales. Although HRnV has been shown to improve triage in pilot studies, there is currently no open and standard software to support future research of HRnV and its broader clinical applications.",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "pradeep2026crossmodal",
+    "title": "Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature",
+    "authors": "Malavika Pradeep, Akshay Sasi, Nusaibah Farrukh, Rahul Venugopal, Elizabeth Sherly",
+    "authors_list": [
+      "Malavika Pradeep",
+      "Akshay Sasi",
+      "Nusaibah Farrukh",
+      "Rahul Venugopal",
+      "Elizabeth Sherly"
+    ],
+    "first_surname": "Pradeep",
+    "year": "2026",
+    "venue": "arXiv preprint arXiv:2601.06792",
+    "doi": "",
+    "arxiv_id": "2601.06792",
+    "url": "https://arxiv.org/abs/2601.06792",
+    "abstract": "The electroencephalogram (EEG) has been the gold standard for quantifying mental workload; however, due to its complexity and non-portability, it can be constraining. ECG signals, which are feasible on wearable equipment pieces such as headbands, present a promising method for cognitive state monitoring. This research explores whether electrocardiogram (ECG) signals are able to indicate mental workload consistently and act as surrogates for EEG-based cognitive indicators. This study investigates whether ECG-derived features can serve as surrogate indicators of cognitive load, a concept traditionally quantified using EEG. Using a publicly available multimodal dataset (OpenNeuro) of EEG and ECG recorded during working-memory and listening tasks, features of HRV and Catch22 descriptors are ex...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "rosas2023bayesian",
+    "title": "Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics",
+    "authors": "Fernando E. Rosas, Diego Candia-Rivera, Andrea I Luppi, Yike Guo, Pedro A. M. Mediano",
+    "authors_list": [
+      "Fernando E. Rosas",
+      "Diego Candia-Rivera",
+      "Andrea I Luppi",
+      "Yike Guo",
+      "Pedro A. M. Mediano"
+    ],
+    "first_surname": "Rosas",
+    "year": "2023",
+    "venue": "arXiv preprint arXiv:2303.04863",
+    "doi": "",
+    "arxiv_id": "2303.04863",
+    "url": "https://arxiv.org/abs/2303.04863",
+    "abstract": "Recent research is revealing how cognitive processes are supported by a complex interplay between the brain and the rest of the body, which can be investigated by the analysis of physiological features such as breathing rhythms, heart rate, and skin conductance. Heart rate dynamics are of particular interest as they provide a way to track the sympathetic and parasympathetic outflow from the autonomic nervous system, which is known to play a key role in modulating attention, memory, decision-making, and emotional processing. However, extracting useful information from heartbeats about the autonomic outflow is still challenging due to the noisy estimates that result from standard signal-processing methods. To advance this state of affairs, we propose a paradigm shift in how we conceptualise ...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "santos2025realtime",
+    "title": "Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring",
+    "authors": "Carlos Santos, Sebastian Frey, Andrea Cossettini, Luca Benini, Victor Kartsch",
+    "authors_list": [
+      "Carlos Santos",
+      "Sebastian Frey",
+      "Andrea Cossettini",
+      "Luca Benini",
+      "Victor Kartsch"
+    ],
+    "first_surname": "Santos",
+    "year": "2025",
+    "venue": "arXiv preprint arXiv:2505.01738",
+    "doi": "",
+    "arxiv_id": "2505.01738",
+    "url": "https://arxiv.org/abs/2505.01738",
+    "abstract": "Biosignal monitoring, in particular heart activity through heart rate (HR) and heart rate variability (HRV) tracking, is vital in enabling continuous, non-invasive tracking of physiological and cognitive states. Recent studies have explored compact, head-worn devices for HR and HRV monitoring to improve usability and reduce stigma. However, this approach is challenged by the current reliance on wet electrodes, which limits usability, the weakness of ear-derived signals, making HR/HRV extraction more complex, and the incompatibility of current algorithms for embedded deployment. This work introduces a single-ear wearable system for real-time ECG parameter estimation, which directly runs on BioGAP, an energy-efficient device for biosignal acquisition and processing.",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "sasi2026unveiling",
+    "title": "Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance",
+    "authors": "Akshay Sasi, Malavika Pradeep, Nusaibah Farrukh, Rahul Venugopal, Elizabeth Sherly",
+    "authors_list": [
+      "Akshay Sasi",
+      "Malavika Pradeep",
+      "Nusaibah Farrukh",
+      "Rahul Venugopal",
+      "Elizabeth Sherly"
+    ],
+    "first_surname": "Sasi",
+    "year": "2026",
+    "venue": "arXiv preprint arXiv:2601.01424",
+    "doi": "",
+    "arxiv_id": "2601.01424",
+    "url": "https://arxiv.org/abs/2601.01424",
+    "abstract": "Understanding the interaction of neural and cardiac systems during cognitive activity is critical to advancing physiological computing. Although EEG has been the gold standard for assessing mental workload, its limited portability restricts its real-world use. Widely available ECG through wearable devices proposes a pragmatic alternative. This research investigates whether ECG signals can reliably reflect cognitive load and serve as proxies for EEG-based indicators. In this work, we present multimodal data acquired from two different paradigms involving working-memory and passive-listening tasks. For each modality, we extracted ECG time-domain HRV metrics and Catch22 descriptors against EEG spectral and Catch22 features, respectively. We propose a cross-modal XGBoost framework to project t...",
+    "pdf_local": null
+  },
+  {
+    "cite_key": "vazifeh2025manifold",
+    "title": "Manifold Learning for Personalized and Label-Free Detection of Cardiac Arrhythmias",
+    "authors": "Amir Reza Vazifeh, Jason W. Fleischer",
+    "authors_list": [
+      "Amir Reza Vazifeh",
+      "Jason W. Fleischer"
+    ],
+    "first_surname": "Vazifeh",
+    "year": "2025",
+    "venue": "arXiv preprint arXiv:2506.16494",
+    "doi": "10.1016/j.imu.2026.101770",
+    "arxiv_id": "2506.16494",
+    "url": "https://arxiv.org/abs/2506.16494",
+    "abstract": "Electrocardiograms (ECGs) provide non-invasive measurements of heart activity and are established tools for detecting cardiac arrhythmias. Although supervised machine learning has emerged as a promising approach for automated heartbeat classification, substantial variations in ECG signals across individuals and leads, combined with inconsistent labeling standards and dataset biases, make it difficult to develop generalizable models. Dimensionality reduction maps high-dimensional data into a lower-dimensional space while preserving the underlying structure, enabling visualization and pattern discovery. Conventional methods, e.g., principal component analysis, prioritize large variances and typically overlook subtle yet clinically relevant patterns. Here, we show that nonlinear dimensionalit...",
+    "pdf_local": null
+  }
+]

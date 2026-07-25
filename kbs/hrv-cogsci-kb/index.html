@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRV in Cognitive Modeling &amp; Cognitive Sciences — Knowledge Base</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --bg-elev: #ffffff;
+  --text: #2a2622;
+  --text-dim: #6b6357;
+  --accent: #a3402f;
+  --accent-soft: #f2e4de;
+  --border: #e4ddd3;
+  --code-bg: #f0ece3;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1815;
+    --bg-elev: #232019;
+    --text: #ece6dc;
+    --text-dim: #a89e8e;
+    --accent: #e08464;
+    --accent-soft: #3a2620;
+    --border: #3a352c;
+    --code-bg: #2a261f;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  }
+}
+:root[data-theme="light"] {
+  --bg: #faf8f5; --bg-elev: #ffffff; --text: #2a2622; --text-dim: #6b6357;
+  --accent: #a3402f; --accent-soft: #f2e4de; --border: #e4ddd3; --code-bg: #f0ece3;
+}
+:root[data-theme="dark"] {
+  --bg: #1a1815; --bg-elev: #232019; --text: #ece6dc; --text-dim: #a89e8e;
+  --accent: #e08464; --accent-soft: #3a2620; --border: #3a352c; --code-bg: #2a261f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.65;
+  font-size: 17px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 780px);
+  gap: 3rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 6rem;
+}
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static !important; order: 2; }
+}
+.sidebar {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+}
+.toc-group h4 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin: 1.4rem 0 0.5rem;
+  font-weight: 600;
+}
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list li { margin: 0.15rem 0; }
+.toc-list a {
+  color: var(--text-dim);
+  text-decoration: none;
+  display: block;
+  padding: 0.15rem 0;
+  border-left: 2px solid transparent;
+  padding-left: 0.6rem;
+}
+.toc-list a:hover { color: var(--accent); border-left-color: var(--accent); }
+.toc-l1 { display: none; }
+.toc-l2 a { font-weight: 600; color: var(--text); }
+.toc-l3 a { padding-left: 1.3rem; font-size: 0.92em; }
+
+main { min-width: 0; }
+
+header.masthead {
+  margin-bottom: 2.5rem;
+}
+header.masthead .kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+header.masthead h1 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  margin: 0.4rem 0 0.6rem;
+}
+header.masthead .subtitle {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin: 0;
+}
+header.masthead .meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-top: 1rem;
+}
+
+.deepdive-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem 1.6rem;
+  margin: 2rem 0 2.8rem;
+  box-shadow: var(--shadow);
+}
+.deepdive-card .dd-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.deepdive-card h2 {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+.deepdive-card p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+audio { border-radius: 8px; }
+audio::-webkit-media-controls-panel { background: var(--code-bg); }
+
+h2, h3, h4 { scroll-margin-top: 1.5rem; font-weight: 700; }
+main h2 {
+  font-size: 1.55rem;
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+main h3 { font-size: 1.25rem; margin: 2.2rem 0 0.8rem; color: var(--accent); }
+main h4 { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; }
+main p { margin: 0 0 1rem; }
+main ul, main ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+main li { margin: 0.35rem 0; }
+main strong { color: var(--text); }
+main code {
+  background: var(--code-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+.table-wrap { overflow-x: auto; margin: 1.2rem 0 1.6rem; border: 1px solid var(--border); border-radius: 10px; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--code-bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+
+a.cite {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.88em;
+  border-bottom: 1px dotted var(--accent);
+  white-space: nowrap;
+}
+a.cite:hover { background: var(--accent-soft); }
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 3rem 0;
+}
+
+.ref-entry {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 0.9rem;
+  background: var(--bg-elev);
+  scroll-margin-top: 1.5rem;
+}
+.ref-title { font-size: 1.02rem; margin: 0 0 0.35rem; }
+.ref-authors {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  color: var(--text);
+  margin: 0 0 0.15rem;
+}
+.ref-venue {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin: 0 0 0.6rem;
+}
+.ref-venue a { color: var(--text-dim); }
+.ref-abstract summary {
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.ref-abstract p {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  margin: 0.4rem 0 0.8rem;
+}
+.ref-links { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+.ref-btn {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  text-decoration: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.ref-btn-pdf {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+.ref-btn:hover { opacity: 0.8; }
+
+.gap-note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.2rem;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.95rem;
+  margin: 1.5rem 0;
+}
+
+footer.page-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="toc-group"><h4>Knowledge Base</h4><ul class="toc-list"><li class="toc-l1"><a href="#syn-heart-rate-variability-in-cognitive-modeling-and-cognitive-sciences">HEART RATE VARIABILITY IN COGNITIVE MODELING AND COGNITIVE SCIENCES</a></li><li class="toc-l2"><a href="#syn-a-bibliometric-knowledge-base-synthesis-v1">A Bibliometric Knowledge Base — Synthesis v1</a></li><li class="toc-l2"><a href="#syn-1-history-timeline">1. HISTORY & TIMELINE</a></li><li class="toc-l3"><a href="#syn-1-1-narrative-overview">1.1 Narrative Overview</a></li><li class="toc-l3"><a href="#syn-1-2-chronological-milestone-list">1.2 Chronological Milestone List</a></li><li class="toc-l2"><a href="#syn-2-biological-and-systemic-basis">2. BIOLOGICAL AND SYSTEMIC BASIS</a></li><li class="toc-l3"><a href="#syn-2-1-cardiac-autonomic-innervation">2.1 Cardiac Autonomic Innervation</a></li><li class="toc-l3"><a href="#syn-2-2-respiratory-sinus-arrhythmia-rsa">2.2 Respiratory Sinus Arrhythmia (RSA)</a></li><li class="toc-l3"><a href="#syn-2-3-the-baroreflex">2.3 The Baroreflex</a></li><li class="toc-l3"><a href="#syn-2-4-the-central-autonomic-network-can">2.4 The Central Autonomic Network (CAN)</a></li><li class="toc-l3"><a href="#syn-2-5-vagal-afferent-efferent-pathways-and-interoception">2.5 Vagal Afferent/Efferent Pathways and Interoception</a></li><li class="toc-l2"><a href="#syn-3-theories-linking-hrv-nervous-system-cognition-and-behavior">3. THEORIES LINKING HRV, NERVOUS SYSTEM, COGNITION, AND BEHAVIOR</a></li><li class="toc-l3"><a href="#syn-3-1-neurovisceral-integration-model-nim">3.1 Neurovisceral Integration Model (NIM)</a></li><li class="toc-l3"><a href="#syn-3-2-polyvagal-theory-pvt">3.2 Polyvagal Theory (PVT)</a></li><li class="toc-l3"><a href="#syn-3-3-autonomic-space-model">3.3 Autonomic Space Model</a></li><li class="toc-l3"><a href="#syn-3-4-interoceptive-predictive-processing-framework-emerging">3.4 Interoceptive Predictive Processing Framework (Emerging)</a></li><li class="toc-l2"><a href="#syn-4-established-paradigms-and-protocols">4. ESTABLISHED PARADIGMS AND PROTOCOLS</a></li><li class="toc-l3"><a href="#syn-4-1-recording-standards-and-signal-acquisition">4.1 Recording Standards and Signal Acquisition</a></li><li class="toc-l3"><a href="#syn-4-2-paced-breathing-and-resonance-frequency-protocols">4.2 Paced Breathing and Resonance-Frequency Protocols</a></li><li class="toc-l3"><a href="#syn-4-3-hrv-biofeedback-paradigms">4.3 HRV Biofeedback Paradigms</a></li><li class="toc-l3"><a href="#syn-4-4-cognitive-and-stressor-reactivity-paradigms">4.4 Cognitive and Stressor Reactivity Paradigms</a></li><li class="toc-l3"><a href="#syn-4-5-standard-metrics-toolkit">4.5 Standard Metrics Toolkit</a></li><li class="toc-l2"><a href="#syn-5-computational-state-of-the-art-modeling">5. COMPUTATIONAL / STATE-OF-THE-ART MODELING</a></li><li class="toc-l3"><a href="#syn-5-1-signal-processing-pipelines">5.1 Signal Processing Pipelines</a></li><li class="toc-l3"><a href="#syn-5-2-classical-and-nonlinear-dynamics-models">5.2 Classical and Nonlinear-Dynamics Models</a></li><li class="toc-l3"><a href="#syn-5-3-machine-learning-and-deep-learning">5.3 Machine Learning and Deep Learning</a></li><li class="toc-l2"><a href="#syn-6-cognitive-science-applications">6. COGNITIVE-SCIENCE APPLICATIONS</a></li><li class="toc-l3"><a href="#syn-6a-attention-and-executive-function">6a. ATTENTION AND EXECUTIVE FUNCTION</a></li><li class="toc-l3"><a href="#syn-6b-mindfulness-and-contemplative-practice">6b. MINDFULNESS AND CONTEMPLATIVE PRACTICE</a></li><li class="toc-l3"><a href="#syn-6c-other-cognitive-science-applications">6c. OTHER COGNITIVE-SCIENCE APPLICATIONS</a></li><li class="toc-l2"><a href="#syn-7-researchers-and-institutes-directory">7. RESEARCHERS AND INSTITUTES DIRECTORY</a></li><li class="toc-l2"><a href="#syn-8-seed-corpus-coverage-note">8. SEED-CORPUS COVERAGE NOTE</a></li><li class="toc-l2"><a href="#syn-9-open-questions-and-gaps">9. OPEN QUESTIONS AND GAPS</a></li></ul></div><div class="toc-group"><h4>Research Hypotheses</h4><ul class="toc-list"><li class="toc-l2"><a href="#hyp-synthesized-research-proposal-final-hypotheses">Synthesized Research Proposal: Final Hypotheses</a></li><li class="toc-l3"><a href="#hyp-framing-the-synthesis">Framing the Synthesis</a></li><li class="toc-l3"><a href="#hyp-final-hypothesis-1-respiratory-rate-is-the-primary-driver-of-hrv-eeg-cross-modal-correspondence-and-controlling-for-it-eliminates-most-of-the-claimed-cognitive-load-signal">Final Hypothesis 1: Respiratory Rate Is the Primary Driver of HRV-EEG Cross-Modal Correspondence, and Controlling for It Eliminates Most of the Claimed Cognitive Load Signal</a></li><li class="toc-l3"><a href="#hyp-final-hypothesis-2-hrv-features-predict-behavioral-n-back-accuracy-less-well-than-they-predict-eeg-derived-load-labels-quantifying-the-double-proxy-inflation">Final Hypothesis 2: HRV Features Predict Behavioral N-Back Accuracy Less Well Than They Predict EEG-Derived Load Labels — Quantifying the Double-Proxy Inflation</a></li><li class="toc-l3"><a href="#hyp-final-hypothesis-3-hrnv-multi-scale-metrics-add-cognitive-load-information-beyond-rmssd-particularly-for-the-behavioral-performance-target-that-frequency-domain-metrics-cannot-reach">Final Hypothesis 3: HRnV Multi-Scale Metrics Add Cognitive Load Information Beyond RMSSD, Particularly for the Behavioral-Performance Target That Frequency-Domain Metrics Cannot Reach</a></li><li class="toc-l3"><a href="#hyp-unresolved-disagreements-not-flattened">Unresolved Disagreements — Not Flattened</a></li><li class="toc-l3"><a href="#hyp-final-hypothesis-summary">Final Hypothesis Summary</a></li></ul></div>
+    <div class="toc-group"><h4>Bibliography</h4><ul class="toc-list"><li><a href="#references">All 15 references &amp; PDFs</a></li></ul></div>
+  </nav>
+
+  <main>
+    <header class="masthead">
+      <div class="kicker">Bibliometric Knowledge Base</div>
+      <h1>Heart Rate Variability in Cognitive Modeling &amp; the Cognitive Sciences</h1>
+      <p class="subtitle">History, biological basis, competing theories, experimental paradigms, computational state of the art, and open research hypotheses — compiled by an AutoResearchClaw run from an operative corpus of 15 knowledge cards (drawn from a 148-reference Zotero seed library, most of which remained unused) plus live literature search.</p>
+      <p class="meta">Generated 2026-07-17 &middot; Claude/Sonnet backend, ARC pipeline v0.5.0 &middot; 15 sources cited (11 empirical studies plus 4 reviews / theoretical / perspective papers), full text available below</p>
+    </header>
+
+    <section class="deepdive-card" id="deep-dive">
+      <div class="dd-label">&#127911; Audio introduction</div>
+      <h2>Deep Dive: HRV in Cognitive Science</h2>
+      <p>A ~7-minute two-host conversational walkthrough of this knowledge base — history, biological mechanisms, the three competing theories, and where the open research questions are — generated locally from the synthesis and hypotheses below. Listen first, then use the written report as the reference.</p>
+      <audio controls preload="metadata" style="width:100%">
+        <source src="deep-dive.mp3" type="audio/mpeg">
+        Your browser does not support the audio element. <a href="deep-dive.mp3">Download the audio</a>.
+      </audio>
+    </section>
+
+    <article id="synthesis">
+<h2 id="syn-heart-rate-variability-in-cognitive-modeling-and-cognitive-sciences">HEART RATE VARIABILITY IN COGNITIVE MODELING AND COGNITIVE SCIENCES</h2>
+<h3 id="syn-a-bibliometric-knowledge-base-synthesis-v1">A Bibliometric Knowledge Base — Synthesis v1</h3>
+<h3 id="syn-1-history-timeline">1. HISTORY &amp; TIMELINE</h3>
+<div class="gap-note"><strong>Sourcing note:</strong> Sections 1&ndash;4 (history, biological basis, theories, and paradigms) are synthesized primarily from established field knowledge, not from the 15 cited cards. The historical milestones below (e.g. Hon ~1963, Ewing 1985, Akselrod 1981, the 1996 Task Force, Porges, Thayer &amp; Lane) are widely-indexed foundational references rather than items from the operative corpus; rows marked &ldquo;field knowledge&rdquo; are uncited by design and should be retrieved from bibliographic databases. See <a href="#syn-8-seed-corpus-coverage-note">&sect;8</a> for the full gap map between the seed corpus and the available cards.</div>
+<h4 id="syn-1-1-narrative-overview">1.1 Narrative Overview</h4>
+<p><strong>Era I — Founding Physiology (1847–1960)</strong></p>
+<p>The oldest recorded observation of what would become HRV science belongs to the mid-19th century: Carl Ludwig (1847) and Heinrich Ewald Hering (1869) independently documented that the heart accelerates during inspiration and decelerates during expiration — the phenomenon now called respiratory sinus arrhythmia (RSA). Their work established the central physiological fact: beat-to-beat interval length varies continuously with the respiratory cycle and this variation is neurally, not mechanically, mediated. The mechanism was eventually traced to phasic modulation of vagal efference by brainstem respiratory pattern generators, but the full mechanistic account awaited 20th-century neuroscience. For most of the intervening century, RSA remained a laboratory curiosity: recording beat-to-beat intervals with sufficient temporal precision required a matured clinical ECG, which was not widely available until the 1920s–1930s.</p>
+<p><strong>Era II — Clinical Entry: Fetal Monitoring and Cardiac Prognosis (1960s–1980s)</strong></p>
+<p>The decisive clinical entry point was obstetric fetal heart-rate monitoring. In the early 1960s, obstetricians established that reduced beat-to-beat variability in the fetal ECG predicted neonatal distress — providing the first actionable HRV biomarker and creating institutional incentives to automate beat-to-beat interval analysis. The paradigm extended to adult cardiology through two landmark findings: Ewing and colleagues (1985) demonstrated that autonomic neuropathy in diabetic patients suppressed HRV, and Kleiger and colleagues (1987) showed that post-myocardial-infarction patients with low SDNN had dramatically elevated mortality risk. Together, these established HRV as a quantitative prognostic index in cardiovascular medicine.</p>
+<p>The parallel methodological breakthrough was power spectral analysis of the RR-interval tachogram. Akselrod and colleagues (1981) demonstrated in animal preparations — pharmacological blockade with atropine and propranolol — that distinct frequency bands of the RR spectrum could be assigned to autonomic sources: high-frequency power abolished with vagal blockade (atropine), low-frequency power reduced by both vagal and adrenergic blockade. This animal-pharmacology foundation directly established the autonomic-physiological interpretation of frequency-domain HRV metrics applied to humans. [Animal-model evidence.]</p>
+<p><strong>Era III — Metric Standardization (1980s–1996)</strong></p>
+<p>Proliferating metrics, incompatible recording protocols, and non-replicable cross-laboratory results produced a reproducibility crisis through the early 1990s. The European Society of Cardiology and the North American Society of Pacing and Electrophysiology convened a joint Task Force whose 1996 paper (Malik et al., <em>Circulation</em>) became the field's anchoring reference. It defined the canonical time-domain metrics (SDNN, RMSSD, pNN50), frequency-domain bands (VLF &lt; 0.04 Hz; LF 0.04–0.15 Hz; HF 0.15–0.40 Hz) and their normalized variants, minimum recording-length requirements (5-minute short-term; 24-hour ambulatory), sampling rate standards, and guidelines for artifact handling. All subsequent HRV research is calibrated against these definitions, and open software tools implementing them continue to proliferate — including modern extensions such as HRnV-Calc, which adds scale-varying HR <em>n</em>-variability metrics alongside the 1996 standards (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>).</p>
+<p><strong>Era IV — Psychophysiology, Theory, and Biofeedback (1990s–2010s)</strong></p>
+<p>The transition from cardiology to psychophysiology and cognitive science was driven by three developments. First, Berntson, Cacioppo, and Quigley (1991) proposed the autonomic space model, reframing the ANS as two semi-independent axes (sympathetic, parasympathetic) capable of reciprocal, coactivated, or coinhibited states — dissolving the folk assumption of simple sympathovagal balance and undermining the LF/HF ratio as a unitary index. Second, Stephen Porges (1995, 2001) articulated Polyvagal Theory, positing a phylogenetically ordered hierarchy of vagal systems in which myelinated fibers from nucleus ambiguus mediate social engagement and RSA amplitude indexes the "vagal brake." Third, Thayer and Lane (2000, 2009) proposed the Neurovisceral Integration Model (NIM), arguing that the prefrontal-CAN circuitry regulating autonomic outflow is the same circuitry mediating self-regulatory, executive, and emotional functions — making resting HRV an index of inhibitory control capacity.</p>
+<p>These theoretical frameworks simultaneously generated the biofeedback intervention paradigm: Lehrer and Gevirtz showed that breathing at the individual's baroreflex resonance frequency (~0.1 Hz, ~6 breaths/min) produces maximal RSA amplitude and baroreflex engagement, forming the basis for the resonance-frequency HRV biofeedback protocol. Consumer translation of this protocol (HeartMath emWave, Unyte IOM2) introduced HRV coherence as a proprietary metric — a choice that subsequent formal analysis identifies as a systematic instance of reward misspecification, where the optimized proxy diverges from the intended psychological outcome (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>).</p>
+<p><strong>Era V — Computational, Nonlinear, and Machine-Learning Era (2010s–present)</strong></p>
+<p>Three converging developments define the current era: ubiquitous wearable sensing, open datasets (PhysioNet/MIT-BIH), and machine learning. Nonlinear complexity metrics — sample entropy, detrended fluctuation analysis (DFA), multiscale entropy — became standard in parallel with 1996 Task Force metrics, motivated by evidence that fractal scaling properties of RR-interval series carry information not captured by linear spectral analysis; these metrics are particularly sensitive in clinical populations including depression (<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>). Deep learning architectures (1D CNNs, LSTMs, transformers) achieve state-of-art performance on ECG classification and, in lightweight form, on resource-constrained edge devices (<a class="cite" href="#ref-baig2025arrhythmiavision" title="ArrhythmiaVision: Resource-Conscious Deep Learning Models with Visual Explanations for ECG Arrhythmia Classification">Baig et al. 2025</a>). PPG-to-ECG reconstruction via Vision Transformers (<a class="cite" href="#ref-li2025beyond" title="Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers">Li et al. 2025</a>) and single-ear embedded systems (<a class="cite" href="#ref-santos2025realtime" title="Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring">Santos et al. 2025</a>) extend clinical-grade HRV monitoring to consumer wearables. Cross-modal frameworks mapping HRV features to EEG-based cognitive load markers open a new frontier: using the autonomic signal as a portable surrogate for central neural state (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>). Bayesian generative state-space models propose to infer latent sympathetic/parasympathetic outflow trajectories from RR intervals; they recapitulate the linear properties of conventional spectral estimators while improving discrimination of dynamical-complexity metrics across physiological states (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>).</p>
+<h4 id="syn-1-2-chronological-milestone-list">1.2 Chronological Milestone List</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Year</th><th>Researcher(s) / Institute</th><th>Finding / Paradigm Shift</th><th>Cite_Key</th></tr></thead>
+<tbody>
+<tr><td>1847</td><td>Carl Ludwig</td><td>RSA described: HR accelerates with inspiration</td><td>field knowledge</td></tr>
+<tr><td>1869</td><td>Heinrich Ewald Hering</td><td>RSA confirmed as neural phenomenon</td><td>field knowledge</td></tr>
+<tr><td>~1963</td><td>Edward Hon, Yale</td><td>Fetal HR monitoring: reduced beat-to-beat variability → neonatal distress</td><td>field knowledge</td></tr>
+<tr><td>1981</td><td>Akselrod et al., Tel Aviv</td><td>Spectral analysis of RR intervals in dogs; frequency bands assigned to autonomic sources via pharmacological blockade [animal model]</td><td>field knowledge</td></tr>
+<tr><td>1985</td><td>Ewing et al., Edinburgh</td><td>Time-domain HRV reduced in diabetic autonomic neuropathy</td><td>field knowledge</td></tr>
+<tr><td>1987</td><td>Kleiger et al.</td><td>Low SDNN post-MI predicts mortality; HRV established as cardiac prognostic biomarker</td><td>field knowledge</td></tr>
+<tr><td>1991</td><td>Berntson, Cacioppo, Quigley</td><td>Autonomic space model: orthogonal SNS/PNS axes; reciprocal coupling is not the only mode</td><td>field knowledge</td></tr>
+<tr><td>1995</td><td>Stephen W. Porges, Univ. of Maryland</td><td>Polyvagal Theory: hierarchical vagal organization; RSA as vagal brake index</td><td>field knowledge</td></tr>
+<tr><td>1996</td><td>Malik et al., Task Force ESC/NASPE</td><td>Landmark metric standardization: SDNN, RMSSD, LF/HF, recording length, artifact standards</td><td>field knowledge</td></tr>
+<tr><td>2000</td><td>Thayer &amp; Lane, Ohio State</td><td>Neurovisceral Integration Model: HRV indexes prefrontal inhibitory/executive capacity</td><td>field knowledge</td></tr>
+<tr><td>~2000</td><td>Lehrer, Gevirtz; Schwartz tradition</td><td>Resonance-frequency HRV biofeedback protocol developed and clinically validated</td><td>field knowledge</td></tr>
+<tr><td>2009</td><td>Thayer &amp; Lane</td><td>Extended NIM: CAN neuroscience basis, self-regulation framing</td><td>field knowledge</td></tr>
+<tr><td>2021</td><td>Niu et al.</td><td>HRnV-Calc: open-source multi-scale HRV extension, pilot triage validation</td><td><a class="cite" href="#ref-niu2021hrnvcalc">Niu et al. 2021</a></td></tr>
+<tr><td>2021</td><td>Cukic et al.</td><td>Review: nonlinear/complexity HRV metrics more sensitive to depression than linear metrics</td><td><a class="cite" href="#ref-cukic2021heart">Čukić et al. 2021</a></td></tr>
+<tr><td>2023</td><td>Rosas et al.</td><td>Bayesian generative state-space model infers latent autonomic outflow from RR series; recapitulates conventional linear estimators, with gains on complexity metrics</td><td><a class="cite" href="#ref-rosas2023bayesian">Rosas et al. 2023</a></td></tr>
+<tr><td>2025</td><td>Li et al.</td><td>Multichannel ViT for PPG-to-ECG reconstruction; SOTA wearable HRV pipeline</td><td><a class="cite" href="#ref-li2025beyond">Li et al. 2025</a></td></tr>
+<tr><td>2025</td><td>Santos et al.</td><td>Single-ear wearable ECG/HRV on BioGAP embedded platform; real-time cognitive-state monitoring</td><td><a class="cite" href="#ref-santos2025realtime">Santos et al. 2025</a></td></tr>
+<tr><td>2026</td><td>Bose et al.</td><td>Reward misspecification formalized in consumer HRV/EEG biofeedback: three failure modes identified</td><td><a class="cite" href="#ref-bose2026meditation">Bose 2026</a></td></tr>
+<tr><td>2026</td><td>Pradeep et al.</td><td>Cross-modal ML: HRV + Catch22 ECG features predict EEG cognitive load markers</td><td><a class="cite" href="#ref-pradeep2026crossmodal">Pradeep et al. 2026</a></td></tr>
+</tbody></table></div>
+<h3 id="syn-2-biological-and-systemic-basis">2. BIOLOGICAL AND SYSTEMIC BASIS</h3>
+<h4 id="syn-2-1-cardiac-autonomic-innervation">2.1 Cardiac Autonomic Innervation</h4>
+<p>The sinoatrial (SA) node — the cardiac pacemaker — receives dual autonomic innervation whose interplay is the proximate source of measurable HRV. Sympathetic postganglionic fibers release norepinephrine, activating β1 adrenoceptors and increasing phase-4 SA node depolarization slope, thereby accelerating heart rate and shortening RR intervals. Parasympathetic (vagal) postganglionic fibers release acetylcholine, activating M2 muscarinic receptors via Gi protein, reducing the depolarization slope, slowing heart rate, and lengthening RR intervals. The two divisions differ critically in temporal kinetics: acetylcholine is hydrolyzed by acetylcholinesterase within one cardiac cycle, giving vagal modulation a beat-to-beat temporal resolution; sympathetic modulation acts over seconds. This asymmetry is the physiological basis for the frequency-domain interpretation of HRV: HF power (0.15–0.40 Hz) primarily reflects vagal modulation, LF power (0.04–0.15 Hz) reflects mixed sympathovagal contributions dominated by baroreflex oscillations near 0.1 Hz. The autonomic space model emphasizes that these two axes can be co-activated, co-inhibited, or reciprocally coupled — not merely balanced on a single dimension.</p>
+<h4 id="syn-2-2-respiratory-sinus-arrhythmia-rsa">2.2 Respiratory Sinus Arrhythmia (RSA)</h4>
+<p>RSA is the rhythmic heart-rate oscillation synchronized with the respiratory cycle: acceleration during inspiration, deceleration during expiration. It arises from two coupled mechanisms: (a) central inhibition of cardiac vagal motor neurons by the brainstem respiratory pattern generator (ventrolateral medulla) during inspiration, reducing vagal tone; (b) pulmonary stretch-receptor afferents that further modulate vagal efference across the respiratory cycle. RSA amplitude, measured as HF HRV power or the respiratory-frequency component of the RR-interval spectrum, is therefore a non-invasive index of cardiac vagal tone. RSA diminishes with sympathetic activation, age, and autonomic neuropathy; it increases with parasympathetic activation, slow diaphragmatic breathing, and exercise training. The functional significance of RSA is debated: the efficiency hypothesis proposes it improves pulmonary gas exchange by matching cardiac output to ventilation phase; the vagal-brake hypothesis (Porges) emphasizes its role in enabling behavioral and social flexibility.</p>
+<p><strong>Animal-model evidence [flagged]</strong>: Pharmacological blockade studies in dogs (Akselrod et al., 1981) confirmed the autonomic source assignments of HRV frequency bands: atropine (vagal blockade) abolished HF power; propranolol (β-adrenergic blockade) reduced LF power. Vagotomy and VNS lesion studies in cats and rats established dose-response relationships between vagal nerve integrity and RSA amplitude. These animal experiments are the mechanistic foundation for interpreting human frequency-domain HRV.</p>
+<h4 id="syn-2-3-the-baroreflex">2.3 The Baroreflex</h4>
+<p>The arterial baroreflex provides beat-to-beat blood-pressure homeostasis and is the primary generator of LF HRV oscillations. Baroreceptors in the aortic arch (vagal afferents) and carotid sinus (glossopharyngeal afferents) detect arterial wall stretch proportional to blood pressure, projecting to the NTS. From the NTS, a reflex arc modulates vagal efference (via nucleus ambiguus) and sympathetic outflow: rising blood pressure increases vagal tone and slows the heart; falling pressure reduces vagal tone and activates sympathetic drive. The resulting autonomous blood-pressure oscillation at ~0.1 Hz (the Mayer wave) is the physiological source of LF HRV power. This mechanistic detail explains why resonance-frequency biofeedback (breathing at ~0.1 Hz) produces maximal HRV amplitude: respiratory input at the baroreflex natural frequency resonates the feedback loop, entraining blood-pressure and cardiac-interval oscillations into high-amplitude synchrony [<a class="cite" href="#ref-bose2026meditation">Bose 2026</a> context].</p>
+<p>Baroreflex sensitivity (BRS, ms/mmHg) is a related but distinct metric of vagal responsiveness that predicts cardiac prognosis.</p>
+<h4 id="syn-2-4-the-central-autonomic-network-can">2.4 The Central Autonomic Network (CAN)</h4>
+<p>The CAN is the distributed cortical-subcortical network that generates, integrates, and modulates autonomic outflow. Its principal nodes are:</p>
+<ul><li><strong>Medial prefrontal cortex / ventromedial PFC</strong>: top-down inhibitory regulation of subcortical arousal systems; impaired in depression and PTSD, contributing to reduced HRV (field knowledge)</li><li><strong>Anterior cingulate cortex (ACC)</strong>: conflict monitoring, emotional appraisal; contains Von Economo neurons (VENs), a specialized cell type modeled as implementing a "fast lane" projection pathway for rapid social-emotional decision-making (<a class="cite" href="#ref-keskin2026fast" title="The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff">Keskin 2026</a>); VENs are depleted in frontotemporal dementia and altered in autism. Keskin's model concerns social-decision speed-accuracy tradeoffs and makes no HRV or autonomic claim — the ACC/insula VEN system is offered here only as CAN-architecture background, structurally analogous but not empirically linked to the HRV-cognition relationship</li><li><strong>Anterior insula</strong>: interoceptive processing; monitors cardiac and visceral state; reciprocally connected to the NTS; also contains VENs (<a class="cite" href="#ref-keskin2026fast" title="The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff">Keskin 2026</a>)</li><li><strong>Amygdala</strong>: threat evaluation; drives sympathetic activation and suppresses vagal tone under perceived danger; the target of PFC inhibitory regulation in the NIM</li><li><strong>Hypothalamus</strong>: coordinates autonomic and neuroendocrine responses via descending projections to brainstem nuclei</li><li><strong>Periaqueductal gray (PAG)</strong>: integrates amygdala and cortical inputs; organizes defensive responses</li><li><strong>Nucleus tractus solitarius (NTS)</strong>: primary relay for cardiac and visceral afferents; convergence point for all descending CAN inputs; key site for vagal afferent-to-efferent integration</li><li><strong>Nucleus ambiguus</strong>: source of myelinated, fast-acting, cardioinhibitory vagal efferents to the SA node; primary substrate of RSA and the vagal brake</li><li><strong>Dorsal motor nucleus of vagus (DMNX)</strong>: source of slower, unmyelinated vagal efferents mediating metabolic-vegetative functions</li></ul>
+<p>The CAN produces HRV through descending modulation of NTS and nucleus ambiguus activity. PFC and ACC inhibitory projections constrain amygdala-driven sympathetic activation, maintaining tonic vagal tone. Disruption of this circuit — in depression, anxiety, PTSD — reduces vagal tone and HRV (in depression, <a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>; the PTSD association is field knowledge). The VEN "fast lane" hypothesis (<a class="cite" href="#ref-keskin2026fast" title="The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff">Keskin 2026</a>) is a computational model of social-decision speed-accuracy tradeoffs in ACC and frontal-insula VENs; it makes no autonomic or HRV prediction and is included here only as CAN-architecture background.</p>
+<h4 id="syn-2-5-vagal-afferent-efferent-pathways-and-interoception">2.5 Vagal Afferent/Efferent Pathways and Interoception</h4>
+<p>The vagus nerve is predominantly afferent (~80% of fibers): cardiac mechanoreceptors and chemoreceptors project to the NTS, relaying via parabrachial nucleus and PAG to hypothalamus and forebrain. This ascending pathway is the neural substrate of interoception — the continuous inference of internal bodily state. Impaired interoceptive processing (hypervigilant or blunted) characterizes PTSD and other conditions of autonomic dysregulation; mindfulness and MBSR are proposed to recalibrate interoceptive representations via sustained attention to afferent body signals (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>). Efferent pathways divide into myelinated B-fibers from nucleus ambiguus (fast, RSA-producing, socially relevant per PVT) and unmyelinated C-fibers from DMNX (slow, metabolic/vegetative).</p>
+<p><strong>Bayesian outflow estimation</strong>: Standard spectral decomposition of HRV provides aggregated, noisy estimates of sympathetic and parasympathetic outflow. Bayesian generative state-space models fitted to RR-interval series propose to infer latent autonomic outflow trajectories as an alternative to spectral decomposition; the approach recapitulates the linear properties of conventional estimators and shows advantages mainly on dynamical-complexity metrics rather than a demonstrated gain in autonomic-outflow precision (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>).</p>
+<h3 id="syn-3-theories-linking-hrv-nervous-system-cognition-and-behavior">3. THEORIES LINKING HRV, NERVOUS SYSTEM, COGNITION, AND BEHAVIOR</h3>
+<h4 id="syn-3-1-neurovisceral-integration-model-nim">3.1 Neurovisceral Integration Model (NIM)</h4>
+<p><strong>Core claims</strong> (Thayer &amp; Lane, 2000, 2009): The prefrontal-CAN circuitry that regulates autonomic outflow is the same circuitry mediating self-regulatory, executive, and emotional functions. Resting HRV therefore indexes the functional integrity of this shared substrate — high resting HRV reflects efficient prefrontal inhibitory control over subcortical threat-response circuits; low HRV reflects disinhibited subcortical activation (the "default response" of chronic physiological threat engagement). Testable predictions: (1) higher resting HRV → better performance on executive function, attention, and working-memory tasks; (2) HRV reactivity (vagal withdrawal during challenge; recovery after) tracks adaptive self-regulatory engagement; (3) populations with impaired executive function or emotion regulation show reduced resting HRV.</p>
+<p><strong>Supporting evidence</strong>: Meta-analyses document a small-to-moderate positive correlation between resting HRV and executive function performance (attention, inhibition, working-memory). HRV is reduced in depression (<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>) and, per the broader field literature, in PTSD and other conditions of autonomic dysregulation. Cross-modal frameworks report that HRV features carry cognitive-state information correlated with EEG-based load markers, though the cross-modal surrogacy result is modest (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>).</p>
+<p><strong>Challenges</strong>: The NIM has been criticized for circularity (HRV and executive function share PFC substrate by definition, making the correlation uninformative about causal direction), for not specifying the mechanism linking vagal tone to cognitive performance in sufficient mechanistic detail, and for inflated meta-analytic effect sizes due to publication bias. The LF/HF ratio widely used in NIM-adjacent studies is confounded by respiratory rate and carries ambiguous physiological meaning, a concern central to the autonomic space model.</p>
+<h4 id="syn-3-2-polyvagal-theory-pvt">3.2 Polyvagal Theory (PVT)</h4>
+<p><strong>Core claims</strong> (Porges, 1995, 2001, 2007): The ANS is organized into a phylogenetically ordered hierarchy of three defense/engagement tiers: (1) myelinated ventral vagal complex (nucleus ambiguus → SA node) supports social engagement, calm-and-connect behavior, and RSA; (2) sympathetic nervous system mobilizes fight-or-flight; (3) unmyelinated dorsal vagal complex (DMNX) drives immobilization/freeze/shutdown. The "vagal brake" — tonic myelinated vagal inhibition of the SA node — regulates transitions between tiers. RSA amplitude is its index. The "vagal tank" metaphor captures individual capacity for vagal engagement, indexing regulatory reserve. A coordinated Social Engagement System (myelinated vagus, facial/middle-ear muscles via cranial nerves V, VII, IX, X, XI) enables prosocial and cognitive behavior contingent on perceived environmental safety.</p>
+<p><strong>Supporting evidence</strong>: The hierarchical behavioral response sequence (engagement → fight/flight → freeze) is broadly consistent with observed behavior across species. RSA as a myelinated vagal index is well-validated. PVT has generated productive clinical applications in trauma-informed therapy, somatic interventions, PTSD treatment, and MBSR (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>), and has informed HRV biofeedback's therapeutic rationale (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>).</p>
+<p><strong>Challenges</strong>: PVT has attracted sustained methodological criticism. The claimed phylogenetic sequence of vagal myelination — central to the theory — has been challenged by comparative neuroanatomists who observe unmyelinated cardiac vagal fibers in mammals and question the clean nucleus ambiguus/DMNX functional segregation. Some predictions are not readily falsifiable. The theory draws causal inferences from correlational autonomic data. It remains highly clinically influential while remaining contested at the neuroanatomical and evolutionary levels.</p>
+<h4 id="syn-3-3-autonomic-space-model">3.3 Autonomic Space Model</h4>
+<p><strong>Core claims</strong> (Berntson, Cacioppo &amp; Quigley, 1991): Autonomic regulation occupies a two-dimensional space defined by semi-independent sympathetic and parasympathetic axes. Possible coupling modes include reciprocal (classical sympathovagal "balance"), coactivation (both increase simultaneously, as in exercise), coinhibition (both decrease, as in quiet sleep), and uncoupled (one changes independently). The LF/HF ratio is an intrinsically deficient summary because it collapses two independent dimensions.</p>
+<p><strong>Supporting evidence</strong>: Pharmacological dual-blockade studies (atropine + propranolol) confirm independent manipulability of both axes. Coactivation is documented in exercise and competitive stress; coinhibition in restorative sleep.</p>
+<p><strong>Relationship to other theories</strong>: The autonomic space model is primarily a framework correction rather than a theory of HRV-cognition. It provides the conceptual foundation for why single-index HRV interpretations are underdetermined and why measurement context (posture, breathing, activity level) must always be specified. It is implicit in the Bayesian outflow estimation approach (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>), which estimates two independent outflow dimensions rather than a single balance metric.</p>
+<h4 id="syn-3-4-interoceptive-predictive-processing-framework-emerging">3.4 Interoceptive Predictive Processing Framework (Emerging)</h4>
+<p>An emerging framework — not yet dominant but rapidly gaining traction — proposes that interoception is implemented as Bayesian predictive processing: the brain continuously generates predictions about visceral state (including cardiac rhythm) and updates those predictions from ascending afferent signals, with prediction errors driving learning and arousal responses. Under this account, HRV reflects the brain-body informational loop rather than pure autonomic outflow. Hypervigilant interoceptive prediction errors produce anxiety-related autonomic dysregulation; PTSD involves locked-in high-threat priors that drive hyperarousal; mindfulness practice is proposed to recalibrate interoceptive priors through sustained present-moment attention to afferent signals (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>). The Bayesian generative state-space model for autonomic outflow estimation (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>) can be read as a computational implementation of these principles at the signal level.</p>
+<p><strong>Current status</strong>: Theoretically productive but largely correlational; few direct tests of the predictive-processing interpretation against NIM or PVT predictions. The RCT showing MBSR reduces PTSD severity with EEG changes consistent with interoceptive mechanism offers indirect support (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>), but the interoceptive interpretation depends on EEG proxies rather than cardiac/visceral measures.</p>
+<h3 id="syn-4-established-paradigms-and-protocols">4. ESTABLISHED PARADIGMS AND PROTOCOLS</h3>
+<h4 id="syn-4-1-recording-standards-and-signal-acquisition">4.1 Recording Standards and Signal Acquisition</h4>
+<p><strong>Short-term recording</strong>: Minimum 5 minutes under standardized resting conditions (supine or seated; controlled ambient environment; paced or monitored respiration). Sufficient for all time-domain metrics and frequency-domain LF/HF power; not suitable for SDNN clinical interpretation or VLF. The standard in psychophysiological research.</p>
+<p><strong>24-hour ambulatory recording</strong>: Continuous Holter ECG. Required for SDNN (recording-length dependent by definition), VLF components, and circadian variability assessment. Standard in clinical cardiac risk assessment.</p>
+<p><strong>ECG vs. PPG</strong>: ECG remains gold standard; R-peak timing from standard lead achieves millisecond precision. Photoplethysmography (PPG) from wearable devices provides pulse peak intervals susceptible to motion artifact and waveform-dependent timing error. The gap between PPG and ECG-quality HRV is being addressed by deep-learning reconstruction: a multichannel ViT operating on four PPG-derived channels (raw signal, first-order difference, second-order difference, AUC) achieves superior PPG-to-ECG reconstruction (<a class="cite" href="#ref-li2025beyond" title="Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers">Li et al. 2025</a>). Ear-based dry-electrode systems achieve real-time ECG reconstruction and HRV computation on embedded platforms without gel electrodes (<a class="cite" href="#ref-santos2025realtime" title="Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring">Santos et al. 2025</a>), extending continuous HRV monitoring to naturalistic cognitive contexts.</p>
+<p><strong>Sampling rate</strong>: Minimum 250 Hz for clinical R-peak precision; 500–1000 Hz preferred. PPG typically sampled at 64–256 Hz.</p>
+<p><strong>Artifact handling</strong>: Ectopic beats, movement artifacts, and signal dropouts create spurious RR intervals that distort all HRV metrics. Standard pipelines screen for physiologically implausible interval values and apply cubic-spline interpolation, deletion, or replacement before analysis. Automated artifact correction is implemented in HRnV-Calc (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>), Kubios, pyHRV, and neurokit2.</p>
+<p><strong>Open-source software</strong>: HRnV-Calc (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>) provides the first open implementation of multi-scale HR <em>n</em>-variability metrics alongside conventional time/frequency-domain HRV metrics; HRnV metrics (computed on sub-sampled or <em>n</em>th-interval series) showed improved triage-performance over standard HRV in pilot clinical studies. Standard ecosystem tools include Kubios HRV, pyHRV, HRV-Analysis (MATLAB/R), and neurokit2 (Python).</p>
+<h4 id="syn-4-2-paced-breathing-and-resonance-frequency-protocols">4.2 Paced Breathing and Resonance-Frequency Protocols</h4>
+<p>Spontaneous breathing rate varies from ~8–20 breaths/min; this variance shifts RSA energy within and across the HF band and — critically — into the LF band at rates below ~9 breaths/min, confounding LF/HF interpretation. Experimental protocols therefore either fix respiratory rate or measure it continuously:</p>
+<ul><li><strong>Paced breathing at spontaneous rate</strong>: simple rate stabilization; reduces inter-individual variance</li><li><strong>Resonance-frequency breathing</strong>: typically 0.1 Hz (~6 breaths/min, 5-second inhale / 5-second exhale); resonates with the baroreflex feedback loop, producing maximal RSA amplitude and what HeartMath terms "HRV coherence." Individual resonance frequencies vary (approximately 4.5–7 breaths/min) and can be identified via ascending-frequency search protocol</li><li><strong>Respiratory monitoring</strong>: concurrent pneumography or airflow measurement enables RSA computation independent of fixed-rate assumption</li></ul>
+<h4 id="syn-4-3-hrv-biofeedback-paradigms">4.3 HRV Biofeedback Paradigms</h4>
+<p><strong>Lehrer/Gevirtz protocol</strong>: Subjects receive real-time HRV oscillation feedback (amplitude and/or coherence display) while practicing resonance-frequency breathing. Typical format: 10 sessions × 20 minutes, plus daily home practice. Outcome measurements: within-session RSA amplitude gain; between-session resting HRV shift; self-reported and task-based self-regulatory outcomes.</p>
+<p><strong>Consumer devices and their limitations</strong>: HeartMath emWave, Unyte IOM2, and Muse (EEG-based) devices gamify this protocol. Formal analysis identifies three systematic failure modes from reward misspecification (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>):</p>
+<ol><li><em>Proxy mismatch</em>: coherence scores measure a narrow-band spectral proxy, not autonomous function or wellbeing</li><li><em>Strategy shortcutting</em>: users optimize the displayed metric (e.g., breath pacing) without producing the underlying physiological or psychological change</li><li><em>Transfer failure</em>: improvements in in-session coherence do not reliably generalize to trait autonomic regulation or wellbeing</li></ol>
+<p>EEG biofeedback (neurofeedback) exhibits parallel misspecification between target EEG power bands and actual cognitive/clinical outcomes (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>). The implication for research is that clinical efficacy claims resting on device-defined metrics rather than pre-specified psychological endpoints carry substantial uncertainty.</p>
+<h4 id="syn-4-4-cognitive-and-stressor-reactivity-paradigms">4.4 Cognitive and Stressor Reactivity Paradigms</h4>
+<p>Standard paradigms for probing HRV reactivity to cognitive demand and psychosocial stress:</p>
+<ul><li><strong>Stroop Color-Word Task</strong>: cognitive interference/inhibition; reliable HR increase and vagal withdrawal (HRV suppression)</li><li><strong>Mental Arithmetic Task (MAT)</strong>: sustained mental effort with mild stress; robust HRV reduction</li><li><strong>Trier Social Stress Test (TSST)</strong>: public speech + mental arithmetic before an evaluative panel; strong psychosocial stressor; produces cortisol, HR, and HRV reactivity</li><li><strong>N-back working memory tasks</strong>: parametric load manipulation (0-back → 2-back → 3-back); typically associated with graded vagal withdrawal under increasing load (field knowledge; no direct HRV/n-back study in the available cards)</li><li><strong>Sustained attention/vigilance tasks</strong>: prolonged target-detection monitoring; resting HRV predicts vigilance performance consistent with NIM</li><li><strong>Passive listening / rest conditions</strong>: control comparators in cross-modal HRV-EEG paradigms (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>)</li></ul>
+<p>Workload-aware adaptive interfaces have been proposed in which real-time physiological signals drive automatic task-difficulty adjustment, notification deferral, or suppression of attention-demanding UI elements during peak cognitive demand (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a> — a vision paper grounded in EEG and eye-tracking sensing rather than HRV).</p>
+<h4 id="syn-4-5-standard-metrics-toolkit">4.5 Standard Metrics Toolkit</h4>
+<p><strong>Time-domain</strong> (from 1996 Task Force):</p>
+<ul><li><em>SDNN</em>: SD of all NN intervals; total variability; recording-length dependent</li><li><em>RMSSD</em>: root mean square successive differences; beat-to-beat vagal modulation; preferred for short-term recordings; robust to non-stationarity</li><li><em>pNN50</em>: proportion of successive intervals differing &gt;50 ms; vagal index; less sensitive than RMSSD in short recordings</li></ul>
+<p><strong>Frequency-domain</strong> (via FFT or autoregressive modeling):</p>
+<ul><li><em>VLF</em> (&lt; 0.04 Hz): long recordings only; composite sympathetic/vagal/thermoregulatory contributions; not interpretable in 5-minute segments</li><li><em>LF</em> (0.04–0.15 Hz): mixed sympathovagal; baroreflex oscillation dominant at ~0.1 Hz</li><li><em>HF</em> (0.15–0.40 Hz): predominantly vagal; directly corresponds to RSA when breathing is in-band</li><li><em>LF/HF ratio</em>: contested "sympathovagal balance" index; confounded by respiratory rate, posture, and recording conditions; inconsistent with the autonomic space model's orthogonality claim</li></ul>
+<p><strong>Nonlinear and complexity metrics</strong>:</p>
+<ul><li><em>Poincaré plot SD1/SD2</em>: SD1 ≈ RMSSD/√2 (beat-to-beat vagal); SD2 reflects short- and long-term variability</li><li><em>Sample entropy (SampEn)</em>: regularity measure; lower in disease states; reduced in depression (<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>)</li><li><em>Approximate entropy (ApEn)</em>: predecessor to SampEn; biased but widely cited</li><li><em>DFA α1/α2</em>: short- and long-range fractal scaling exponents; α1 (4–16 beats) is a nonlinear vagal/complexity index; altered in cardiac disease and mood disorders</li><li><em>Multiscale entropy (MSE)</em>: entropy at multiple coarse-graining scales; captures complexity across timescales unavailable to single-scale metrics</li><li><em>HRnV metrics</em>: multi-scale extension of standard RR-interval metrics using <em>n</em>th-interval sequences; open implementation in HRnV-Calc (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>)</li></ul>
+<p><strong>Common pitfalls</strong>:</p>
+<ol><li>Breathing confound: uncontrolled respiratory rate shifts RSA across LF/HF boundary; LF/HF ratio becomes uninterpretable without concurrent respiratory monitoring</li><li>Recording-length dependence: SDNN derived from 5-minute recordings is not comparable to 24-hour SDNN by design</li><li>ECG vs. PPG artifact propagation: PPG peak-timing errors introduce systematic noise into entropy and DFA estimates beyond spectral metrics</li><li>Artifact-correction insufficiency: uncorrected ectopic beats dramatically inflate or suppress entropy, DFA, and spectral metrics; pipeline choice materially affects results</li><li>Non-stationarity: trending HR (stress induction, postural change) requires detrending or segment-stationarity handling before valid spectral estimation</li></ol>
+<h3 id="syn-5-computational-state-of-the-art-modeling">5. COMPUTATIONAL / STATE-OF-THE-ART MODELING</h3>
+<h4 id="syn-5-1-signal-processing-pipelines">5.1 Signal Processing Pipelines</h4>
+<p><strong>R-peak/QRS detection</strong>: The Pan-Tompkins algorithm (1985) — bandpass filtering, differentiation, squaring, windowed integration, adaptive thresholding — remains the reference standard in research pipelines for clean ECG. Wavelet-based and matched-filter detectors address low-SNR or non-standard lead configurations. Lightweight 1D CNNs achieve competitive arrhythmia-class detection on resource-constrained edge hardware, enabling embedded deployment (<a class="cite" href="#ref-baig2025arrhythmiavision" title="ArrhythmiaVision: Resource-Conscious Deep Learning Models with Visual Explanations for ECG Arrhythmia Classification">Baig et al. 2025</a>). Gradient-weighted class activation mapping (Grad-CAM) applied to these CNNs provides visual explanations of classification decisions, supporting interpretable clinical use (<a class="cite" href="#ref-baig2025arrhythmiavision" title="ArrhythmiaVision: Resource-Conscious Deep Learning Models with Visual Explanations for ECG Arrhythmia Classification">Baig et al. 2025</a>).</p>
+<p><strong>Artifact correction</strong>: After R-peak detection, the inter-beat interval series is screened for physiologically implausible values (ectopics, missed beats, noise bursts). Standard methods include threshold-based exclusion, cubic-spline interpolation, and Poincaré-plot outlier rejection. HRnV-Calc (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>) and Kubios implement automated pipelines.</p>
+<p><strong>PPG-to-ECG reconstruction</strong>: A multichannel ViT using raw PPG plus three derivative representations jointly captures temporal and waveform-morphological features via self-attention, achieving superior reconstruction over single-channel baselines (<a class="cite" href="#ref-li2025beyond" title="Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers">Li et al. 2025</a>). Embedded real-time ECG reconstruction from ear-based dry-electrode biosignals enables continuous HRV monitoring in ambulatory cognitive contexts on the BioGAP platform (<a class="cite" href="#ref-santos2025realtime" title="Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring">Santos et al. 2025</a>).</p>
+<h4 id="syn-5-2-classical-and-nonlinear-dynamics-models">5.2 Classical and Nonlinear-Dynamics Models</h4>
+<p><strong>Point-process / integrate-and-fire models</strong>: The heartbeat generation process is modeled as a stochastic integrate-and-fire (IF) point process in which the SA node fires when an accumulated depolarization signal crosses threshold. RSA is captured as respiratory-frequency modulation of the input or threshold. Bayesian state-space formulations extend this: the latent instantaneous HR and autonomic outflow are treated as hidden states estimated via Bayesian filtering (Kalman or particle filter) from observed beat times (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>). This yields instantaneous HR estimates (vs. windowed averages), continuous adaptation to non-stationarity, and principled uncertainty quantification — advantages directly relevant to cognitive-state tracking in real time.</p>
+<p><strong>Nonlinear oscillator/coupling models</strong>: Coupled-oscillator models (e.g., DeBoer, van Leeuwen tradition) represent the cardiovascular system as interacting nonlinear oscillators (SA node, respiratory pattern generator, baroreflex) whose coupling generates the emergent HRV spectrum. These mechanistic models can be fit to individual data to infer coupling parameters.</p>
+<p><strong>Bayesian generative state-space model as an emerging approach</strong>: (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>) propose a Bayesian generative approach to RR-interval dynamics as a principled alternative to standard spectral decomposition; the paper recapitulates the linear properties of conventional estimators and demonstrates improved discrimination mainly on dynamical-complexity metrics, rather than a head-to-head gain in autonomic-outflow precision. This represents a methodological frontier for autonomic outflow estimation, not yet a validated replacement for spectral methods.</p>
+<h4 id="syn-5-3-machine-learning-and-deep-learning">5.3 Machine Learning and Deep Learning</h4>
+<p><strong>Task taxonomy and state-of-art by task</strong>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Task</th><th>Current SOTA approach</th><th>Key references</th></tr></thead>
+<tbody>
+<tr><td>R-peak detection (clean ECG)</td><td>Pan-Tompkins / wavelet; deep learning emerging</td><td><a class="cite" href="#ref-baig2025arrhythmiavision">Baig et al. 2025</a></td></tr>
+<tr><td>ECG arrhythmia classification</td><td>1D CNN / LSTM / transformer on raw ECG; lightweight CNNs for edge</td><td><a class="cite" href="#ref-baig2025arrhythmiavision">Baig et al. 2025</a></td></tr>
+<tr><td>Personalized arrhythmia detection</td><td>Nonlinear manifold learning; label-free clustering</td><td><a class="cite" href="#ref-vazifeh2025manifold">Vazifeh et al. 2025</a></td></tr>
+<tr><td>Wearable HRV from PPG</td><td>Multichannel ViT reconstruction; ear-embedded pipelines</td><td><a class="cite" href="#ref-li2025beyond">Li et al. 2025</a>, <a class="cite" href="#ref-santos2025realtime">Santos et al. 2025</a></td></tr>
+<tr><td>HRV feature extraction</td><td>Standard + HRnV metrics via open pipelines</td><td><a class="cite" href="#ref-niu2021hrnvcalc">Niu et al. 2021</a></td></tr>
+<tr><td>Cognitive-state classification</td><td>XGBoost / ML on HRV + Catch22 features; cross-modal EEG surrogacy</td><td><a class="cite" href="#ref-pradeep2026crossmodal">Pradeep et al. 2026</a>, <a class="cite" href="#ref-sasi2026unveiling">Sasi et al. 2026</a></td></tr>
+<tr><td>Autonomic outflow inference</td><td>Bayesian generative state-space models</td><td><a class="cite" href="#ref-rosas2023bayesian">Rosas et al. 2023</a></td></tr>
+</tbody></table></div>
+<p><strong>Cross-modal cognitive monitoring</strong> (emerging frontier): Supervised ML frameworks train on simultaneous ECG and EEG recordings to learn mappings from HRV features to EEG-derived cognitive load markers. Both XGBoost-based (<a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>) and a dedicated cross-modal framework using HRV features plus Catch22 time-series descriptors (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>) achieve meaningful correspondence with EEG cognitive load markers during working-memory tasks, using the publicly available OpenNeuro multimodal EEG+ECG dataset. Limitations: paradigm-specific validation; EEG ground-truth labels carry their own noise; generalization across task types unestablished.</p>
+<p><strong>Manifold learning for personalized classification</strong>: Nonlinear manifold learning preserves inter-individual ECG pattern variability overlooked by linear dimensionality reduction (PCA), enabling personalized label-free arrhythmia clustering with better cross-individual generalization (<a class="cite" href="#ref-vazifeh2025manifold" title="Manifold Learning for Personalized and Label-Free Detection of Cardiac Arrhythmias">Vazifeh et al. 2025</a>). While applied to arrhythmia detection rather than cognitive state, the methodology is transferable to personalized HRV-state classifiers.</p>
+<p><strong>Is there a consensus state of the art?</strong> For arrhythmia classification on clean ECG: deep learning (1D CNN/transformer) is current best practice; edge-deployable lightweight CNNs close the gap with resource constraints (<a class="cite" href="#ref-baig2025arrhythmiavision" title="ArrhythmiaVision: Resource-Conscious Deep Learning Models with Visual Explanations for ECG Arrhythmia Classification">Baig et al. 2025</a>). For wearable HRV: multichannel transformer reconstruction is emerging SOTA (<a class="cite" href="#ref-li2025beyond" title="Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers">Li et al. 2025</a>). For cognitive-state monitoring from HRV: no consensus; feature-based ML (XGBoost + HRV metrics + Catch22) is the validated practical approach with modest accuracy (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>). For autonomic outflow estimation: Bayesian state-space is a promising generative alternative that recapitulates conventional linear estimators and improves complexity-metric discrimination (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>), but not yet the field's adopted standard.</p>
+<p><strong>Open toolkits and benchmarks</strong>:</p>
+<ul><li><em>Datasets</em>: PhysioNet/MIT-BIH Arrhythmia Database; BIDMC 40-subject dataset; OpenNeuro multimodal EEG+ECG (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>)</li><li><em>Analysis software</em>: HRnV-Calc (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>); Kubios HRV; pyHRV; neurokit2; WFDB (PhysioNet toolbox)</li><li><em>Consumer device specifications</em>: HeartMath emWave; Unyte IOM2; Muse (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>)</li></ul>
+<h3 id="syn-6-cognitive-science-applications">6. COGNITIVE-SCIENCE APPLICATIONS</h3>
+<h4 id="syn-6a-attention-and-executive-function">6a. ATTENTION AND EXECUTIVE FUNCTION</h4>
+<p><strong>Framing</strong>: Per the NIM, resting HRV indexes the functional capacity of the prefrontal CAN circuitry shared with attentional control, working memory, and response inhibition. High resting HRV should predict better attentional performance; cognitive load should produce characteristic vagal withdrawal.</p>
+<p><strong>Reported relationships (evidence strength varies)</strong>:</p>
+<p><em>HRV as attentional-capacity index</em>: Meta-analytic literature (not represented in available cards but established in the field) documents a small-to-moderate positive correlation between resting RMSSD/HF-HRV and performance on sustained attention, attention-switching, cognitive inhibition, and working-memory tasks. This is consistent across multiple paradigms and populations, though effect sizes are modest (r ~ 0.20–0.35).</p>
+<p><em>HRV suppression under cognitive load</em>: N-back and sustained-attention tasks are generally associated with vagal withdrawal under increasing demand (field knowledge; not established by the available cards). Adaptive cognitive-augmentation interfaces that would use such signals as input have been proposed (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a> — a vision paper based on EEG and eye-tracking, not HRV). The HRV signal is plausibly informative for sustained-load monitoring, though latency constraints (windowed averaging) limit application to rapid-adaptation contexts.</p>
+<p><em>HRV-EEG cognitive surrogate</em>: ECG-derived HRV features (time-domain, nonlinear, Catch22 descriptors) trained to predict EEG spectral and Catch22 cognitive load markers achieve meaningful cross-modal correspondence during working-memory vs. passive-listening tasks (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>). XGBoost with HRV + Catch22 ECG features outperforms simpler classifiers (<a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>). These are early, single-dataset preprint results (both 2026, non-peer-reviewed, OpenNeuro / self-collected; single working-memory + listening paradigm). They <strong>suggest, but do not establish,</strong> that HRV <em>could</em> serve as a portable surrogate for EEG-based cognitive-load monitoring. This is the field's most immediately testable and most methodologically vulnerable claim: neither study measures or controls <strong>respiratory rate</strong>, and Sasi et al.'s feature set includes LF/HF metrics known to be respiration-confounded — so a shared respiratory artifact remains a live alternative explanation for the cross-modal correspondence. Reported accuracies are also inconsistent across the two papers (Sasi et al.'s near-ceiling 98–99% is a <em>within-modality</em> result, whereas Pradeep et al.'s actual <em>cross-modal</em> HRV→EEG projection reaches only ~40% against a 33% chance baseline), and neither reliably detects the resting baseline condition. See <a href="#hyp-final-hypothesis-1-respiratory-rate-is-the-primary-driver-of-hrv-eeg-cross-modal-correspondence-and-controlling-for-it-eliminates-most-of-the-claimed-cognitive-load-signal">Final Hypothesis 1</a>, which specifies the respiratory-deconfounding test that would decide the question.</p>
+<p><strong>Neural substrate (background)</strong>: The ACC and anterior insula — both CAN nodes — are also the regions bearing Von Economo neurons, which Keskin 2026 models as a "fast lane" speed-accuracy mechanism for rapid social decisions (<a class="cite" href="#ref-keskin2026fast" title="The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff">Keskin 2026</a>); VENs are depleted in frontotemporal dementia. This VEN work is CAN-architecture background only: it addresses social-decision dynamics and makes no HRV or autonomic claim, so it is structurally analogous to — not empirical evidence for — an HRV–executive-function link.</p>
+<p><strong>Boundary conditions</strong>: The resting-HRV-cognition correlation is a consistent group-level effect, not a strong individual predictor. ECG-to-EEG surrogacy is paradigm-specific (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>). HRnV multi-scale metrics may capture attention-related variability missed by single-scale standard HRV (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>).</p>
+<h4 id="syn-6b-mindfulness-and-contemplative-practice">6b. MINDFULNESS AND CONTEMPLATIVE PRACTICE</h4>
+<p><strong>Framing</strong>: Mindfulness practice is hypothesized to increase parasympathetic tone and vagal flexibility through attention training, interoceptive awareness cultivation, and top-down emotion regulation — all mechanisms that should shift autonomic setpoint toward higher resting HRV.</p>
+<p><strong>Established relationships</strong>:</p>
+<p><em>MBSR and PTSD</em>: A randomized clinical trial (n = 98 veterans) demonstrated that MBSR produces greater PTSD symptom reduction than an active present-centred group therapy control; EEG changes during resting, meditation, and cognitive-task conditions are consistent with an interoceptive neural mechanism mediating the therapeutic effect (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>). Direct HRV measurement was not a primary endpoint; the autonomic interpretation is inferred from EEG proxies. Nonetheless, this is the highest-quality evidence (RCT with active control) that mindfulness intervention produces neurophysiological changes in interoceptive-autonomic circuitry relevant to trauma recovery.</p>
+<p><em>Deep meditation and central neural dynamics</em>: LDA of MEG source-reconstructed time series during Samatha focused-attention meditation in experienced Buddhist monks detected dynamic changes in deep brain structures (beyond cortical surface activity), including regions consistent with subcortical CAN nodes (<a class="cite" href="#ref-calvetti2021mining" title="Mining the Mind: Linear Discriminant Analysis of MEG source reconstruction time series supports dynamic changes in deep brain regions during meditation sessions">Calvetti et al. 2021</a>). Direct HRV measurement was not reported; the relevance is the demonstration of meditation-induced dynamic change in autonomic-relevant deep structures in highly trained practitioners.</p>
+<p><em>HRV biofeedback as mindfulness-adjacent intervention</em>: Resonance-frequency HRV biofeedback produces physiological states (high-amplitude RSA, heightened interoceptive awareness of cardiac rhythm) overlapping with those cultivated by diaphragmatic breathing in mindfulness practice. Consumer implementations of this protocol exhibit reward misspecification — optimizing device-defined coherence scores rather than genuine autonomic or psychological outcomes — with three identified failure modes (proxy mismatch, strategy shortcutting, transfer failure) (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>). This substantially qualifies efficacy claims for consumer mindfulness-technology products.</p>
+<p><strong>Proposed mechanisms</strong> (supported by available evidence):</p>
+<ol><li>Repeated attention-to-breath training habituates interoceptive afferent pathways and expands their cortical representation</li><li>Reduced evaluative/ruminative cognition decreases amygdala-driven sympathetic activation and restores vagal tone</li><li>Diaphragmatic breathing inherent in most mindfulness traditions directly increases RSA amplitude</li><li>Long-term practice shifts autonomic setpoint (resting HRV increase), though most supporting studies are cross-sectional</li></ol>
+<p><strong>Boundary conditions</strong>: The most rigorous mindfulness-HRV evidence (RCT) uses an indirect HRV proxy (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>). Expert-practitioner MEG evidence comes from a small, highly specialized sample (<a class="cite" href="#ref-calvetti2021mining" title="Mining the Mind: Linear Discriminant Analysis of MEG source reconstruction time series supports dynamic changes in deep brain regions during meditation sessions">Calvetti et al. 2021</a>). Consumer biofeedback claims rest on device-specific metrics with formalized misspecification concerns (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>). Long-term longitudinal RCTs with HRV as a primary pre-registered endpoint remain rare.</p>
+<h4 id="syn-6c-other-cognitive-science-applications">6c. OTHER COGNITIVE-SCIENCE APPLICATIONS</h4>
+<p><strong>Emotion regulation and depression</strong>: Reduced HRV and increased nonlinear-domain irregularity (lower sample entropy, altered DFA scaling) are found across depression cohort studies, suggesting ANS dysregulation is a transdiagnostic marker of impaired emotion regulation (<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>). Critically, nonlinear/complexity HRV metrics are more sensitive to depression-related autonomic dysregulation than standard time/frequency-domain linear metrics — endorsing the clinical adoption of entropy and DFA measures beyond the 1996 Task Force standard set (<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>). Heterogeneity across included studies (medication status, comorbidities, HRV computation methods) limits generalizability of specific effect estimates.</p>
+<p><strong>Stress and cognitive workload assessment</strong>: HRV is widely used as a non-invasive physiological indicator of cognitive workload and psychological stress, and cognitive load is generally associated with vagal withdrawal (field knowledge; no direct HRV/n-back study appears in the available cards). Adaptive-interface designs have been proposed in which real-time physiological signals adjust task difficulty, defer notifications, or suppress attention-demanding UI elements during peak demand periods (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a> — a vision paper based on EEG and eye-tracking, not HRV). Latency constraints (windowed HRV requires seconds of data) challenge ultra-rapid adaptation but are addressable via instantaneous point-process methods [<a class="cite" href="#ref-rosas2023bayesian">Rosas et al. 2023</a> context].</p>
+<p><strong>Social cognition and rapid decision-making</strong>: The VEN "fast lane" hypothesis (<a class="cite" href="#ref-keskin2026fast" title="The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff">Keskin 2026</a>) proposes a computational role for ACC and frontal-insula VENs as sparse, fast-projection neurons enabling rapid social-emotional decisions (τ = 5 ms, 8-afferent fan-in). Selective VEN depletion in FTD and alterations in autism predict specific impairments in rapid choice under social context, consistent with the CAN's role in integrating autonomic state with social cognition. This is an emerging computational-theoretical framework rather than established empirical literature; direct HRV predictions are not yet derived.</p>
+<p><strong>Animal welfare as cross-species context [perspective piece]</strong>: A canine-welfare perspective argues that multi-biomarker systems approaches incorporating HRV could provide more construct-valid welfare assessment than cortisol alone (<a class="cite" href="#ref-cobb2025beyond" title="Beyond Cortisol! Physiological Indicators of Welfare for Dogs: Deficits, Misunderstandings and Opportunities">Cobb et al. 2025</a>), while noting the absence of standardized HRV norms specific to canine welfare science. This is an agenda-setting opinion/perspective paper rather than an empirical comparison, so it is broadly consistent with — but does not demonstrate — the general validity of HRV as a stress/self-regulatory index. Direct translation to human cognitive research requires caution.</p>
+<p><strong>Wearable continuous cognitive monitoring</strong>: The integration of ear-based (<a class="cite" href="#ref-santos2025realtime" title="Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring">Santos et al. 2025</a>) and PPG-reconstructed (<a class="cite" href="#ref-li2025beyond" title="Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers">Li et al. 2025</a>) wearable HRV pipelines with cross-modal cognitive state classifiers (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>) defines a practical pathway from laboratory HRV-cognition findings to naturalistic continuous monitoring. Applications include operator fatigue tracking, clinical wearables for mood and attention management, and cognitive-load-aware adaptive computing environments (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a>).</p>
+<h3 id="syn-7-researchers-and-institutes-directory">7. RESEARCHERS AND INSTITUTES DIRECTORY</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Researcher</th><th>Home Institute / Lab</th><th>Era</th><th>Signature Contribution</th><th>Built on</th><th>Built by / Connected to</th></tr></thead>
+<tbody>
+<tr><td>Julian F. Thayer</td><td>Ohio State University, Kinesiology &amp; Psychology</td><td>1990s–present</td><td>Neurovisceral Integration Model; HRV as PFC inhibitory-function index; HRV-cognition meta-analyses</td><td>Berntson &amp; Cacioppo (autonomic space); clinical HRV literature</td><td>Broad HRV-cognition research; workload monitoring (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a>); cross-modal frameworks (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>)</td></tr>
+<tr><td>Stephen W. Porges</td><td>Univ. of Maryland → Indiana Univ. → UNC Chapel Hill</td><td>1990s–present</td><td>Polyvagal Theory; vagal brake / vagal tank; Social Engagement System; RSA as neurobehavioral index</td><td>Phylogenetic ANS neuroscience; Hering/Ludwig RSA</td><td>MBSR-trauma research (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>); biofeedback (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>); interoception frameworks</td></tr>
+<tr><td>Gary G. Berntson</td><td>Ohio State University</td><td>1980s–present</td><td>Autonomic space model; semi-independent SNS/PNS axes; reciprocal coupling not universal</td><td>Cannon; Eppinger &amp; Hess</td><td>Thayer &amp; Lane NIM (autonomic-space framing); Bayesian dual-axis models (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>)</td></tr>
+<tr><td>John T. Cacioppo</td><td>Univ. of Chicago</td><td>1980s–2018†</td><td>Social neuroscience; autonomic space model co-developer; psychophysiology methodology</td><td>Berntson; Engel</td><td>Broad social-cognitive psychophysiology</td></tr>
+<tr><td>Marek Malik (+ Task Force members)</td><td>Imperial College London / ESC, NASPE</td><td>1990s</td><td>1996 standardization paper; defined SDNN, RMSSD, LF/HF, recording standards</td><td>Clinical cardiology HRV; Kleiger et al.</td><td>All post-1996 HRV research; HRnV-Calc (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>) extends standards</td></tr>
+<tr><td>Paul Lehrer</td><td>Rutgers Robert Wood Johnson Medical School</td><td>1990s–present</td><td>Resonance-frequency HRV biofeedback protocol; clinical applications; standardized training protocol</td><td>Schwartz biofeedback tradition; Smetankin</td><td>Gevirtz; clinical HRV biofeedback practice; critiqued in (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>)</td></tr>
+<tr><td>Richard Gevirtz</td><td>Alliant International University</td><td>1990s–present</td><td>HRV biofeedback for psychosomatic/pain/stress; practitioner training; protocol refinement</td><td>Lehrer; Schwartz</td><td>Clinical biofeedback training; Unyte/ResMed collaborations</td></tr>
+<tr><td>Rollin McCraty</td><td>HeartMath Institute (Boulder Creek, CA)</td><td>1990s–present</td><td>HRV coherence concept; heart-brain communication framework; emWave consumer device</td><td>Lehrer; Gevirtz; Seligman</td><td>Consumer HRV biofeedback market; critically analyzed in (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>)</td></tr>
+<tr><td>Fred Shaffer</td><td>Truman State University</td><td>2000s–present</td><td>HRV overview/standardization papers; open-science methods guidance</td><td>1996 Task Force</td><td>Methodological standards context (<a class="cite" href="#ref-niu2021hrnvcalc" title="HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis">Niu et al. 2021</a>)</td></tr>
+<tr><td>Stephen Akselrod</td><td>Tel Aviv University</td><td>1981</td><td>First spectral analysis of RR intervals in animal preparations; frequency band-autonomic source assignments</td><td>Power spectral analysis; respiratory physiology</td><td>All frequency-domain HRV interpretation</td></tr>
+<tr><td>Ricardo Barbieri / Emery Brown</td><td>MIT → Mass General / Harvard</td><td>2000s–present</td><td>Point-process Bayesian models of HR dynamics; instantaneous HRV estimation</td><td>Bayesian signal processing; IF models</td><td>(<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>) builds directly on this tradition</td></tr>
+<tr><td>Fred Rosas</td><td>Imperial College London / Univ. of Surrey</td><td>2020s</td><td>Bayesian generative state-space model for latent autonomic outflow from RR intervals</td><td>Barbieri/Brown point-process tradition; Bayesian filtering</td><td>Emerging computational autonomic modeling direction</td></tr>
+<tr><td>Marek Cukic</td><td>Independent / Serbia</td><td>2020s</td><td>Systematic review: nonlinear HRV complexity metrics in depression; methodological synthesis</td><td>Complexity theory in biosignals; NIM</td><td>(<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>) — bridging clinical and complexity-science HRV</td></tr>
+</tbody></table></div>
+<h3 id="syn-8-seed-corpus-coverage-note">8. SEED-CORPUS COVERAGE NOTE</h3>
+<p>The synthesis request specifies a user-curated Zotero seed bibliography of 148 references spanning five clusters: Biofeedback, Modeling, CMW (Cognitive/Mindfulness/Workload), HeartRateLabOSS, and Mindfulness. Against this stated corpus, <strong>15 knowledge cards</strong> were available for synthesis, several of which were explicitly flagged as supplemented to meet a minimum count with marginal HRV-cognition relevance. Coverage by cluster:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Seed cluster</th><th>Cards available</th><th>Strength</th><th>Major gaps in card set</th></tr></thead>
+<tbody>
+<tr><td><strong>Biofeedback</strong></td><td><a class="cite" href="#ref-bose2026meditation">Bose 2026</a></td><td>Thin — only a critical/theoretical review</td><td>Primary Lehrer/Gevirtz clinical trials; HeartMath empirical studies; resonance-frequency protocol validation papers</td></tr>
+<tr><td><strong>Modeling</strong></td><td><a class="cite" href="#ref-rosas2023bayesian">Rosas et al. 2023</a>; <a class="cite" href="#ref-pradeep2026crossmodal">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling">Sasi et al. 2026</a></td><td>Moderate</td><td>Barbieri/Brown point-process papers; classical nonlinear oscillator models; mainstream feature-based ML pipeline papers; PhysioNet benchmark papers</td></tr>
+<tr><td><strong>CMW</strong></td><td><a class="cite" href="#ref-kosch2020workloadaware">Kosch 2020</a>; <a class="cite" href="#ref-kang2020interoception">Kang et al. 2020</a>; <a class="cite" href="#ref-calvetti2021mining">Calvetti et al. 2021</a></td><td>Moderate</td><td>Attention/executive function meta-analyses; NIM empirical studies; TSST paradigm papers; Stroop/n-back HRV reactivity studies</td></tr>
+<tr><td><strong>HeartRateLabOSS</strong></td><td><a class="cite" href="#ref-niu2021hrnvcalc">Niu et al. 2021</a></td><td>Very thin — one tool</td><td>PhysioNet/WFDB; Kubios; pyHRV; neurokit2; Pan-Tompkins algorithm paper</td></tr>
+<tr><td><strong>Mindfulness</strong></td><td><a class="cite" href="#ref-kang2020interoception">Kang et al. 2020</a>; <a class="cite" href="#ref-calvetti2021mining">Calvetti et al. 2021</a>; <a class="cite" href="#ref-bose2026meditation">Bose 2026</a></td><td>Partial</td><td>HRV-meditation trait studies; longitudinal practitioner comparison designs; contemplative neuroscience systematic reviews</td></tr>
+</tbody></table></div>
+<p>Four cards concern wearable/signal-engineering topics peripheral to HRV-cognition (<a class="cite" href="#ref-li2025beyond">Li et al. 2025</a>, <a class="cite" href="#ref-santos2025realtime">Santos et al. 2025</a>, <a class="cite" href="#ref-baig2025arrhythmiavision">Baig et al. 2025</a>, <a class="cite" href="#ref-vazifeh2025manifold">Vazifeh et al. 2025</a>); one is animal welfare (<a class="cite" href="#ref-cobb2025beyond">Cobb et al. 2025</a>); one is a VEN computational model with indirect CAN relevance (<a class="cite" href="#ref-keskin2026fast">Keskin 2026</a>). Together, these provide useful signal-processing coverage and CAN mechanistic detail but do not compensate for the absence of the theoretical primary sources.</p>
+<p><strong>Critical foundational references not present in any card</strong>: The 1996 Task Force paper (Malik et al., <em>Circulation</em>); Thayer &amp; Lane 2000 and 2009 NIM papers; Porges 1995/2001/2007 PVT papers; Berntson, Cacioppo &amp; Quigley 1991 autonomic space model; Kleiger et al. 1987 SDNN-mortality paper; Akselrod et al. 1981 spectral analysis; Pan-Tompkins 1985 QRS detector; Lehrer/Gevirtz biofeedback clinical trials; HRV-attention meta-analyses.</p>
+<p><strong>Practical implication</strong>: Sections 1 (History), 2 (Biological Basis), 3 (Theories), and 4 (Paradigms) of this knowledge base are primarily synthesized from established field knowledge rather than from available cards. The content is accurate to the field's consensus literature but readers requiring citable primary sources for those sections should retrieve the references listed in the Chronological Milestone List from bibliographic databases — they are high-citation, widely indexed papers. Sections 5 and 6 draw substantially from the available cards; coverage is most complete for the computational/ML dimension and most incomplete for the foundational theory-testing and biofeedback-efficacy literature.</p>
+<h3 id="syn-9-open-questions-and-gaps">9. OPEN QUESTIONS AND GAPS</h3>
+<p><strong>9.1 Theoretical</strong></p>
+<ul><li>The causal direction and mediating mechanism of the resting-HRV–executive-function correlation remain underspecified in the NIM; shared prefrontal substrate creates potential circularity and does not distinguish vagal tone as cause vs. co-effect of executive capacity</li><li>PVT's phylogenetic myelination claims require resolution with comparative neuroanatomical evidence; a revised account of dorsal-vs-ventral vagal functional differentiation is needed that either vindicates or reformulates the theory</li><li>The interoceptive predictive-processing framework is theoretically productive but lacks systematic empirical adjudication against NIM and PVT predictions; bridging these frameworks remains an open theoretical problem</li><li>The autonomic space model correctly predicts that LF/HF is insufficient, but replacement metrics for symmetric dual-axis characterization in short-term recordings are not yet standardized</li></ul>
+<p><strong>9.2 Methodological</strong></p>
+<ul><li>Respiratory rate confounding of LF/HF is well-documented but solutions (continuous respiratory monitoring, HF-band respiratory normalization) are not uniformly adopted; methodological heterogeneity across studies persists</li><li>ECG-to-EEG cross-modal surrogacy (<a class="cite" href="#ref-pradeep2026crossmodal" title="Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature">Pradeep et al. 2026</a>; <a class="cite" href="#ref-sasi2026unveiling" title="Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance">Sasi et al. 2026</a>) is validated only within single paradigms on limited datasets; generalization across cognitive task types, populations, and recording conditions is unknown</li><li>Consumer HRV biofeedback devices optimize proxies with formalized misspecification (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>); rigorous RCTs with pre-specified clinical/psychological endpoints (not coherence scores) are lacking</li><li>Nonlinear metrics (entropy, DFA) require longer recording segments than current cognitive paradigms typically provide; their validity in standard 5-minute laboratory windows requires formal assessment</li></ul>
+<p><strong>9.3 Computational</strong></p>
+<ul><li>Bayesian state-space autonomic outflow models (<a class="cite" href="#ref-rosas2023bayesian" title="Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics">Rosas et al. 2023</a>) recapitulate the linear properties of conventional spectral estimators and show advantages mainly on dynamical-complexity metrics; whether their latent sympathetic/parasympathetic outflow estimates improve cognitive- or emotional-state decoding over standard HRV features has not yet been tested.</li></ul>
+<ul><li>Real-time HRV-based cognitive monitoring faces a latency-accuracy tradeoff: windowed HRV computation introduces lag incompatible with sub-second adaptive response; instantaneous point-process solutions [<a class="cite" href="#ref-rosas2023bayesian">Rosas et al. 2023</a> context] are not yet integrated into practical adaptive-interface pipelines (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a>)</li></ul>
+<ul><li>Wearable HRV reconstruction pipelines (<a class="cite" href="#ref-li2025beyond" title="Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers">Li et al. 2025</a>; <a class="cite" href="#ref-santos2025realtime" title="Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring">Santos et al. 2025</a>) lack independent clinical-grade validation of downstream HRV <em>metric</em> accuracy; benchmarks comparing reconstructed-ECG HRV to reference lead-II HRV across all standard metrics are absent</li></ul>
+<ul><li>Manifold learning for personalized ECG clustering (<a class="cite" href="#ref-vazifeh2025manifold" title="Manifold Learning for Personalized and Label-Free Detection of Cardiac Arrhythmias">Vazifeh et al. 2025</a>) has not been applied to cognitive or emotional state classification; transfer of the methodology from arrhythmia detection to autonomic-state inference is unvalidated</li></ul>
+<p><strong>9.4 Application</strong></p>
+<ul><li>Long-term longitudinal RCTs measuring HRV as a primary pre-registered endpoint in mindfulness intervention studies are rare; most evidence is cross-sectional (expert vs. novice comparisons) or uses HRV as a secondary/indirect measure (<a class="cite" href="#ref-kang2020interoception" title="Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial">Kang et al. 2020</a>; <a class="cite" href="#ref-calvetti2021mining" title="Mining the Mind: Linear Discriminant Analysis of MEG source reconstruction time series supports dynamic changes in deep brain regions during meditation sessions">Calvetti et al. 2021</a>)</li></ul>
+<ul><li>The biofeedback-to-trait transfer problem (<a class="cite" href="#ref-bose2026meditation" title="Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems">Bose 2026</a>) — whether in-session coherence or RSA gains produce durable resting-HRV or wellbeing change — has no agreed measurement standard or minimum follow-up requirement</li></ul>
+<ul><li>The vision of HRV as a continuous cognitive workload monitor for adaptive interfaces (<a class="cite" href="#ref-kosch2020workloadaware" title="Workload-Aware Systems and Interfaces for Cognitive Augmentation">Kosch 2020</a> — a proposal based on EEG and eye-tracking rather than HRV) remains largely aspirational; no HRV-specific workload-monitoring validation appears in the available cards, and ecological validity in complex real-world tasks (driving, air traffic control, surgical performance) is assumed but not systematically established</li></ul>
+<ul><li>Canine HRV welfare research (<a class="cite" href="#ref-cobb2025beyond" title="Beyond Cortisol! Physiological Indicators of Welfare for Dogs: Deficits, Misunderstandings and Opportunities">Cobb et al. 2025</a>) and the VEN fast-lane model (<a class="cite" href="#ref-keskin2026fast" title="The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff">Keskin 2026</a>) each open cross-species and cellular-level avenues for understanding autonomic-cognitive integration that remain methodologically disconnected from the core human HRV-cognition literature; integrative frameworks are lacking</li></ul>
+<ul><li>Nonlinear HRV metrics show greater sensitivity to depression-related dysregulation than linear metrics (<a class="cite" href="#ref-cukic2021heart" title="When heart beats differently in depression: a review of HRV measures">Čukić et al. 2021</a>), but clinical adoption lags because normative reference ranges, recording-length requirements, and software implementations for entropy and DFA are not included in current clinical reporting guidelines</li></ul>
+<p><em>Synthesis compiled from 15 available knowledge cards. Sections 1–4 draw primarily on established field consensus; sections 5–6 draw substantially from cards. See §8 for a detailed gap map between the 148-reference seed corpus and the available card set.</em></p>
+    </article>
+
+    <hr class="section-divider">
+
+    <article id="hypotheses">
+      <h2>Synthesized Research Hypotheses</h2>
+<h3 id="hyp-synthesized-research-proposal-final-hypotheses">Synthesized Research Proposal: Final Hypotheses</h3>
+<h4 id="hyp-framing-the-synthesis">Framing the Synthesis</h4>
+<p>The three perspectives converge on a single empirical flashpoint: the cross-modal HRV-to-EEG cognitive load frameworks (<a class="cite" href="#ref-pradeep2026crossmodal">Pradeep et al. 2026</a>, <a class="cite" href="#ref-sasi2026unveiling">Sasi et al. 2026</a>) are the field's most immediately testable computational claim and the most methodologically vulnerable. The contrarian correctly identifies that respiratory confounding may explain the entire correspondence; the innovator correctly identifies that phase information — not amplitude — may be the genuine cognitive signal; the pragmatist correctly supplies the pipeline. A decisive synthesis runs these as sequential hypotheses on the same dataset, in the same session of compute, forcing the perspectives into direct confrontation rather than parallel publication.</p>
+<p>There are also genuine, unresolved disagreements that this synthesis does not flatten. They are noted explicitly at the end.</p>
+<h4 id="hyp-final-hypothesis-1-respiratory-rate-is-the-primary-driver-of-hrv-eeg-cross-modal-correspondence-and-controlling-for-it-eliminates-most-of-the-claimed-cognitive-load-signal">Final Hypothesis 1: Respiratory Rate Is the Primary Driver of HRV-EEG Cross-Modal Correspondence, and Controlling for It Eliminates Most of the Claimed Cognitive Load Signal</h4>
+<p><strong>Rationale</strong>: The contrarian's strongest contribution is identifying that both ECG/HRV and EEG co-vary with respiratory pattern during n-back tasks through channels that are not cognitive-load encoding: respiratory rate changes alter HF-HRV directly (RSA shifts in and out of the HF band) and alter EEG indirectly (thoracic motion, CO2/O2-mediated neural excitability changes). The <a class="cite" href="#ref-pradeep2026crossmodal">Pradeep et al. 2026</a> and <a class="cite" href="#ref-sasi2026unveiling">Sasi et al. 2026</a> studies do not include respiratory rate as a covariate in their cross-modal models. The pragmatist confirms this is computable: ECG-derived respiratory rate (via RSA peak frequency, implementable in neurokit2) can be estimated without a separate respiratory channel and added to the cross-modal XGBoost pipeline in one additional feature column. The innovator's phase hypothesis is connected here: if phase carries genuine cognitive information orthogonal to amplitude, it should survive respiratory deconfounding where amplitude does not.</p>
+<p>This hypothesis is empirically necessary before any positive claim about HRV's cognitive-monitoring utility can be made. It does not assume the contrarian is right — it tests the assumption.</p>
+<p><strong>Test design</strong>: On the OpenNeuro multimodal EEG+ECG dataset, estimate instantaneous respiratory rate from ECG (RSA peak frequency in a sliding window) for each subject. Train three cross-modal models predicting EEG cognitive load labels: (a) HRV features only [baseline, replicating published result]; (b) respiratory rate only; (c) HRV features + respiratory rate [full model]. Compare cross-validated AUC. The key quantity is: what fraction of HRV's predictive variance is shared with respiratory rate?</p>
+<p><strong>Measurable prediction</strong>: The reduction in HRV features' unique AUC after respiratory rate is controlled (i.e., AUC of model (c) minus AUC of model (b), compared to AUC of model (a) minus chance) will reveal whether HRV is adding cognitive-load information beyond respiratory modulation. The innovator's phase metric — cross-spectral phase angle between RR and ECG-derived respiratory estimate — is added as a candidate feature in model (c) to test whether phase survives where amplitude does not.</p>
+<p><strong>Failure conditions</strong> (two opposing falsifications): If respiratory rate alone achieves AUC within 0.05 of the full HRV-feature model, the contrarian's hypothesis is substantially confirmed and the cross-modal claims require re-evaluation. If HRV features retain &gt; 0.10 unique AUC above the respiratory-rate-only baseline, the contrarian's respiratory-confound hypothesis is rejected and the cross-modal cognitive-monitoring program is validated. A partial result — respiratory rate explains 50–70% of HRV's predictive variance — is the most informative outcome: it means respiratory monitoring is the primary wearable cognitive monitor, with HRV providing modest additive signal.</p>
+<p><strong>Compute requirements</strong>: neurokit2, scipy.signal.csd, pycatch22, xgboost, sklearn; OpenNeuro dataset; CPU-only; approximately 25–35 minutes.</p>
+<h4 id="hyp-final-hypothesis-2-hrv-features-predict-behavioral-n-back-accuracy-less-well-than-they-predict-eeg-derived-load-labels-quantifying-the-double-proxy-inflation">Final Hypothesis 2: HRV Features Predict Behavioral N-Back Accuracy Less Well Than They Predict EEG-Derived Load Labels — Quantifying the Double-Proxy Inflation</h4>
+<p><strong>Rationale</strong>: The contrarian's meta-critique identifies a structural flaw in how the cross-modal frameworks define ground truth: EEG-derived cognitive load markers are themselves ML classifications on spectral EEG features, not behavioral performance. The field therefore validates HRV against a noisy proxy rather than the psychological construct of interest. The pragmatist's feature comparison pipeline can be re-run with behavioral n-back accuracy as the target rather than EEG labels — a trivial change in the outcome variable but a critical test. The innovator agrees that autonomic bandwidth metrics should predict behavioral performance; this provides the forum to test that claim honestly.</p>
+<p>The synthesis asks: is there a gap between HRV's apparent cross-modal accuracy and its actual ability to predict what subjects do? If the gap is large, published cross-modal AUC values are inflated by proxy-chain noise and should be systematically deflated in interpretation. If the gap is small, the EEG labels are good behavioral proxies and the cross-modal program is methodologically sound.</p>
+<p>A secondary test addresses the contrarian's fitness-confound critique at the available scale: resting heart rate (extractable from the pre-task ECG baseline in the OpenNeuro recording) is a fitness proxy. Including it as a covariate in the behavioral-prediction model tests whether the HRV-performance association survives a minimal fitness correction, without requiring VO2max measurement.</p>
+<p><strong>Test design</strong>: On the OpenNeuro dataset, train parallel XGBoost models with the same HRV + HRnV + Catch22 feature set predicting: (a) EEG-derived cognitive load labels [published comparison]; (b) actual n-back accuracy (proportion correct per subject per condition); (c) n-back accuracy residualized for resting heart rate. Compare cross-validated AUC/R² across all three. Report the gap between (a) and (b) as the double-proxy inflation estimate.</p>
+<p><strong>Measurable prediction</strong>: If EEG labels are meaningful proxies for behavioral performance, models (a) and (b) will produce comparable cross-validated performance (&lt; 0.05 AUC difference). If the gap exceeds 0.10, the EEG-label-based validation literature is systematically inflated. Model (c) tests whether resting heart rate accounts for a fitness-mediated component of the HRV-behavior correlation; a drop of &gt; 30% in R² when resting heart rate is controlled raises the fitness-confound concern to a threshold requiring full VO2max follow-up.</p>
+<p><strong>Failure conditions</strong>: If model (b) substantially outperforms model (a) for any HRV feature set, the EEG labels are noisier than behavioral accuracy — an unusual finding that suggests EEG feature engineering is degrading rather than clarifying the cognitive signal. If models (a), (b), and (c) produce comparable results with minimal fitness-correction impact, the pragmatist's feature pipeline is validated for behavioral cognitive monitoring and the contrarian's fitness concern is not supported at this dataset scale.</p>
+<p><strong>Compute requirements</strong>: Same pipeline as Hypothesis 1; adds one alternate outcome variable column; total compute across H1 + H2 approximately 45–55 minutes CPU.</p>
+<h4 id="hyp-final-hypothesis-3-hrnv-multi-scale-metrics-add-cognitive-load-information-beyond-rmssd-particularly-for-the-behavioral-performance-target-that-frequency-domain-metrics-cannot-reach">Final Hypothesis 3: HRnV Multi-Scale Metrics Add Cognitive Load Information Beyond RMSSD, Particularly for the Behavioral-Performance Target That Frequency-Domain Metrics Cannot Reach</h4>
+<p><strong>Rationale</strong>: The pragmatist's HRnV domain-transfer hypothesis is preserved here but reoriented by H1 and H2. After the respiratory deconfounding step in H1, HF-HRV is expected to lose predictive power (if the contrarian is right). RMSSD may survive better (it reflects beat-to-beat differences, less frequency-band specific). HRnV-2 and HRnV-3 metrics probe intermediate timescales via subsampling rather than frequency decomposition — making them less susceptible to respiratory rate confounding than HF-HRV, while capturing more temporal structure than RMSSD alone. The hypothesis is that HRnV metrics will show smaller percentage drop in predictive AUC after respiratory deconfounding than HF-HRV, and will show comparable or better performance than RMSSD for the behavioral n-back accuracy target from H2.</p>
+<p>This directly arbitrates between the innovator's "unified bandwidth" claim and the pragmatist's "validated incremental improvement" approach. The innovator proposes permutation entropy as the respiratory-rate-robust measure; this hypothesis tests whether the simpler HRnV multi-scale approach achieves the same immunity with less computational overhead. It also tests whether the HRnV advantage demonstrated in clinical triage (<a class="cite" href="#ref-niu2021hrnvcalc">Niu et al. 2021</a>) transfers to cognitive monitoring when the ground truth is behavioral rather than EEG-derived.</p>
+<p><strong>Test design</strong>: Within the same pipeline as H1 and H2, compare percentage AUC reduction from H1's respiratory deconfounding step across three metric classes: HF-HRV (expected to drop most), RMSSD (expected to drop less), and HRnV-2/HRnV-3 (predicted to drop least). Then evaluate all metric classes against the behavioral n-back accuracy target from H2.</p>
+<p><strong>Measurable prediction</strong>: HRnV-2 RMSSD retains ≥ 70% of its pre-deconfounding predictive AUC after respiratory rate is controlled, compared to HF-HRV which retains &lt; 50%. Additionally, the HRnV-augmented feature set achieves ≥ 0.05 higher AUC than RMSSD alone for predicting behavioral n-back accuracy (the H2 target), replicating the triage advantage in a cognitive-monitoring context.</p>
+<p><strong>Failure conditions</strong>: If HRnV metrics drop comparably to HF-HRV after respiratory deconfounding (all metrics retain &lt; 50% of pre-deconfounding AUC), the respiratory confound is not frequency-specific and the contrarian's strongest version is supported. If HRnV and RMSSD perform equivalently for behavioral accuracy (&lt; 0.02 AUC difference), the multi-scale extension offers no cognitive-monitoring advantage and the pragmatist's H3 original hypothesis is rejected.</p>
+<p><strong>Compute requirements</strong>: Same pipeline; HRnV extraction adds &lt; 5 minutes to H1+H2 runtime. Total for all three hypotheses: approximately 50–60 minutes CPU.</p>
+<h4 id="hyp-unresolved-disagreements-not-flattened">Unresolved Disagreements — Not Flattened</h4>
+<p><strong>1. Fitness confound in the NIM — genuinely undecidable on OpenNeuro data</strong></p>
+<p>The contrarian's most consequential hypothesis — that the resting HRV-cognition correlation is explained by cardiovascular fitness, not neurovisceral integration — cannot be settled on the OpenNeuro dataset or any dataset lacking VO2max measurement. The pragmatist's resting-heart-rate proxy (H2) provides a weak test but not a definitive one. The innovator implicitly accepts the NIM framework; the contrarian rejects it. This disagreement requires a purpose-built dataset with fitness assessment alongside cognitive performance and HRV, and it is the field's most important uncontrolled confound. It remains open.</p>
+<p><strong>2. Biofeedback: breathing mechanism vs. structural Goodhart trap</strong></p>
+<p>The contrarian argues that the active ingredient in HRV biofeedback is breathing rate, not feedback — a claim testable only by a metronome-only vs. HRV-feedback RCT that is beyond single-session compute. The innovator argues that even the breathing effect will exhibit structural transfer failure because the ANS optimizes context-specifically. These predictions differ: the contrarian predicts metronome-only = HRV feedback; the innovator predicts both conditions show in-session gains but neither transfers. Both predictions are compatible with <a class="cite" href="#ref-bose2026meditation">Bose 2026</a>'s three failure modes but for different reasons. This disagreement is unresolvable computationally and requires a multi-session RCT with follow-up assessment at minimum 4 weeks post-intervention.</p>
+<p><strong>3. Whether RSA phase carries genuine cognitive load information</strong></p>
+<p>The innovator proposes that cross-spectral phase between RR and respiration is an untapped cognitive signal. H1 tests whether this phase survives respiratory deconfounding. But the contrarian would note that "RSA phase" computed from ECG-derived respiratory rate is partly circular (the respiratory signal itself is derived from the cardiac signal via RSA), and that a genuine test requires independent high-quality respiratory measurement. The phase hypothesis is the most innovative contribution of this synthesis and the most methodologically fragile. H1 tests a necessary condition (phase adds unique information) but not a sufficient one (the respiratory circularity problem may inflate the apparent effect). This disagreement can be partially addressed by comparing ECG-derived respiratory rate against a concurrent independent respiratory signal if such data becomes available.</p>
+<h4 id="hyp-final-hypothesis-summary">Final Hypothesis Summary</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Core Claim</th><th>Primary Input Perspectives</th><th>Key Test</th><th>Failure Condition</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Respiratory rate explains most HRV-EEG cross-modal correspondence; RSA phase may survive deconfounding</td><td>Contrarian (main driver) + Innovator (phase test) + Pragmatist (pipeline)</td><td>Compare HRV-only vs. respiratory-only vs. HRV+respiratory AUC; add phase as candidate feature</td><td>HRV retains &gt; 0.10 unique AUC above respiratory baseline → confound rejected</td></tr>
+<tr><td>2</td><td>HRV predicts behavioral n-back accuracy less well than it predicts EEG-derived labels; gap quantifies double-proxy inflation</td><td>Contrarian (meta-critique) + Pragmatist (execution)</td><td>Run same feature set on EEG labels vs. n-back accuracy vs. fitness-adjusted accuracy</td><td>Models (a) and (b) within 0.05 AUC → EEG labels are valid proxies</td></tr>
+<tr><td>3</td><td>HRnV multi-scale metrics are more respiratory-rate-robust than HF-HRV and add behavioral prediction above RMSSD</td><td>Pragmatist (main driver) + Innovator (bandwidth framing)</td><td>Measure AUC retention after respiratory deconfounding across metric classes; compare to behavioral target</td><td>HRnV drops comparably to HF-HRV → confound is not frequency-specific</td></tr>
+</tbody></table></div>
+    </article>
+
+    <hr class="section-divider">
+
+    <section id="references">
+      <h2>References</h2>
+      <p style="color:var(--text-dim); font-size:0.92rem; margin-top:-0.5rem;">All 15 sources cited above, in alphabetical order by first author. Every entry links to a locally-stored copy of the original PDF (downloaded from arXiv) alongside the source's abstract page.</p>
+
+<article class="ref-entry" id="ref-baig2025arrhythmiavision">
+  <div class="ref-main">
+    <h3 class="ref-title">ArrhythmiaVision: Resource-Conscious Deep Learning Models with Visual Explanations for ECG Arrhythmia Classification</h3>
+    <p class="ref-authors">Zuraiz Baig, Sidra Nasir, Rizwan Ahmed Khan, Muhammad Zeeshan Ul Haque &middot; 2025</p>
+    <p class="ref-venue">arXiv preprint arXiv:2505.03787</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Cardiac arrhythmias are a leading cause of life-threatening cardiac events, highlighting the urgent need for accurate and timely detection. Electrocardiography (ECG) remains the clinical gold standard for arrhythmia diagnosis; however, manual interpretation is time-consuming, dependent on clinical expertise, and prone to human error. Although deep learning has advanced automated ECG analysis, many existing models abstract away the signal&#x27;s intrinsic temporal and morphological features, lack interpretability, and are computationally intensive-hindering their deployment on resource-constrained platforms. In this work, we propose two novel lightweight 1D convolutional neural networks, ArrhythmiNet V1 and V2, optimized for efficient, real-time arrhythmia classification on edge devices. Inspire...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2505.03787" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2505.03787" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-bose2026meditation">
+  <div class="ref-main">
+    <h3 class="ref-title">Why Meditation Wearables Fail: Reward Misspecification in Closed-Loop EEG and Biofeedback Systems</h3>
+    <p class="ref-authors">Joy Bose &middot; 2026</p>
+    <p class="ref-venue">arXiv preprint arXiv:2605.28223</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Consumer EEG headbands, HRV biofeedback devices, and closed-loop neurostimulation systems share a fundamental design flaw: they reward measurable proxy signals rather than the outcomes they claim to produce. When a user optimises for calm EEG, HRV coherence, or breathing resonance, their brain learns to produce those signals through whatever strategy is most efficient, including strategies unrelated to the intended benefit. We formalise this as reward misspecification: the policy maximising proxy reward R_proxy is not the policy maximising true intended outcome V_target. This produces three failure modes: proxy mismatch, strategy shortcutting, and transfer failure. We review how existing devices including Muse, HeartMath, Unyte IOM2, and clinical neurofeedback systems instantiate these fai...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2605.28223" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2605.28223" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-calvetti2021mining">
+  <div class="ref-main">
+    <h3 class="ref-title">Mining the Mind: Linear Discriminant Analysis of MEG source reconstruction time series supports dynamic changes in deep brain regions during meditation sessions</h3>
+    <p class="ref-authors">D. Calvetti, B. Johnson, A. Pascarella, F. Pitolli, E. Somersalo, B. Vantaggi &middot; 2021</p>
+    <p class="ref-venue">arXiv preprint arXiv:2101.12559 &middot; doi:<a href="https://doi.org/10.1007/s10548-021-00874-w">10.1007/s10548-021-00874-w</a></p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Meditation practices have been claimed to have a positive effect on the regulation of mood and emotion for quite some time by practitioners, and in recent times there has been a sustained effort to provide a more precise description of the changes induced by meditation on human brain. Longitudinal studies have reported morphological changes in cortical thickness and volume in selected brain regions due to meditation practice, which is interpreted as evidence for effectiveness of it beyond the subjective self reporting. Evidence based on real time monitoring of meditating brain by functional imaging modalities such as MEG or EEG remains a challenge. In this article we consider MEG data collected during meditation sessions of experienced Buddhist monks practicing focused attention (Samatha) ...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://doi.org/10.1007/s10548-021-00874-w" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2101.12559" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-cobb2025beyond">
+  <div class="ref-main">
+    <h3 class="ref-title">Beyond Cortisol! Physiological Indicators of Welfare for Dogs: Deficits, Misunderstandings and Opportunities</h3>
+    <p class="ref-authors">ML Cobb, AG Jimenez, NA Dreschel &middot; 2025</p>
+    <p class="ref-venue">arXiv preprint arXiv:2502.11384 &middot; doi:<a href="https://doi.org/10.1080/10888705.2025.2572616">10.1080/10888705.2025.2572616</a></p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>This paper aims to initiate new conversations about the use of physiological indicators when assessing the welfare of dogs. There are significant concerns about construct validity - whether the measures used accurately reflect welfare. The goal is to provide recommendations for future inquiry and encourage debate. We acknowledge that the scientific understanding of animal welfare has evolved and bring attention to the shortcomings of commonly used biomarkers like cortisol. These indicators are frequently used in isolation and with limited salient dog descriptors, so fail to reflect the canine experience adequately. Using a systems approach, we explore various physiological systems and alternative indicators, such as heart rate variability and oxidative stress, to address this limitation. I...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://doi.org/10.1080/10888705.2025.2572616" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2502.11384" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-kang2020interoception">
+  <div class="ref-main">
+    <h3 class="ref-title">Interoception Underlies The Therapeutic Effects of Mindfulness Meditation for Post-Traumatic Stress Disorder: A Randomized Clinical Trial</h3>
+    <p class="ref-authors">Seung Suk Kang, Ph. D., Scott R. Sponheim, Ph. D., Kelvin O. Lim, M. D &middot; 2020</p>
+    <p class="ref-venue">arXiv preprint arXiv:2010.06078</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Mindfulness-based interventions have proven its efficacy in treating post-traumatic stress disorder (PTSD), but the underlying neurobiological mechanism is unknown. To determine the neurobiological mechanism of action of mindfulness-based stress reduction (MBSR) treating PTSD, we conducted a randomized clinical trial (RCT) in which 98 veterans with PTSD were randomly assigned to receive MBSR therapy (n = 47) or present-centered group therapy (PCGT; n = 51; an active-control condition). Pre- and post-intervention measures of PTSD symptom severity (PTSD Checklist) and brain activity measures of electroencephalography (EEG) were assessed, including spectral power of spontaneous neural oscillatory activities during resting and meditation periods, time-frequency (TF) power of cognitive task-rel...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2010.06078" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2010.06078" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-keskin2026fast">
+  <div class="ref-main">
+    <h3 class="ref-title">The Fast Lane Hypothesis: Von Economo Neurons Implement a Biological Speed-Accuracy Tradeoff</h3>
+    <p class="ref-authors">Esila Keskin &middot; 2026</p>
+    <p class="ref-venue">arXiv preprint arXiv:2604.09229</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Von Economo neurons (VENs) are large bipolar projection neurons found exclusively in the anterior cingulate cortex (ACC) and frontal insula of species with complex social cognition, including humans, great apes, and cetaceans. Their selective depletion in frontotemporal dementia (FTD) and altered development in autism implicate them in rapid social decision-making, yet no computational model of VEN function has previously existed. We introduce the Fast Lane Hypothesis: VENs implement a biological speed-accuracy tradeoff (SAT) by providing a sparse, fast projection pathway that enables rapid social decisions at the cost of deliberate processing accuracy. We model VENs as fast leaky integrate-and-fire (LIF) neurons with membrane time constant 5 ms and sparse dendritic fan-in of eight afferen...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2604.09229" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2604.09229" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-kosch2020workloadaware">
+  <div class="ref-main">
+    <h3 class="ref-title">Workload-Aware Systems and Interfaces for Cognitive Augmentation</h3>
+    <p class="ref-authors">Thomas Kosch &middot; 2020</p>
+    <p class="ref-venue">arXiv preprint arXiv:2010.07703</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>In today&#x27;s society, our cognition is constantly influenced by information intake, attention switching, and task interruptions. This increases the difficulty of a given task, adding to the existing workload and leading to compromised cognitive performances. The human body expresses the use of cognitive resources through physiological responses when confronted with a plethora of cognitive workload. This temporarily mobilizes additional resources to deal with the workload at the cost of accelerated mental exhaustion. We predict that recent developments in physiological sensing will increasingly create user interfaces that are aware of the user&#x27;s cognitive capacities, hence able to intervene when high or low states of cognitive workload are detected.</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2010.07703" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2010.07703" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-li2025beyond">
+  <div class="ref-main">
+    <h3 class="ref-title">Beyond Single-Channel: Multichannel Signal Imaging for PPG-to-ECG Reconstruction with Vision Transformers</h3>
+    <p class="ref-authors">Xiaoyan Li, Shixin Xu, Faisal Habib, Arvind Gupta, Huaxiong Huang &middot; 2025</p>
+    <p class="ref-venue">arXiv preprint arXiv:2505.21767</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Reconstructing ECG from PPG is a promising yet challenging task. While recent advancements in generative models have significantly improved ECG reconstruction, accurately capturing fine-grained waveform features remains a key challenge. To address this, we propose a novel PPG-to-ECG reconstruction method that leverages a Vision Transformer (ViT) as the core network. Unlike conventional approaches that rely on single-channel PPG, our method employs a four-channel signal image representation, incorporating the original PPG, its first-order difference, second-order difference, and area under the curve. This multi-channel design enriches feature extraction by preserving both temporal and physiological variations within the PPG. By leveraging the self-attention mechanism in ViT, our approach ef...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2505.21767" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2505.21767" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-niu2021hrnvcalc">
+  <div class="ref-main">
+    <h3 class="ref-title">HRnV-Calc: A software package for heart rate n-variability and heart rate variability analysis</h3>
+    <p class="ref-authors">Chenglin Niu, Dagang Guo, Marcus Eng Hock Ong, Zhi Xiong Koh, Andrew Fu Wah Ho, Zhiping Lin, Chengyu Liu, Gari D. Clifford, Nan Liu &middot; 2021</p>
+    <p class="ref-venue">arXiv preprint arXiv:2111.09649</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Objective: Heart rate variability (HRV) has been proven to be an important indicator of physiological status for numerous applications. Despite the progress and active developments made in HRV metric research over the last few decades, the representation of the heartbeat sequence upon which HRV is based has received relatively little attention. The recently introduced heart rate n-variability (HRnV) offers an alternative to R-to-R peak interval representations which complements conventional HRV analysis by considering HRV behavior on varying scales. Although HRnV has been shown to improve triage in pilot studies, there is currently no open and standard software to support future research of HRnV and its broader clinical applications.</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2111.09649" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2111.09649" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-pradeep2026crossmodal">
+  <div class="ref-main">
+    <h3 class="ref-title">Cross-Modal Computational Model of Brain-Heart Interactions via HRV and EEG Feature</h3>
+    <p class="ref-authors">Malavika Pradeep, Akshay Sasi, Nusaibah Farrukh, Rahul Venugopal, Elizabeth Sherly &middot; 2026</p>
+    <p class="ref-venue">arXiv preprint arXiv:2601.06792</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>The electroencephalogram (EEG) has been the gold standard for quantifying mental workload; however, due to its complexity and non-portability, it can be constraining. ECG signals, which are feasible on wearable equipment pieces such as headbands, present a promising method for cognitive state monitoring. This research explores whether electrocardiogram (ECG) signals are able to indicate mental workload consistently and act as surrogates for EEG-based cognitive indicators. This study investigates whether ECG-derived features can serve as surrogate indicators of cognitive load, a concept traditionally quantified using EEG. Using a publicly available multimodal dataset (OpenNeuro) of EEG and ECG recorded during working-memory and listening tasks, features of HRV and Catch22 descriptors are ex...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2601.06792" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2601.06792" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-rosas2023bayesian">
+  <div class="ref-main">
+    <h3 class="ref-title">Bayesian at heart: Towards autonomic outflow estimation via generative state-space modelling of heart rate dynamics</h3>
+    <p class="ref-authors">Fernando E. Rosas, Diego Candia-Rivera, Andrea I Luppi, Yike Guo, Pedro A. M. Mediano &middot; 2023</p>
+    <p class="ref-venue">arXiv preprint arXiv:2303.04863</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Recent research is revealing how cognitive processes are supported by a complex interplay between the brain and the rest of the body, which can be investigated by the analysis of physiological features such as breathing rhythms, heart rate, and skin conductance. Heart rate dynamics are of particular interest as they provide a way to track the sympathetic and parasympathetic outflow from the autonomic nervous system, which is known to play a key role in modulating attention, memory, decision-making, and emotional processing. However, extracting useful information from heartbeats about the autonomic outflow is still challenging due to the noisy estimates that result from standard signal-processing methods. To advance this state of affairs, we propose a paradigm shift in how we conceptualise ...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2303.04863" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2303.04863" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-santos2025realtime">
+  <div class="ref-main">
+    <h3 class="ref-title">Real-Time, Single-Ear, Wearable ECG Reconstruction, R-Peak Detection, and HR/HRV Monitoring</h3>
+    <p class="ref-authors">Carlos Santos, Sebastian Frey, Andrea Cossettini, Luca Benini, Victor Kartsch &middot; 2025</p>
+    <p class="ref-venue">arXiv preprint arXiv:2505.01738</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Biosignal monitoring, in particular heart activity through heart rate (HR) and heart rate variability (HRV) tracking, is vital in enabling continuous, non-invasive tracking of physiological and cognitive states. Recent studies have explored compact, head-worn devices for HR and HRV monitoring to improve usability and reduce stigma. However, this approach is challenged by the current reliance on wet electrodes, which limits usability, the weakness of ear-derived signals, making HR/HRV extraction more complex, and the incompatibility of current algorithms for embedded deployment. This work introduces a single-ear wearable system for real-time ECG parameter estimation, which directly runs on BioGAP, an energy-efficient device for biosignal acquisition and processing.</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2505.01738" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2505.01738" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-sasi2026unveiling">
+  <div class="ref-main">
+    <h3 class="ref-title">Unveiling the Heart-Brain Connection: An Analysis of ECG in Cognitive Performance</h3>
+    <p class="ref-authors">Akshay Sasi, Malavika Pradeep, Nusaibah Farrukh, Rahul Venugopal, Elizabeth Sherly &middot; 2026</p>
+    <p class="ref-venue">arXiv preprint arXiv:2601.01424</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Understanding the interaction of neural and cardiac systems during cognitive activity is critical to advancing physiological computing. Although EEG has been the gold standard for assessing mental workload, its limited portability restricts its real-world use. Widely available ECG through wearable devices proposes a pragmatic alternative. This research investigates whether ECG signals can reliably reflect cognitive load and serve as proxies for EEG-based indicators. In this work, we present multimodal data acquired from two different paradigms involving working-memory and passive-listening tasks. For each modality, we extracted ECG time-domain HRV metrics and Catch22 descriptors against EEG spectral and Catch22 features, respectively. We propose a cross-modal XGBoost framework to project t...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2601.01424" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2601.01424" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-vazifeh2025manifold">
+  <div class="ref-main">
+    <h3 class="ref-title">Manifold Learning for Personalized and Label-Free Detection of Cardiac Arrhythmias</h3>
+    <p class="ref-authors">Amir Reza Vazifeh, Jason W. Fleischer &middot; 2025</p>
+    <p class="ref-venue">arXiv preprint arXiv:2506.16494 &middot; doi:<a href="https://doi.org/10.1016/j.imu.2026.101770">10.1016/j.imu.2026.101770</a></p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Electrocardiograms (ECGs) provide non-invasive measurements of heart activity and are established tools for detecting cardiac arrhythmias. Although supervised machine learning has emerged as a promising approach for automated heartbeat classification, substantial variations in ECG signals across individuals and leads, combined with inconsistent labeling standards and dataset biases, make it difficult to develop generalizable models. Dimensionality reduction maps high-dimensional data into a lower-dimensional space while preserving the underlying structure, enabling visualization and pattern discovery. Conventional methods, e.g., principal component analysis, prioritize large variances and typically overlook subtle yet clinically relevant patterns. Here, we show that nonlinear dimensionalit...</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://doi.org/10.1016/j.imu.2026.101770" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2506.16494" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+
+<article class="ref-entry" id="ref-cukic2021heart">
+  <div class="ref-main">
+    <h3 class="ref-title">When heart beats differently in depression: a review of HRV measures</h3>
+    <p class="ref-authors">Milena Čukić, Danka Savić, Julia Sidorova &middot; 2021</p>
+    <p class="ref-venue">arXiv preprint arXiv:2110.08621</p>
+    <details class="ref-abstract"><summary>Abstract</summary><p>Background and Objective: The connection between depression and autonomous nervous system (ANS) is well documented in scientific literature. Heart rate variability (HRV) is a rich source of information for studying the dynamics of this relation. Disturbed heart dynamics in depression seriously increases mortality risk. Technical sciences help improve early detection and monitoring and offer more accurate management of treatment. Based on advances in computational power, information theory, complex systems dynamics, and nonlinear analysis applied to physiological complexity, we can now turn to novel biomarkers extracted from electrophysiological signals. This work is a cross-sectional analysis with methodological commentary of application of nonlinear measures of HRV related to depression.</p></details>
+    <div class="ref-links">
+      <a class="ref-btn ref-btn-pdf" href="https://arxiv.org/abs/2110.08621" target="_blank" rel="noopener">&#128196; Local PDF</a>
+      <a class="ref-btn ref-btn-ext" href="https://arxiv.org/abs/2110.08621" target="_blank" rel="noopener">arXiv page</a>
+    </div>
+  </div>
+</article>
+    </section>
+
+    <footer class="page-footer">
+      Built from <code>hrv-cognitive-science-kb-claude-v4</code> (AutoResearchClaw pipeline, stages 1&ndash;8) &middot;
+      Seed bibliography: 148 references from a personal Zotero library (15 used as operative cards) &middot;
+      This report and its cited PDFs are stored locally in the run's <code>report/</code> deliverable directory.
+    </footer>
+  </main>
+</div>
+</body>
+</html>
