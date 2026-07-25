@@ -86,7 +86,6 @@ url     = "https://abcsds.github.io/pulsarMap/"
 repo    = "abcsds/pulsarMap"
 tags    = ["generative", "fork", "SVG"]
 featured = true
-note    = "Live render needs GitHub Pages enabled on the fork at go-live."
 
 [[project]]
 section = "creative"
