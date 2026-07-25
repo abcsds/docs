@@ -43,6 +43,16 @@ ARROW = ('<svg class="arr" width="12" height="12" viewBox="0 0 24 24" fill="none
          'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
          '<path d="M7 17L17 7M9 7h8v8"/></svg>')
 
+LINK_SVG = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"/>'
+            '<path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></svg>')
+
+
+def copy_btn(anchor: str, label: str) -> str:
+    return (f'<button class="copy" type="button" data-anchor="{esc(anchor)}" '
+            f'aria-label="Copy link to {esc(label)}" title="Copy link">{LINK_SVG}</button>')
+
 
 def esc(s: object) -> str:
     return html.escape(str(s), quote=True)
@@ -110,8 +120,9 @@ def project_card(p: dict, thumbs: dict) -> str:
     code = (f'<a class="lnk code" href="https://github.com/{esc(repo)}" target="_blank" '
             f'rel="noopener">Code{ARROW}</a>') if repo else ""
     note = f'<p class="note">{esc(p["note"])}</p>' if p.get("note") else ""
-    return f"""      <article class="card{extra}" data-tags="{esc(data_tags(p.get('tags')))}">
+    return f"""      <article class="card{extra}" id="p-{esc(slug)}" data-tags="{esc(data_tags(p.get('tags')))}">
         {media}{wm}
+        {copy_btn('p-' + slug, p['title'])}
         <div class="overlay">
           <h3>{title_link}</h3>
           <p class="blurb">{esc(p.get('blurb', ''))}</p>
@@ -128,8 +139,9 @@ def kb_card(k: dict, thumbs: dict) -> str:
     extra += " kb"
     kind = esc(k.get("kind", "Knowledge base"))
     title_link = f'<a class="stretched" href="kbs/{esc(slug)}/">{esc(k["title"])}</a>'
-    return f"""      <article class="card{extra}" data-tags="{esc(data_tags(k.get('tags')))}">
+    return f"""      <article class="card{extra}" id="kb-{esc(slug)}" data-tags="{esc(data_tags(k.get('tags')))}">
         {media}{wm}
+        {copy_btn('kb-' + slug, k['title'])}
         <div class="overlay">
           <span class="kind">{kind}</span>
           <h3>{title_link}</h3>
@@ -189,7 +201,7 @@ def build(src: Path, out: Path) -> None:
             sections_html.append(
                 f"""    <section class="sec" id="{esc(s)}">
       <details class="archive">
-        <summary>{label} <span class="count">{len(cards)}</span> · {blurb}</summary>
+        <summary>{label} <span class="count">{len(cards)}</span> · {blurb} {copy_btn(s, labels.get(s, s) + " section")}</summary>
         <div class="grid">
 {grid}
         </div>
@@ -199,7 +211,8 @@ def build(src: Path, out: Path) -> None:
         else:
             header = (
                 f'<div class="sec-head"><h2 id="{esc(s)}">{label} '
-                f'<span class="count">{len(cards)}</span></h2>'
+                f'<span class="count">{len(cards)}</span>'
+                f'{copy_btn(s, labels.get(s, s) + " section")}</h2>'
                 f'<p class="sec-blurb">{blurb}</p></div>'
             )
             sections_html.append(

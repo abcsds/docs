@@ -59,4 +59,24 @@
   });
 
   apply();
+
+  /* Copy deep-link to a card or section */
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var id = btn.getAttribute("data-anchor");
+      var url = location.origin + location.pathname + "#" + id;
+      function done() { btn.classList.add("copied"); setTimeout(function () { btn.classList.remove("copied"); }, 1300); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, done);
+      } else {
+        var t = document.createElement("textarea");
+        t.value = url; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.focus(); t.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(t); done();
+      }
+      if (history.replaceState) history.replaceState(null, "", "#" + id);
+    });
+  });
 })();
