@@ -65,10 +65,35 @@
       }
     }
     btn.setAttribute("count", breaks.length);
-    // The masthead is fixed: keep content below it, and the fixed footer from covering the page end.
-    var mast = $(".masthead"), foot = $(".page__footer");
+    // As main.min.js: body clears the fixed masthead; the desktop sidebar too (unless "Follow" shows).
+    var mast = $(".masthead"), sidebar = $(".sidebar"), follow = $(".author__urls-wrapper button");
     if (mast) document.body.style.paddingTop = mast.offsetHeight + "px";
-    if (foot) { document.body.style.paddingBottom = "0"; document.body.style.marginBottom = foot.offsetHeight + "px"; }
+    if (sidebar && mast) sidebar.style.paddingTop = follow && follow.offsetParent !== null ? "" : mast.offsetHeight + "px";
+  }
+
+  /* ---------- Fixed footer: reserve its full outer height below the content (main.min.js) ---------- */
+  function fitFooter() {
+    var foot = $(".page__footer");
+    if (!foot) return;
+    var cs = getComputedStyle(foot);
+    document.body.style.paddingBottom = "0";
+    document.body.style.marginBottom = (foot.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)) + "px";
+  }
+  window.addEventListener("resize", fitFooter);
+  window.addEventListener("load", fitFooter);
+  fitFooter();
+
+  /* ---------- Sidebar "Follow" button (narrow screens) toggles the author links ---------- */
+  var followBtn = $(".author__urls-wrapper button"), authorUrls = $(".author__urls");
+  if (followBtn && authorUrls) {
+    followBtn.addEventListener("click", function () {
+      var shown = getComputedStyle(authorUrls).display !== "none";
+      authorUrls.style.display = shown ? "none" : "block";
+      followBtn.classList.toggle("open");
+    });
+    window.addEventListener("resize", function () {
+      if (getComputedStyle(authorUrls).display === "none" && window.innerWidth >= 925) authorUrls.style.display = "block";
+    });
   }
   if (nav && btn && vlinks && hlinks) {
     btn.addEventListener("click", function () { hlinks.classList.toggle("hidden"); btn.classList.toggle("close"); });
@@ -79,8 +104,8 @@
   }
 
   /* ---------- Tag filtering ---------- */
-  var cards = $$(".docs-card");
-  var chips = $$(".docs-chip");
+  var cards = $$(".docs-grid .grid__item");
+  var chips = $$(".docs-filter .docs-tag");
   var sections = $$(".docs-section");
   var note = $("#filter-note");
   var empty = $("#empty-state");
@@ -96,15 +121,12 @@
       if (match) shown++;
     });
     sections.forEach(function (s) {
-      s.classList.toggle("hidden", s.querySelectorAll(".docs-card:not(.hidden)").length === 0);
+      s.classList.toggle("hidden", s.querySelectorAll(".grid__item:not(.hidden)").length === 0);
     });
     var arch = $(".docs-archive");
-    if (arch && active && arch.querySelectorAll(".docs-card:not(.hidden)").length) arch.setAttribute("open", "");
+    if (arch && active && arch.querySelectorAll(".grid__item:not(.hidden)").length) arch.setAttribute("open", "");
     chips.forEach(function (ch) {
-      var t = ch.getAttribute("data-tag") || "";
-      var on = t === active || (ch.classList.contains("docs-chip--reset") && !active);
-      ch.classList.toggle("btn--inverse", !on && !ch.classList.contains("docs-chip--reset"));
-      ch.setAttribute("aria-pressed", on ? "true" : "false");
+      ch.setAttribute("aria-pressed", (ch.getAttribute("data-tag") || "") === active ? "true" : "false");
     });
     if (note) note.textContent = active ? shown + " matching “" + active + "”" : "";
     if (empty) empty.classList.toggle("show", shown === 0);
@@ -115,19 +137,16 @@
   chips.forEach(function (ch) { ch.addEventListener("click", function () { setTag(ch.getAttribute("data-tag") || ""); }); });
   var clearBtn = $("#clear-filter");
   if (clearBtn) clearBtn.addEventListener("click", function () { active = ""; apply(); });
-  $$(".docs-card .docs-tag").forEach(function (t) {
-    t.addEventListener("click", function (e) { e.preventDefault(); setTag(t.getAttribute("data-tag") || ""); });
-  });
 
   apply();
 
-  /* ---------- Copy a deep-link to a card or section ---------- */
-  $$(".docs-copy").forEach(function (b) {
-    b.addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();   // inside <summary> / over a stretched link
-      var id = b.getAttribute("data-anchor");
+  /* ---------- Permalink icons copy a deep link to their card or section ---------- */
+  $$(".docs-permalink").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();   // also inside the archive's <summary>
+      var id = (a.getAttribute("href") || "").slice(1);
       var url = location.origin + location.pathname + "#" + id;
-      function done() { b.classList.add("copied"); setTimeout(function () { b.classList.remove("copied"); }, 1300); }
+      function done() { a.classList.add("copied"); setTimeout(function () { a.classList.remove("copied"); }, 1300); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done, done);
       } else {

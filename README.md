@@ -16,12 +16,15 @@ then copies `assets/`, `kbs/`, and `CNAME` into the output. The build is wrapped
 it is reproducible and CI-friendly.
 
 **Look and feel** is the [albertobarradas.com](https://albertobarradas.com) theme (AcademicPages),
-not a lookalike: `assets/css/main.css`, `assets/css/fontawesome.css`, the Font Awesome webfonts and
-the favicons are vendored copies of the live site's files. The masthead markup in `generate.py`
-mirrors the main site's `_includes/masthead.html`. Only the project/KB grid is ours
-(`assets/css/docs.css`, built on the theme's `--global-*` colour variables so dark mode follows);
-`assets/app.js` reimplements the main site's greedy-nav and theme toggle without jQuery.
-When the main site's theme changes, refresh the copies and commit the diff:
+not a lookalike. The page is the theme's `archive` layout: masthead, author sidebar, `.archive`
+column, `grid__item` cards and footer, styled by vendored copies of the live site's compiled
+`assets/css/main.css`, `assets/css/fontawesome.css`, webfonts, favicons and avatar. The author
+sidebar is copied verbatim from the live site into `theme/sidebar.html`; masthead and footer markup
+in `generate.py` mirror the main site's `_includes/masthead.html` and `_includes/footer.html`.
+`assets/css/docs.css` only adds what the theme lacks (card grid that survives filtering, tag filter,
+permalink copy). `assets/app.js` reimplements the main site's `main.min.js` behaviour (greedy nav,
+theme toggle, Follow button, fixed-footer spacing) without jQuery.
+When the main site's theme or author profile changes, refresh the copies and commit the diff:
 
 ```sh
 tools/sync-theme.sh
@@ -46,7 +49,6 @@ blurb   = "One sentence."
 url     = "https://abcsds.github.io/MyThing/"   # where the card clicks through to
 repo    = "abcsds/MyThing"                       # adds a "Code ↗" link
 tags    = ["Rust", "TUI"]
-featured = true        # optional, accent border
 ```
 
 ## Add a knowledge base
@@ -60,7 +62,6 @@ section = "knowledge_bases"
 title   = "My KB"
 blurb   = "One sentence."
 slug    = "my-kb"          # must match the kbs/ folder name
-kind    = "Research knowledge base"
 tags    = ["HRV"]
 ```
 

@@ -76,7 +76,6 @@ blurb   = "Elementary cellular automata rendered as concentric rings — pattern
 url     = "https://abcsds.github.io/RadialAutomata/"
 repo    = "abcsds/RadialAutomata"
 tags    = ["generative", "crochet", "JavaScript"]
-featured = true
 
 [[project]]
 section = "creative"
@@ -85,7 +84,6 @@ blurb   = "My fork of the Voyager/Pioneer-style interstellar pulsar-map generato
 url     = "https://abcsds.github.io/pulsarMap/"
 repo    = "abcsds/pulsarMap"
 tags    = ["generative", "fork", "SVG"]
-featured = true
 
 [[project]]
 section = "creative"
@@ -174,7 +172,6 @@ section = "knowledge_bases"
 title   = "HRV in Cognitive Science"
 blurb   = "A knowledge base on heart-rate variability in cognitive modeling and the cognitive sciences."
 slug    = "hrv-cogsci-kb"
-kind    = "Research knowledge base"
 tags    = ["HRV", "cognition", "review"]
 
 # ─────────────────────────── Archive ───────────────────────────

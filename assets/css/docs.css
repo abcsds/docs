@@ -1,104 +1,41 @@
-/* docs.albertobarradas.com — gallery layer on top of the albertobarradas.com theme.
-   Chrome (masthead, footer, type, colours, buttons, dark mode) comes from the vendored
-   compiled theme in main.css; this file only lays out the project/KB grid and uses the
-   theme's own --global-* variables, so light/dark follow the main site automatically. */
+/* docs.albertobarradas.com — only what the albertobarradas.com theme (main.css) lacks.
+   Everything visible otherwise comes from the theme's own classes: masthead, sidebar,
+   .archive, .page__title, .page__meta, .page__taxonomy-item, .grid__item, .archive__item-*,
+   footer. Colours use the theme's --global-* variables so dark mode follows it. */
 
-/* Secondary text: the theme's --global-text-color-light is ~2:1 on white, too faint for body-size text. */
-:root { --docs-muted: color-mix(in srgb, var(--global-text-color) 72%, var(--global-bg-color)); }
+/* Card grid: the theme's .grid__item geometry (1 / 2 / 4 columns at 600 px and 768 px, 2.04 % gutter,
+   2em row gap) on CSS grid instead of nth-child floats, so filtered-out cards leave no holes. */
+.docs-grid { display: grid; grid-template-columns: 1fr; column-gap: 2.0408163265%; }
+.docs-grid .grid__item { width: auto; float: none; clear: none; margin: 0 0 2em; }
+@media (min-width: 37.5em) { .docs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 48em) { .docs-grid { grid-template-columns: repeat(4, 1fr); } }
+.docs-grid .archive__item-teaser a { display: block; text-decoration: none; }
+.docs-monogram { display: grid; place-items: center; aspect-ratio: 5 / 3; font-size: 2em; font-weight: bold;
+  color: var(--global-text-color-light); background: color-mix(in srgb, var(--global-text-color) 8%, var(--global-bg-color)); }
 
-/* Language switcher in the masthead (inline-styled on the main site). */
-#lang-switcher details { display: inline-block; position: relative; }
-#lang-switcher summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center;
-  gap: .25em; font-weight: normal; padding: .5rem 0; }
-#lang-switcher summary::-webkit-details-marker { display: none; }
-#lang-switcher summary::marker { content: ""; }
-#lang-switcher .lang-menu { position: absolute; right: 0; top: 100%; margin-top: .3em; padding: .3em 0;
-  display: flex; flex-direction: column; white-space: nowrap; background: var(--global-bg-color);
-  border: 1px solid var(--global-border-color); z-index: 30; }
-#lang-switcher .lang-menu a { padding: .3em 1em; font-weight: normal; }
-#theme-toggle a:focus-visible, #lang-switcher summary:focus-visible { outline: 2px solid var(--global-base-color); outline-offset: 2px; }
+.docs-section h2 .docs-permalink { opacity: .5; }
+.grid__item .archive__item-title .docs-permalink { opacity: 0; }   /* theme shows .5; reveal per card */
+.grid__item:hover .archive__item-title .docs-permalink, .grid__item .docs-permalink:focus-visible { opacity: .5; }
+@media (hover: none) { .grid__item .archive__item-title .docs-permalink { opacity: .5; } }
+.docs-permalink.copied::after { content: " copied"; font-size: .6em; font-weight: normal; }
+.grid__item, .docs-section h2 { scroll-margin-top: 90px; }
 
-/* Page */
-.docs-page { min-height: 40vh; }
-.docs-page > .page__title { margin-bottom: .5rem; }
-.docs-meta { margin: 0 0 1em; font-size: .75em; color: var(--docs-muted); }
+/* Tag filter: theme taxonomy tags, as buttons. */
+.docs-filter { font-size: .75em; }
+.docs-filter .page__taxonomy-item { font: inherit; cursor: pointer; color: var(--global-link-color);
+  background: transparent; }
+.docs-filter .page__taxonomy-item[aria-pressed="true"] { color: var(--global-text-color);
+  border-color: var(--global-text-color-light); font-weight: bold; }
+.docs-filter-note { color: var(--global-text-color-light); }
 
-/* Filter — the theme's .btn (inverse = idle, solid = active) */
-.docs-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .1em .35em; margin: 0 0 .5em; }
-.docs-filter__label { margin-right: .3em; font-size: .75em; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--docs-muted); }
-.docs-filter .btn { margin: 0; padding: .35em .8em; font-size: .6875em; }
-.docs-filter__note { margin-left: auto; font-size: .75em; color: var(--docs-muted); }
-.docs-filter .btn--inverse { color: var(--global-text-color) !important; border-color: var(--global-dark-border-color) !important; }
-.docs-filter .btn--inverse:hover { color: #fff !important; border-color: var(--global-base-color) !important; background-color: var(--global-base-color); }
+.docs-section.hidden, .grid__item.hidden { display: none; }
 
-/* Sections: h2 + hr, as on the main site's list pages */
-.docs-section { margin-bottom: 1em; }
-.docs-section.hidden { display: none; }
-.docs-section h2, .docs-card { scroll-margin-top: 90px; }
-.docs-count { margin-left: .25em; font-size: .6em; font-weight: 600; color: var(--docs-muted); }
-.docs-section__blurb { margin: 0 0 1.2em; font-size: .8em; }
-
-.docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2em 1.5em; }
-
-/* Card = the theme's .archive__item (teaser, title, excerpt) */
-.docs-card { position: relative; min-width: 0; }
-.docs-card.hidden { display: none; }
-.docs-card .archive__item-teaser { aspect-ratio: 16 / 10; border: 1px solid var(--global-dark-border-color); }
-.docs-card .archive__item-teaser a, .docs-card .archive__item-teaser img { display: block; width: 100%; height: 100%; }
-.docs-card .archive__item-teaser img { object-fit: cover; object-position: top left; }
-.docs-mono { display: grid; place-items: center; width: 100%; height: 100%; font-size: 2.4em; font-weight: 700;
-  letter-spacing: .04em; color: var(--docs-muted); background: var(--global-footer-bg-color); }
-.docs-card .archive__item-title { margin: .6em 0 .2em; font-size: 1em; line-height: 1.25; }
-.docs-card .archive__item-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }  /* whole card clickable */
-.docs-card .archive__item-excerpt { margin: 0 0 .6em; line-height: 1.45; }
-.docs-kind { margin: .7em 0 0; font-size: .625em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--global-base-color); }
-.docs-kind + .archive__item-title { margin-top: .2em; }
-.docs-note { margin: 0 0 .5em; font-size: .75em; font-style: italic; }
-.docs-card--featured .archive__item-teaser { border-color: var(--global-base-color); box-shadow: 0 3px 0 var(--global-base-color); }
-
-.docs-tags { display: flex; flex-wrap: wrap; gap: .3em; margin: 0 0 .5em; position: relative; z-index: 2; }
-.docs-tags:empty { display: none; }
-.docs-tag { font: inherit; font-size: .625em; line-height: 1.5; padding: .1em .6em; cursor: pointer;
-  color: var(--global-text-color); background: none; border: 1px solid var(--global-dark-border-color); border-radius: 4px; }
-.docs-tag:hover { border-color: var(--global-base-color); color: var(--global-base-color); }
-.docs-links { margin: 0; font-size: .75em; font-weight: 700; position: relative; z-index: 2; }
-.docs-links:empty { display: none; }
-.docs-links a + a { margin-left: 1em; }
-.docs-ext { font-size: .75em; margin-left: .15em; }
-
-/* Copy-link buttons */
-.docs-copy { position: relative; cursor: pointer; font: inherit; line-height: 1; padding: .25em .4em;
-  color: var(--docs-muted); background: none; border: 0; border-radius: 4px; }
-.docs-copy:hover, .docs-copy:focus-visible { color: var(--global-base-color); }
-.docs-copy--sec { margin-left: .25em; font-size: .6em; vertical-align: middle; opacity: 0; transition: opacity .15s ease; }
-.docs-section h2:hover .docs-copy--sec, .docs-copy--sec:focus-visible { opacity: 1; }
-.docs-copy--card { position: absolute; top: .45em; right: .45em; z-index: 3; font-size: .75em;
-  color: var(--global-text-color); background: var(--global-bg-color);
-  border: 1px solid var(--global-dark-border-color); opacity: 0; transition: opacity .15s ease; }
-.docs-card:hover .docs-copy--card, .docs-copy--card:focus-visible { opacity: 1; }
-.docs-copy.copied::after { content: "Copied"; position: absolute; top: 50%; right: calc(100% + .4em);
-  transform: translateY(-50%); padding: .15em .5em; font-size: .75rem; font-weight: 600; white-space: nowrap;
-  color: var(--global-bg-color); background: var(--global-text-color); border-radius: 4px; }
-@media (hover: none) { .docs-copy--card, .docs-copy--sec { opacity: .85; } }
-
-/* Archive: collapsed section whose summary is an h2 */
-.docs-archive > summary { cursor: pointer; list-style: none; border-bottom: 1px solid var(--global-border-color); }
+/* Archive section collapsed behind its heading. */
+.docs-archive > summary { cursor: pointer; list-style: none; }
 .docs-archive > summary::-webkit-details-marker { display: none; }
-.docs-archive > summary h2 { display: block; }
-.docs-archive > summary h2::before { content: "▸"; display: inline-block; width: 1em; color: var(--docs-muted); }
-.docs-archive[open] > summary h2::before { content: "▾"; }
-.docs-archive > .docs-section__blurb { margin-top: 1em; }
+.docs-archive > summary::marker { content: ""; }
+.docs-archive > summary h2::after { content: " ▸"; font-weight: normal; color: var(--global-text-color-light); }
+.docs-archive[open] > summary h2::after { content: " ▾"; }
 
-.docs-empty { display: none; padding: 3em 0; text-align: center; }
+.docs-empty { display: none; }
 .docs-empty.show { display: block; }
-.docs-empty .btn { margin-top: .8em; }
-
-@media (prefers-reduced-motion: reduce) {
-  .docs-copy--card, .docs-copy--sec { transition: none; }
-}
-@media (max-width: 540px) {
-  .docs-grid { grid-template-columns: 1fr; }
-  .docs-filter__note { display: none; }
-}
