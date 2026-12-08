@@ -15,6 +15,18 @@ Two kinds of content:
 then copies `assets/`, `kbs/`, and `CNAME` into the output. The build is wrapped in a flake so
 it is reproducible and CI-friendly.
 
+**Look and feel** is the [albertobarradas.com](https://albertobarradas.com) theme (AcademicPages),
+not a lookalike: `assets/css/main.css`, `assets/css/fontawesome.css`, the Font Awesome webfonts and
+the favicons are vendored copies of the live site's files. The masthead markup in `generate.py`
+mirrors the main site's `_includes/masthead.html`. Only the project/KB grid is ours
+(`assets/css/docs.css`, built on the theme's `--global-*` colour variables so dark mode follows);
+`assets/app.js` reimplements the main site's greedy-nav and theme toggle without jQuery.
+When the main site's theme changes, refresh the copies and commit the diff:
+
+```sh
+tools/sync-theme.sh
+```
+
 ```sh
 nix build              # -> ./result  (deployable static site)
 # or, without nix:

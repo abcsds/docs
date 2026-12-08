@@ -7,9 +7,14 @@ Usage: generate.py [SRCDIR] [OUTDIR]
 
 Reads SRCDIR/site.toml, emits OUTDIR/index.html, and copies SRCDIR/assets,
 SRCDIR/kbs and SRCDIR/CNAME into OUTDIR. Pure stdlib (works in a Nix sandbox).
+
+Look and feel: the page reuses the compiled AcademicPages theme of albertobarradas.com
+(assets/css/main.css, vendored by tools/sync-theme.sh) so masthead, colours, type and
+footer match the main site. Only the gallery grid lives in assets/css/docs.css.
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import html
 import shutil
@@ -30,32 +35,23 @@ PLAUSIBLE = """<!-- Privacy-friendly analytics by Plausible -->
 
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 
-# Inline SVGs (no emoji-as-icon) for the theme toggle.
-SVG_MOON = ('<svg class="ic moon" width="17" height="17" viewBox="0 0 24 24" fill="none" '
-            'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
-            'aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>')
-SVG_SUN = ('<svg class="ic sun" width="17" height="17" viewBox="0 0 24 24" fill="none" '
-           'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
-           'aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
-           '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+# Masthead links, in the order of albertobarradas.com's _data/navigation.yml, followed by this site.
+MAIN_NAV = [("Publications", "/publications/"), ("Talks", "/talks/"),
+            ("Teaching", "/teaching/"), ("CV", "/cv/")]
+LANGS = [("ES", "/es/"), ("DE", "/de/"), ("EO", "/eo/")]
 
-ARROW = ('<svg class="arr" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-         'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-         '<path d="M7 17L17 7M9 7h8v8"/></svg>')
-
-LINK_SVG = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"/>'
-            '<path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></svg>')
-
-
-def copy_btn(anchor: str, label: str) -> str:
-    return (f'<button class="copy" type="button" data-anchor="{esc(anchor)}" '
-            f'aria-label="Copy link to {esc(label)}" title="Copy link">{LINK_SVG}</button>')
+LINK_ICON = '<i class="fa-solid fa-link" aria-hidden="true"></i>'
+EXT_ICON = '<i class="fa-solid fa-arrow-up-right-from-square docs-ext" aria-hidden="true"></i>'
 
 
 def esc(s: object) -> str:
     return html.escape(str(s), quote=True)
+
+
+def copy_btn(anchor: str, label: str, cls: str = "") -> str:
+    classes = f"docs-copy {cls}".strip()
+    return (f'<button class="{classes}" type="button" data-anchor="{esc(anchor)}" '
+            f'aria-label="Copy link to {esc(label)}" title="Copy link">{LINK_ICON}</button>')
 
 
 def inject_analytics(page_html: str) -> str:
@@ -89,7 +85,7 @@ def repo_slug(p: dict) -> str:
 
 def tag_chips(tags: list) -> str:
     return "".join(
-        f'<button type="button" class="tag" data-tag="{esc(str(t).lower())}">{esc(t)}</button>'
+        f'<button type="button" class="docs-tag" data-tag="{esc(str(t).lower())}">{esc(t)}</button>'
         for t in (tags or [])
     )
 
@@ -98,58 +94,115 @@ def data_tags(tags: list) -> str:
     return " ".join(str(t).lower() for t in (tags or []))
 
 
-def _media(slug: str, title: str, thumbs: dict) -> tuple[str, str, str]:
-    """Return (extra_class, media_html, watermark_html) for a card."""
+def teaser(slug: str, title: str, href: str, thumbs: dict, external: bool) -> str:
+    """Theme-style `.archive__item-teaser`: screenshot, or a monogram tile when there is none."""
     if slug in thumbs:
-        img = (f'<img class="card-img" src="assets/thumbs/{esc(thumbs[slug])}" '
-               f'alt="{esc(title)} preview" loading="lazy">')
-        return "", img, ""
-    wm = f'<span class="wm" aria-hidden="true">{esc(monogram(title))}</span>'
-    return " noimg", "", wm
+        inner = (f'<img src="assets/thumbs/{esc(thumbs[slug])}" alt="{esc(title)} preview" '
+                 f'loading="lazy">')
+    else:
+        inner = f'<div class="docs-mono" aria-hidden="true">{esc(monogram(title))}</div>'
+    ext = ' target="_blank" rel="noopener"' if external else ""
+    return (f'<div class="archive__item-teaser"><a href="{esc(href)}"{ext} '
+            f'tabindex="-1" aria-hidden="true">{inner}</a></div>')
 
 
 def project_card(p: dict, thumbs: dict) -> str:
     slug = repo_slug(p)
-    extra, media, wm = _media(slug, p["title"], thumbs)
-    if p.get("featured"):
-        extra += " featured"
-    url = esc(p.get("url", "#"))
-    title_link = (f'<a class="stretched" href="{url}" target="_blank" '
-                  f'rel="noopener">{esc(p["title"])}</a>')
+    url = p.get("url", "#")
     repo = p.get("repo")
-    code = (f'<a class="lnk code" href="https://github.com/{esc(repo)}" target="_blank" '
-            f'rel="noopener">Code{ARROW}</a>') if repo else ""
-    note = f'<p class="note">{esc(p["note"])}</p>' if p.get("note") else ""
-    return f"""      <article class="card{extra}" id="p-{esc(slug)}" data-tags="{esc(data_tags(p.get('tags')))}">
-        {media}{wm}
-        {copy_btn('p-' + slug, p['title'])}
-        <div class="overlay">
-          <h3>{title_link}</h3>
-          <p class="blurb">{esc(p.get('blurb', ''))}</p>
+    code = (f'<a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">'
+            f'Code {EXT_ICON}</a>') if repo else ""
+    note = f'<p class="docs-note">{esc(p["note"])}</p>' if p.get("note") else ""
+    featured = " docs-card--featured" if p.get("featured") else ""
+    return f"""        <article class="archive__item docs-card{featured}" id="p-{esc(slug)}" data-tags="{esc(data_tags(p.get('tags')))}">
+          {teaser(slug, p['title'], url, thumbs, True)}
+          {copy_btn('p-' + slug, p['title'], 'docs-copy--card')}
+          <h3 class="archive__item-title"><a href="{esc(url)}" target="_blank" rel="noopener">{esc(p['title'])}</a></h3>
+          <p class="archive__item-excerpt">{esc(p.get('blurb', ''))}</p>
           {note}
-          <div class="tags">{tag_chips(p.get('tags'))}</div>
-          <div class="links">{code}</div>
-        </div>
-      </article>"""
+          <p class="docs-tags">{tag_chips(p.get('tags'))}</p>
+          <p class="docs-links">{code}</p>
+        </article>"""
 
 
 def kb_card(k: dict, thumbs: dict) -> str:
     slug = k["slug"]
-    extra, media, wm = _media(slug, k["title"], thumbs)
-    extra += " kb"
+    href = f"kbs/{slug}/"
     kind = esc(k.get("kind", "Knowledge base"))
-    title_link = f'<a class="stretched" href="kbs/{esc(slug)}/">{esc(k["title"])}</a>'
-    return f"""      <article class="card{extra}" id="kb-{esc(slug)}" data-tags="{esc(data_tags(k.get('tags')))}">
-        {media}{wm}
-        {copy_btn('kb-' + slug, k['title'])}
-        <div class="overlay">
-          <span class="kind">{kind}</span>
-          <h3>{title_link}</h3>
-          <p class="blurb">{esc(k.get('blurb', ''))}</p>
-          <div class="tags">{tag_chips(k.get('tags'))}</div>
-          <div class="links"><span class="lnk read">Read{ARROW}</span></div>
-        </div>
-      </article>"""
+    return f"""        <article class="archive__item docs-card" id="kb-{esc(slug)}" data-tags="{esc(data_tags(k.get('tags')))}">
+          {teaser(slug, k['title'], href, thumbs, False)}
+          {copy_btn('kb-' + slug, k['title'], 'docs-copy--card')}
+          <p class="docs-kind">{kind}</p>
+          <h3 class="archive__item-title"><a href="{esc(href)}">{esc(k['title'])}</a></h3>
+          <p class="archive__item-excerpt">{esc(k.get('blurb', ''))}</p>
+          <p class="docs-tags">{tag_chips(k.get('tags'))}</p>
+          <p class="docs-links"><a href="{esc(href)}">Read</a></p>
+        </article>"""
+
+
+def plural(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
+def masthead(site: dict) -> str:
+    """Same markup as albertobarradas.com's _includes/masthead.html (greedy-nav + theme toggle + language switch)."""
+    home = str(site.get("home", "https://albertobarradas.com")).rstrip("/")
+    name = esc(site.get("author", "Alberto Barradas"))
+    items = "\n".join(
+        f'          <li class="masthead__menu-item"> <a href="{esc(home + path)}">{label}</a></li>'
+        for label, path in MAIN_NAV
+    )
+    langs = "\n".join(
+        f'            <a href="{esc(home + path)}" hreflang="{code.lower()}">{code}</a>'
+        for code, path in LANGS
+    )
+    return f"""<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        <button type="button" aria-label="Show more links"><span class="navicon"></span></button>
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg persist"> <a href="{esc(home)}/">{name}</a></li>
+{items}
+          <li class="masthead__menu-item selected"> <a href="/">Projects</a></li>
+          <li id="theme-toggle" class="masthead__menu-item persist">
+            <a role="button" tabindex="0" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
+          </li>
+          <li class="masthead__menu-item persist tail" id="lang-switcher">
+            <details>
+              <summary>EN<span aria-hidden="true">&#9662;</span></summary>
+              <div class="lang-menu">
+{langs}
+              </div>
+            </details>
+          </li>
+        </ul>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>"""
+
+
+def footer(site: dict, today: datetime.date) -> str:
+    github = esc(site.get("github", "https://github.com/abcsds"))
+    home = esc(str(site.get("home", "https://albertobarradas.com")).rstrip("/"))
+    author = esc(site.get("author", "Alberto Barradas"))
+    return f"""<div class="page__footer">
+  <footer>
+    <div class="page__footer-follow">
+      <ul class="social-icons">
+        <li><strong>Follow:</strong></li>
+        <li><a href="{github}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="{home}/feed.xml"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+      </ul>
+    </div>
+    <div class="page__footer-copyright">
+      &copy; {today.year} {author}, theme by <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.<br />
+      Site last updated {today.isoformat()}
+    </div>
+  </footer>
+</div>"""
 
 
 def build(src: Path, out: Path) -> None:
@@ -171,8 +224,6 @@ def build(src: Path, out: Path) -> None:
     def _ver(rel: str) -> str:
         p = src / rel
         return hashlib.md5(p.read_bytes()).hexdigest()[:8] if p.is_file() else "1"
-    css_ver = _ver("assets/style.css")
-    js_ver = _ver("assets/app.js")
 
     projects = data.get("project", [])
     kbs = data.get("kb", [])
@@ -197,34 +248,32 @@ def build(src: Path, out: Path) -> None:
         label = esc(labels.get(s, s.title()))
         blurb = esc(blurbs.get(s, ""))
         grid = "\n".join(cards)
+        copy = copy_btn(s, labels.get(s, s) + " section", "docs-copy--sec")
         if s == "archive":
             sections_html.append(
-                f"""    <section class="sec" id="{esc(s)}">
-      <details class="archive">
-        <summary>{label} <span class="count">{len(cards)}</span> · {blurb} {copy_btn(s, labels.get(s, s) + " section")}</summary>
-        <div class="grid">
+                f"""    <section class="docs-section" id="{esc(s)}-section">
+      <details class="docs-archive">
+        <summary><h2 id="{esc(s)}">{label} <small class="docs-count">{len(cards)}</small>{copy}</h2></summary>
+        <p class="docs-section__blurb">{blurb}</p>
+        <div class="docs-grid">
 {grid}
         </div>
       </details>
     </section>"""
             )
         else:
-            header = (
-                f'<div class="sec-head"><h2 id="{esc(s)}">{label} '
-                f'<span class="count">{len(cards)}</span>'
-                f'{copy_btn(s, labels.get(s, s) + " section")}</h2>'
-                f'<p class="sec-blurb">{blurb}</p></div>'
-            )
             sections_html.append(
-                f"""    <section class="sec">
-      {header}
-      <div class="grid">
+                f"""    <section class="docs-section">
+      <h2 id="{esc(s)}">{label} <small class="docs-count">{len(cards)}</small>{copy}</h2>
+      <hr />
+      <p class="docs-section__blurb">{blurb}</p>
+      <div class="docs-grid">
 {grid}
       </div>
     </section>"""
             )
 
-    # Filter bar (all unique tags).
+    # Filter bar (all unique tags), built from the theme's own `.btn` buttons.
     all_tags: list[str] = []
     seen = set()
     for it in projects + kbs:
@@ -234,61 +283,63 @@ def build(src: Path, out: Path) -> None:
                 seen.add(tl)
                 all_tags.append(str(t))
     all_tags.sort(key=str.lower)
-    chips = '<button type="button" class="chip reset active" data-tag="">All</button>' + "".join(
-        f'<button type="button" class="chip" data-tag="{esc(t.lower())}">{esc(t)}</button>'
+    chips = '<button type="button" class="btn docs-chip docs-chip--reset" data-tag="">All</button>' + "".join(
+        f'<button type="button" class="btn btn--inverse docs-chip" data-tag="{esc(t.lower())}">{esc(t)}</button>'
         for t in all_tags
     )
-    filter_html = f"""<div class="filter">
-  <div class="wrap">
-    <span class="lbl">Filter</span>
-    {chips}
-    <span class="filter-note" id="filter-note"></span>
-  </div>
-</div>"""
+    filter_html = f"""    <div class="docs-filter" role="group" aria-label="Filter by tag">
+      <span class="docs-filter__label">Filter</span>
+      {chips}
+      <span class="docs-filter__note" id="filter-note" aria-live="polite"></span>
+    </div>"""
+
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    css_main = _ver("assets/css/main.css")
+    css_fa = _ver("assets/css/fontawesome.css")
+    css_docs = _ver("assets/css/docs.css")
+    js_ver = _ver("assets/app.js")
 
     page = f"""<!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(site.get('title', 'Projects'))}</title>
 <meta name="description" content="{esc(site.get('tagline', ''))}">
-<link rel="stylesheet" href="assets/style.css?v={css_ver}">
+<meta name="theme-color" content="#ffffff">
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\\bno-js\\b/g, '') + ' js ';
+  (function () {{
+    try {{
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }} catch (e) {{}}
+  }})();
+</script>
+<link rel="stylesheet" href="assets/css/main.css?v={css_main}">
+<link rel="stylesheet" href="assets/css/fontawesome.css?v={css_fa}">
+<link rel="stylesheet" href="assets/css/docs.css?v={css_docs}">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon-180x180.png">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="icon" type="image/png" href="assets/images/favicon-32x32.png" sizes="32x32">
 {PLAUSIBLE}
 </head>
 <body>
-<header class="masthead">
-  <div class="masthead__inner-wrap">
-    <nav class="site-nav">
-      <ul class="visible-links">
-        <li class="masthead__item masthead__item--lg"><a href="{esc(site.get('home', '#'))}/">{esc(site.get('author', 'Alberto Barradas'))}</a></li>
-        <li class="masthead__item"><a href="{esc(site.get('home', '#'))}/publications/">Publications</a></li>
-        <li class="masthead__item"><a href="{esc(site.get('home', '#'))}/talks/">Talks</a></li>
-        <li class="masthead__item"><a href="{esc(site.get('home', '#'))}/teaching/">Teaching</a></li>
-        <li class="masthead__item"><a href="{esc(site.get('home', '#'))}/cv/">CV</a></li>
-        <li class="masthead__item selected"><a href="/">Projects</a></li>
-        <li class="masthead__item masthead__toggle"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">{SVG_MOON}{SVG_SUN}</button></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-<div class="intro">
-  <div class="wrap">
-    <h1>Projects &amp; Docs</h1>
-    <p class="lead">{esc(site.get('tagline', ''))}</p>
-    <p class="counts">{proj_total} projects · {kb_total} knowledge bases</p>
+{masthead(site)}
+
+<div id="main" role="main">
+  <div class="docs-page">
+    <h1 class="page__title">Projects &amp; Docs</h1>
+    <p class="wordwrap">{esc(site.get('tagline', ''))}</p>
+    <p class="docs-meta">{plural(proj_total, 'project', 'projects')} · {plural(kb_total, 'knowledge base', 'knowledge bases')}</p>
+{filter_html}
+{chr(10).join(sections_html)}
+    <div class="docs-empty" id="empty-state">No projects match that tag.<br><button type="button" class="btn btn--inverse" id="clear-filter">Clear filter</button></div>
   </div>
 </div>
-{filter_html}
-<main class="wrap">
-{chr(10).join(sections_html)}
-  <div class="empty-state" id="empty-state">No projects match that tag.<br><button type="button" id="clear-filter">Clear filter</button></div>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <p>© {esc(site.get('author', ''))} · <a href="{esc(site.get('github', '#'))}" target="_blank" rel="noopener">github.com/abcsds</a></p>
-  </div>
-</footer>
+
+{footer(site, today)}
 <script src="assets/app.js?v={js_ver}"></script>
 </body>
 </html>
