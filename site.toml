@@ -130,7 +130,6 @@ section = "creative"
 title   = "Celtic knots for linocut"
 blurb   = "2934 generated Celtic knot designs in 20 families and 10 styles, sized for four lino plates, each with an SVG and a print-ready A4 sheet."
 slug    = "celtic-knots"
-kind    = "Gallery"
 tags    = ["generative", "linocut", "knots", "SVG"]
 
 # ─────────────────────────── Science toolchain ───────────────────────────
