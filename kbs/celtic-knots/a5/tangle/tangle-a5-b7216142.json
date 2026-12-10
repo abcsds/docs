@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.19,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.354,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.796,
+  "thin_white": 0.348
+ },
+ "crossings": 4,
+ "family": "tangle",
+ "gap_mm": 1.606,
+ "id": "tangle-a5-b7216142",
+ "params": {
+  "layout": "packing",
+  "outer": 0,
+  "src": {
+   "kind": "rational",
+   "p": -4,
+   "q": 3
+  },
+  "stretch": 1.4
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.354,
+ "seed": 2026,
+ "strands": 2,
+ "style": "shadow"
+}

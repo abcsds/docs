@@ -1,0 +1,36 @@
+{
+ "carve": {
+  "ink_fraction": 0.276,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.671,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.334,
+  "thin_white": 0.235
+ },
+ "crossings": 2,
+ "family": "motif",
+ "gap_mm": 1.701,
+ "id": "motif-s75-94575cd8",
+ "params": {
+  "angle": 50.0,
+  "corner": "round",
+  "motif": "triquetra",
+  "muts": [
+   [
+    "flip",
+    0,
+    "1"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.25
+ },
+ "plate": "s75",
+ "ribbon_mm": 5.671,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

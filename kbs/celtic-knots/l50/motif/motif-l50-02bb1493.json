@@ -1,0 +1,36 @@
+{
+ "carve": {
+  "ink_fraction": 0.278,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.146,
+  "ribbon_min": 3.5,
+  "rim": 3.007,
+  "small_islands": 0,
+  "thin_black": 0.549,
+  "thin_white": 0.0
+ },
+ "crossings": 3,
+ "family": "motif",
+ "gap_mm": 1.244,
+ "id": "motif-l50-02bb1493",
+ "params": {
+  "angle": 40.0,
+  "corner": "round",
+  "motif": "triquetra",
+  "muts": [
+   [
+    "flip",
+    2,
+    "f"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.25
+ },
+ "plate": "l50",
+ "ribbon_mm": 4.146,
+ "seed": 2026,
+ "strands": 1,
+ "style": "band"
+}

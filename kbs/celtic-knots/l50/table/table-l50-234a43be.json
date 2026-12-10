@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.258,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.79,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.7,
+  "thin_white": 1.266
+ },
+ "crossings": 5,
+ "family": "table",
+ "gap_mm": 1.2,
+ "id": "table-l50-234a43be",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 0.6,
+  "layout": "ortho-angular",
+  "soft": 0.342,
+  "src": {
+   "moves": 2,
+   "name": "K5a2",
+   "r2": 0.25,
+   "seed": 5108
+  },
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.79,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

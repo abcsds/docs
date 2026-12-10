@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.156,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.696,
+  "ribbon_min": 3.2,
+  "rim": 3.798,
+  "small_islands": 0,
+  "thin_black": 0.235,
+  "thin_white": 0.001
+ },
+ "crossings": 6,
+ "family": "randmap",
+ "gap_mm": 1.2,
+ "id": "randmap-l50-e3587715",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "alt": false,
+   "comps": 1,
+   "n": 6,
+   "seed": 822417
+  },
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.696,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

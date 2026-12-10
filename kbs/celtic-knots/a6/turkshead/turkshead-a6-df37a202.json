@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.177,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.658,
+  "ribbon_min": 6.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.81,
+  "thin_white": 0.0
+ },
+ "crossings": 7,
+ "family": "turkshead",
+ "gap_mm": 1.997,
+ "id": "turkshead-a6-df37a202",
+ "params": {
+  "a": 0.25,
+  "flip": 1,
+  "mode": "torus",
+  "p": 2,
+  "q": 7,
+  "sy": 0.7
+ },
+ "plate": "a6",
+ "ribbon_mm": 6.658,
+ "seed": 2026,
+ "strands": 1,
+ "style": "double"
+}

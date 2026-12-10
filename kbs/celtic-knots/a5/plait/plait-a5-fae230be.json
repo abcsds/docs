@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.256,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.765,
+  "ribbon_min": 3.2,
+  "rim": 3.834,
+  "small_islands": 0,
+  "thin_black": 0.386,
+  "thin_white": 0.0
+ },
+ "crossings": 229,
+ "family": "plait",
+ "gap_mm": 1.2,
+ "id": "plait-a5-fae230be",
+ "params": {
+  "angle": 45.0,
+  "aspect": 1.0,
+  "corner": "round",
+  "nx": 14,
+  "ny": 9
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.765,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

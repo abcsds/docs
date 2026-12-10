@@ -1,0 +1,47 @@
+{
+ "carve": {
+  "ink_fraction": 0.3,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.129,
+  "ribbon_min": 3.5,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 0.555,
+  "thin_white": 0.0
+ },
+ "crossings": 44,
+ "family": "region",
+ "gap_mm": 1.539,
+ "id": "region-a5-ef46d5c0",
+ "params": {
+  "angle": 40.0,
+  "breaks": [
+   [
+    2,
+    2,
+    3,
+    2,
+    "0"
+   ]
+  ],
+  "corner": "round",
+  "dims": {
+   "h": 4,
+   "t": 3,
+   "w": 5
+  },
+  "mask": [
+   "#####",
+   "#####",
+   "#####",
+   ".###."
+  ],
+  "shape": "T"
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.129,
+ "seed": 2026,
+ "strands": 2,
+ "style": "band"
+}

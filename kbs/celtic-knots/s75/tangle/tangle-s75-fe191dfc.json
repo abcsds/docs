@@ -1,0 +1,44 @@
+{
+ "carve": {
+  "ink_fraction": 0.3,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.76,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.003
+ },
+ "crossings": 7,
+ "family": "tangle",
+ "gap_mm": 1.428,
+ "id": "tangle-s75-fe191dfc",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 0.6,
+  "src": {
+   "kind": "pretzel",
+   "tangles": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.76,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

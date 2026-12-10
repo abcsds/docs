@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.134,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.985,
+  "ribbon_min": 3.2,
+  "rim": 4.442,
+  "small_islands": 0,
+  "thin_black": 0.235,
+  "thin_white": 0.001
+ },
+ "crossings": 12,
+ "family": "table",
+ "gap_mm": 1.495,
+ "id": "table-a6-7b817d50",
+ "params": {
+  "corner": "square",
+  "cut_frac": 1.0,
+  "layout": "ortho-angular",
+  "soft": 0.29,
+  "src": {
+   "name": "L12a1653"
+  },
+  "stretch": 1.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.985,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

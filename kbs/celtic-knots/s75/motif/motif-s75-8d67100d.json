@@ -1,0 +1,41 @@
+{
+ "carve": {
+  "ink_fraction": 0.173,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.39,
+  "ribbon_min": 4.0,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 1.99,
+  "thin_white": 0.234
+ },
+ "crossings": 2,
+ "family": "motif",
+ "gap_mm": 1.617,
+ "id": "motif-s75-8d67100d",
+ "params": {
+  "angle": 45.0,
+  "corner": "round",
+  "motif": "triquetra",
+  "muts": [
+   [
+    "flip",
+    1,
+    "f"
+   ],
+   [
+    "flip",
+    2,
+    "1"
+   ]
+  ],
+  "ring": false,
+  "stretch": 0.8
+ },
+ "plate": "s75",
+ "ribbon_mm": 5.39,
+ "seed": 2026,
+ "strands": 2,
+ "style": "rope"
+}

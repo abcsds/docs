@@ -1,0 +1,81 @@
+{
+ "carve": {
+  "ink_fraction": 0.329,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.864,
+  "ribbon_min": 4.6,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 0.475,
+  "thin_white": 0.003
+ },
+ "crossings": 10,
+ "family": "region",
+ "gap_mm": 1.459,
+ "id": "region-s75-3e803075",
+ "params": {
+  "angle": 45.0,
+  "breaks": [
+   [
+    0,
+    2,
+    1,
+    2,
+    "1"
+   ],
+   [
+    0,
+    3,
+    1,
+    3,
+    "1"
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    "1"
+   ],
+   [
+    2,
+    0,
+    2,
+    1,
+    "1"
+   ],
+   [
+    2,
+    2,
+    3,
+    2,
+    "1"
+   ],
+   [
+    2,
+    3,
+    3,
+    3,
+    "1"
+   ]
+  ],
+  "corner": "round",
+  "dims": {
+   "h": 3,
+   "t": 1,
+   "w": 3
+  },
+  "mask": [
+   "###",
+   ".#.",
+   ".#."
+  ],
+  "shape": "T"
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.864,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

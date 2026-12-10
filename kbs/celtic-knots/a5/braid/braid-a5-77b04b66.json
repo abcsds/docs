@@ -1,0 +1,43 @@
+{
+ "carve": {
+  "ink_fraction": 0.148,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.948,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 2.096,
+  "thin_white": 0.273
+ },
+ "crossings": 12,
+ "family": "braid",
+ "gap_mm": 1.2,
+ "id": "braid-a5-77b04b66",
+ "params": {
+  "layout": "packing",
+  "outer": 1,
+  "src": {
+   "word": [
+    1,
+    -2,
+    1,
+    -2,
+    1,
+    -2,
+    1,
+    -2,
+    1,
+    -2,
+    1,
+    -2
+   ]
+  },
+  "stretch": 1.25
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.948,
+ "seed": 2026,
+ "strands": 3,
+ "style": "shadow"
+}

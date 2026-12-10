@@ -1,0 +1,37 @@
+{
+ "carve": {
+  "ink_fraction": 0.105,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.271,
+  "ribbon_min": 3.2,
+  "rim": 4.587,
+  "small_islands": 0,
+  "thin_black": 0.941,
+  "thin_white": 0.001
+ },
+ "crossings": 5,
+ "family": "braid",
+ "gap_mm": 1.581,
+ "id": "braid-a6-61e25cbb",
+ "params": {
+  "hole": 1.6,
+  "layout": "ringbraid",
+  "src": {
+   "word": [
+    -1,
+    -1,
+    -2,
+    1,
+    -2
+   ]
+  },
+  "stretch": 1.4,
+  "window": 0.7
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.271,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

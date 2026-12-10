@@ -1,0 +1,37 @@
+{
+ "carve": {
+  "ink_fraction": 0.172,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.825,
+  "ribbon_min": 3.2,
+  "rim": 3.862,
+  "small_islands": 0,
+  "thin_black": 0.235,
+  "thin_white": 0.001
+ },
+ "crossings": 4,
+ "family": "braid",
+ "gap_mm": 1.2,
+ "id": "braid-l50-8458ff28",
+ "params": {
+  "corner": "square",
+  "cut_frac": 1.0,
+  "layout": "ortho-angular",
+  "soft": 0.342,
+  "src": {
+   "word": [
+    -1,
+    -2,
+    -1,
+    2
+   ]
+  },
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.825,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

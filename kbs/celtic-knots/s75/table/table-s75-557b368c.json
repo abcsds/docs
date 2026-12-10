@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.148,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.05,
+  "ribbon_min": 3.2,
+  "rim": 3.975,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 7,
+ "family": "table",
+ "gap_mm": 1.215,
+ "id": "table-s75-557b368c",
+ "params": {
+  "corner": "square",
+  "cut_frac": 1.0,
+  "layout": "ortho-angular",
+  "soft": 0.317,
+  "src": {
+   "moves": 2,
+   "name": "L7a4",
+   "r2": 0.25,
+   "seed": 5753
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.05,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.08,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.513,
+  "ribbon_min": 3.2,
+  "rim": 4.707,
+  "small_islands": 0,
+  "thin_black": 0.362,
+  "thin_white": 0.0
+ },
+ "crossings": 24,
+ "family": "fractal",
+ "gap_mm": 1.654,
+ "id": "fractal-a5-93a61bed",
+ "params": {
+  "angle": 50.0,
+  "breaks": "X1XXXXXXXXXXXX1XXXXXXXXXXX1",
+  "kind": "gasket-2",
+  "outer": 1.9,
+  "rot": 180.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.513,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

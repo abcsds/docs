@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.182,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.876,
+  "ribbon_min": 3.5,
+  "rim": 3.004,
+  "small_islands": 0,
+  "thin_black": 0.367,
+  "thin_white": 0.002
+ },
+ "crossings": 18,
+ "family": "fractal",
+ "gap_mm": 1.2,
+ "id": "fractal-a6-2d12ad54",
+ "params": {
+  "angle": 45.0,
+  "breaks": "X1X1XX1X1XXX1X1XXXXXXXXX111",
+  "kind": "gasket-2",
+  "outer": 1.9,
+  "rot": 0.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.876,
+ "seed": 2026,
+ "strands": 6,
+ "style": "band"
+}

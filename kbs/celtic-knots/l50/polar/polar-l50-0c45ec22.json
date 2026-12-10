@@ -1,0 +1,40 @@
+{
+ "carve": {
+  "ink_fraction": 0.155,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.074,
+  "ribbon_min": 3.2,
+  "rim": 3.99,
+  "small_islands": 0,
+  "thin_black": 1.354,
+  "thin_white": 0.0
+ },
+ "crossings": 5,
+ "family": "polar",
+ "gap_mm": 1.222,
+ "id": "polar-l50-0c45ec22",
+ "params": {
+  "corner": "round",
+  "flip": 0,
+  "harm": [
+   [
+    2,
+    1.0,
+    0.0
+   ],
+   [
+    -3,
+    0.2,
+    0.0
+   ]
+  ],
+  "kind": "fourier",
+  "sy": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 4.074,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

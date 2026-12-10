@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.213,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.422,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.533,
+  "thin_white": 0.235
+ },
+ "crossings": 24,
+ "family": "fractal",
+ "gap_mm": 1.327,
+ "id": "fractal-a5-b0cbaa25",
+ "params": {
+  "angle": 40.0,
+  "breaks": "XX1XXXXXXXXXXXX1XXXXX1XXXXX",
+  "kind": "gasket-2",
+  "outer": 1.9,
+  "rot": 0.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.422,
+ "seed": 2026,
+ "strands": 8,
+ "style": "band"
+}

@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.102,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.295,
+  "ribbon_min": 3.2,
+  "rim": 4.1,
+  "small_islands": 0,
+  "thin_black": 0.35,
+  "thin_white": 0.0
+ },
+ "crossings": 18,
+ "family": "ring",
+ "gap_mm": 1.288,
+ "id": "ring-a6-13f8f4de",
+ "params": {
+  "angle": 45.0,
+  "breaks": [],
+  "hub": false,
+  "p": 2,
+  "profile": "grow",
+  "q": 6,
+  "rho": 0.35,
+  "twist": 0.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.295,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

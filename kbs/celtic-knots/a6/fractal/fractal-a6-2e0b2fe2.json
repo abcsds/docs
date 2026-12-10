@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.208,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.273,
+  "ribbon_min": 4.0,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.798,
+  "thin_white": 1.47
+ },
+ "crossings": 18,
+ "family": "fractal",
+ "gap_mm": 1.282,
+ "id": "fractal-a6-2e0b2fe2",
+ "params": {
+  "angle": 50.0,
+  "breaks": "XXXX00XXX0XXX0XXX0XX0XXX",
+  "kind": "koch-1",
+  "outer": 1.9,
+  "rot": 90.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.273,
+ "seed": 2026,
+ "strands": 3,
+ "style": "rope"
+}

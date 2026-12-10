@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.27,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 7.639,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.419,
+  "thin_white": 0.0
+ },
+ "crossings": 3,
+ "family": "polar",
+ "gap_mm": 2.292,
+ "id": "polar-s75-42e44f3e",
+ "params": {
+  "R": 3,
+  "corner": "round",
+  "flip": 1,
+  "h": 0.3,
+  "kind": "hypo",
+  "r": 2,
+  "sy": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 7.639,
+ "seed": 2026,
+ "strands": 1,
+ "style": "median"
+}

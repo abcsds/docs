@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.255,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 8.0,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.379,
+  "thin_white": 0.003
+ },
+ "crossings": 4,
+ "family": "polar",
+ "gap_mm": 2.4,
+ "id": "polar-a5-600d261a",
+ "params": {
+  "R": 4,
+  "corner": "round",
+  "flip": 0,
+  "h": 3.0,
+  "kind": "epi",
+  "r": 1,
+  "sy": 0.7
+ },
+ "plate": "a5",
+ "ribbon_mm": 8.0,
+ "seed": 2026,
+ "strands": 1,
+ "style": "beaded"
+}

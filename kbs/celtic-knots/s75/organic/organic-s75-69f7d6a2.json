@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.265,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.631,
+  "ribbon_min": 3.5,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 0.538,
+  "thin_white": 0.001
+ },
+ "crossings": 11,
+ "family": "organic",
+ "gap_mm": 1.2,
+ "id": "organic-s75-69f7d6a2",
+ "params": {
+  "angle": 50.0,
+  "graph": "rng",
+  "h": 3.003,
+  "outer": 1.5,
+  "relax": 8,
+  "seed": 125635,
+  "shape": "ellipse",
+  "w": 3.003
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.631,
+ "seed": 2026,
+ "strands": 2,
+ "style": "band"
+}

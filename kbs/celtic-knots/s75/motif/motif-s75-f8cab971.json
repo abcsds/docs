@@ -1,0 +1,42 @@
+{
+ "carve": {
+  "ink_fraction": 0.193,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.52,
+  "ribbon_min": 4.0,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 2.3,
+  "thin_white": 0.232
+ },
+ "crossings": 4,
+ "family": "motif",
+ "gap_mm": 1.356,
+ "id": "motif-s75-f8cab971",
+ "params": {
+  "angle": 45.0,
+  "corner": "round",
+  "motif": "solomon",
+  "muts": [
+   [
+    "split",
+    3,
+    0,
+    1
+   ],
+   [
+    "flip",
+    1,
+    "0"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.52,
+ "seed": 2026,
+ "strands": 1,
+ "style": "rope"
+}

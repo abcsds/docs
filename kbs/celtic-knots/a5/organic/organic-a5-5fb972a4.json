@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.188,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.739,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.453,
+  "thin_white": 0.235
+ },
+ "crossings": 35,
+ "family": "organic",
+ "gap_mm": 1.2,
+ "id": "organic-a5-5fb972a4",
+ "params": {
+  "angle": 45.0,
+  "graph": "rng",
+  "h": 5.519,
+  "outer": 1.9,
+  "relax": 5,
+  "seed": 736175,
+  "shape": "diamond",
+  "w": 7.868
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.739,
+ "seed": 2026,
+ "strands": 3,
+ "style": "band"
+}

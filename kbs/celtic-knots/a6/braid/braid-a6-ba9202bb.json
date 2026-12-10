@@ -1,0 +1,40 @@
+{
+ "carve": {
+  "ink_fraction": 0.196,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.518,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.882,
+  "thin_white": 0.235
+ },
+ "crossings": 8,
+ "family": "braid",
+ "gap_mm": 1.355,
+ "id": "braid-a6-ba9202bb",
+ "params": {
+  "hole": 1.6,
+  "layout": "ringbraid",
+  "src": {
+   "word": [
+    1,
+    -2,
+    -1,
+    -2,
+    1,
+    -2,
+    -1,
+    -2
+   ]
+  },
+  "stretch": 1.45,
+  "window": 0.9
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.518,
+ "seed": 2026,
+ "strands": 1,
+ "style": "contour"
+}

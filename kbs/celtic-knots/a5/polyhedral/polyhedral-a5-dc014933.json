@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.157,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.899,
+  "ribbon_min": 3.5,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 0.552,
+  "thin_white": 0.001
+ },
+ "crossings": 22,
+ "family": "polyhedral",
+ "gap_mm": 1.2,
+ "id": "polyhedral-a5-dc014933",
+ "params": {
+  "angle": 40.0,
+  "breaks": "XXXXXXXXXXXXXXXXXX0XXX0X",
+  "face": 9,
+  "outer": 1.9,
+  "solid": "prism-8",
+  "stretch": 1.2
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.899,
+ "seed": 2026,
+ "strands": 4,
+ "style": "band"
+}

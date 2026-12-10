@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.157,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.389,
+  "ribbon_min": 4.6,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 0.504,
+  "thin_white": 0.003
+ },
+ "crossings": 19,
+ "family": "silhouette",
+ "gap_mm": 1.617,
+ "id": "silhouette-a6-3d3a2be5",
+ "params": {
+  "angle": 40.0,
+  "h": 6.035,
+  "lat_rot": 30.0,
+  "mesh": "hex",
+  "outer": 1.5,
+  "ox": 0.0,
+  "oy": 0.0,
+  "rot": 0.0,
+  "shape": "shield",
+  "shape_file": "",
+  "w": 8.864
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.389,
+ "seed": 2026,
+ "strands": 3,
+ "style": "beaded"
+}

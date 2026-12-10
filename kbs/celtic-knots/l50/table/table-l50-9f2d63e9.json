@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.302,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.988,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.344
+ },
+ "crossings": 4,
+ "family": "table",
+ "gap_mm": 1.496,
+ "id": "table-l50-9f2d63e9",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 0.6,
+  "src": {
+   "moves": 1,
+   "name": "L4a1",
+   "r2": 0.25,
+   "seed": 7844
+  },
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 4.988,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

@@ -1,0 +1,81 @@
+{
+ "carve": {
+  "ink_fraction": 0.155,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.424,
+  "ribbon_min": 4.2,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 0.611,
+  "thin_white": 0.002
+ },
+ "crossings": 16,
+ "family": "ring",
+ "gap_mm": 1.327,
+ "id": "ring-a6-f7921ecd",
+ "params": {
+  "angle": 40.0,
+  "breaks": [
+   [
+    "s",
+    0,
+    0,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    1,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    2,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    3,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    4,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    5,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    6,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    7,
+    "1"
+   ]
+  ],
+  "hub": false,
+  "p": 2,
+  "profile": "lin",
+  "q": 8,
+  "rho": 0.4,
+  "twist": 0.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.424,
+ "seed": 2026,
+ "strands": 8,
+ "style": "median"
+}

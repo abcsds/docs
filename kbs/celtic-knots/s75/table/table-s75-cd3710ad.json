@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.16,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.055,
+  "ribbon_min": 3.2,
+  "rim": 3.978,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 9,
+ "family": "table",
+ "gap_mm": 1.217,
+ "id": "table-s75-cd3710ad",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 0.8,
+  "src": {
+   "name": "L9n27"
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.055,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

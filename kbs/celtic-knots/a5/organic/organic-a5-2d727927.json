@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.266,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.224,
+  "ribbon_min": 4.0,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 2.418,
+  "thin_white": 2.162
+ },
+ "crossings": 65,
+ "family": "organic",
+ "gap_mm": 1.267,
+ "id": "organic-a5-2d727927",
+ "params": {
+  "angle": 50.0,
+  "graph": "rng",
+  "h": 5.916,
+  "outer": 1.5,
+  "relax": 8,
+  "seed": 773296,
+  "shape": "rect",
+  "w": 8.433
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.224,
+ "seed": 2026,
+ "strands": 3,
+ "style": "rope"
+}

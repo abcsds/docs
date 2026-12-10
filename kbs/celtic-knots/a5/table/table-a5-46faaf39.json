@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.282,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 7.246,
+  "ribbon_min": 4.0,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 2.476,
+  "thin_white": 2.453
+ },
+ "crossings": 14,
+ "family": "table",
+ "gap_mm": 2.174,
+ "id": "table-a5-46faaf39",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 0.6,
+  "layout": "ortho-angular",
+  "soft": 0.257,
+  "src": {
+   "name": "L14a21028"
+  },
+  "stretch": 1.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 7.246,
+ "seed": 2026,
+ "strands": 2,
+ "style": "rope"
+}

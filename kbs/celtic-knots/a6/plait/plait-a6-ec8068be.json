@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.206,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 8.0,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.442,
+  "thin_white": 0.235
+ },
+ "crossings": 7,
+ "family": "plait",
+ "gap_mm": 2.4,
+ "id": "plait-a6-ec8068be",
+ "params": {
+  "angle": 40.0,
+  "aspect": 1.0,
+  "corner": "round",
+  "nx": 3,
+  "ny": 2
+ },
+ "plate": "a6",
+ "ribbon_mm": 8.0,
+ "seed": 2026,
+ "strands": 1,
+ "style": "contour"
+}

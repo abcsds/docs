@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.178,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.948,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 12,
+ "family": "tangle",
+ "gap_mm": 1.484,
+ "id": "tangle-a6-fa1b50eb",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "kind": "rational",
+   "p": 74,
+   "q": 13
+  },
+  "stretch": 1.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.948,
+ "seed": 2026,
+ "strands": 2,
+ "style": "median"
+}

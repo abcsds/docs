@@ -1,0 +1,36 @@
+{
+ "carve": {
+  "ink_fraction": 0.286,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 7.575,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.888,
+  "thin_white": 0.244
+ },
+ "crossings": 8,
+ "family": "motif",
+ "gap_mm": 2.272,
+ "id": "motif-a5-0f3b0b0d",
+ "params": {
+  "angle": 45.0,
+  "corner": "round",
+  "motif": "quaternary",
+  "muts": [
+   [
+    "flip",
+    6,
+    "0"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.25
+ },
+ "plate": "a5",
+ "ribbon_mm": 7.575,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

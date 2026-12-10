@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.061,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.278,
+  "ribbon_min": 3.2,
+  "rim": 4.09,
+  "small_islands": 0,
+  "thin_black": 0.64,
+  "thin_white": 0.0
+ },
+ "crossings": 6,
+ "family": "randmap",
+ "gap_mm": 1.283,
+ "id": "randmap-a5-56a9de8e",
+ "params": {
+  "layout": "packing",
+  "outer": 0,
+  "src": {
+   "alt": false,
+   "comps": 1,
+   "n": 29,
+   "seed": 24680
+  },
+  "stretch": 1.15
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.278,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

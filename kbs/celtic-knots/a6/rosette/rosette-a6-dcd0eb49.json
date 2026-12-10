@@ -1,0 +1,57 @@
+{
+ "carve": {
+  "ink_fraction": 0.082,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.161,
+  "ribbon_min": 3.2,
+  "rim": 4.031,
+  "small_islands": 0,
+  "thin_black": 0.393,
+  "thin_white": 0.001
+ },
+ "crossings": 8,
+ "family": "rosette",
+ "gap_mm": 1.248,
+ "id": "rosette-a6-dcd0eb49",
+ "params": {
+  "angle": 40.0,
+  "breaks": [
+   [
+    "r",
+    0,
+    0,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    1,
+    "1"
+   ],
+   [
+    "r",
+    0,
+    3,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    4,
+    "1"
+   ]
+  ],
+  "hub": true,
+  "p": 1,
+  "profile": "tight",
+  "q": 6,
+  "rho": 0.8,
+  "twist": 0.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.161,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

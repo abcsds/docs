@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.146,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.076,
+  "ribbon_min": 3.5,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 1.981,
+  "thin_white": 1.813
+ },
+ "crossings": 24,
+ "family": "fractal",
+ "gap_mm": 1.223,
+ "id": "fractal-a5-9cfa0508",
+ "params": {
+  "angle": 45.0,
+  "breaks": "1XX101X1XXXXXXXXX110XXX1XXXXX1X1111XX0X",
+  "kind": "hanoi-3",
+  "outer": 1.5,
+  "rot": 0.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.076,
+ "seed": 2026,
+ "strands": 9,
+ "style": "shadow"
+}

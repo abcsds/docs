@@ -1,0 +1,41 @@
+{
+ "carve": {
+  "ink_fraction": 0.238,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.288,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.337,
+  "thin_white": 0.235
+ },
+ "crossings": 4,
+ "family": "motif",
+ "gap_mm": 1.586,
+ "id": "motif-l50-e5b94c9a",
+ "params": {
+  "angle": 50.0,
+  "corner": "round",
+  "motif": "solomon",
+  "muts": [
+   [
+    "flip",
+    1,
+    "0"
+   ],
+   [
+    "flip",
+    1,
+    "f"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 5.288,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

@@ -1,0 +1,44 @@
+{
+ "carve": {
+  "ink_fraction": 0.121,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.099,
+  "ribbon_min": 4.0,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 0.743,
+  "thin_white": 0.0
+ },
+ "crossings": 12,
+ "family": "tangle",
+ "gap_mm": 1.53,
+ "id": "tangle-a5-0ed9f609",
+ "params": {
+  "layout": "packing",
+  "outer": 0,
+  "src": {
+   "kind": "pretzel",
+   "tangles": [
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "stretch": 1.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.099,
+ "seed": 2026,
+ "strands": 1,
+ "style": "rope"
+}

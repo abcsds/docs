@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.268,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.665,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.788,
+  "thin_white": 1.779
+ },
+ "crossings": 4,
+ "family": "tangle",
+ "gap_mm": 1.2,
+ "id": "tangle-l50-0fc03a1c",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 0.8,
+  "src": {
+   "kind": "rational",
+   "p": -5,
+   "q": 2
+  },
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.665,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

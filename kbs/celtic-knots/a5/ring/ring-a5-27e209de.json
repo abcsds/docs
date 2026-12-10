@@ -1,0 +1,57 @@
+{
+ "carve": {
+  "ink_fraction": 0.086,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.462,
+  "ribbon_min": 3.2,
+  "rim": 4.182,
+  "small_islands": 0,
+  "thin_black": 0.436,
+  "thin_white": 0.001
+ },
+ "crossings": 14,
+ "family": "ring",
+ "gap_mm": 1.339,
+ "id": "ring-a5-27e209de",
+ "params": {
+  "angle": 50.0,
+  "breaks": [
+   [
+    "r",
+    0,
+    1,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    4,
+    "0"
+   ],
+   [
+    "s",
+    0,
+    1,
+    "0"
+   ],
+   [
+    "s",
+    0,
+    4,
+    "0"
+   ]
+  ],
+  "hub": false,
+  "p": 2,
+  "profile": "tight",
+  "q": 6,
+  "rho": 0.4,
+  "twist": 0.5
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.462,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

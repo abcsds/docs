@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.255,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.937,
+  "ribbon_min": 4.0,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.835,
+  "thin_white": 0.235
+ },
+ "crossings": 6,
+ "family": "polar",
+ "gap_mm": 2.081,
+ "id": "polar-s75-4d61c625",
+ "params": {
+  "corner": "round",
+  "cut": 0.25,
+  "flip": 0,
+  "k": 2,
+  "kind": "star",
+  "n": 6,
+  "sy": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 6.937,
+ "seed": 2026,
+ "strands": 2,
+ "style": "rope"
+}

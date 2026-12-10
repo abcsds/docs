@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.196,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.681,
+  "ribbon_min": 3.5,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 2.274,
+  "thin_white": 0.327
+ },
+ "crossings": 10,
+ "family": "polyhedral",
+ "gap_mm": 1.2,
+ "id": "polyhedral-a6-f6b0f69e",
+ "params": {
+  "angle": 45.0,
+  "breaks": "0XXXXXXX0XXX",
+  "face": 0,
+  "outer": 1.5,
+  "solid": "cube",
+  "stretch": 1.2
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.681,
+ "seed": 2026,
+ "strands": 2,
+ "style": "shadow"
+}

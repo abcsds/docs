@@ -1,0 +1,69 @@
+{
+ "carve": {
+  "ink_fraction": 0.101,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.579,
+  "ribbon_min": 3.2,
+  "rim": 3.742,
+  "small_islands": 0,
+  "thin_black": 0.451,
+  "thin_white": 0.0
+ },
+ "crossings": 42,
+ "family": "ring",
+ "gap_mm": 1.2,
+ "id": "ring-a5-57408ba5",
+ "params": {
+  "angle": 50.0,
+  "breaks": [
+   [
+    "r",
+    0,
+    2,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    3,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    10,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    11,
+    "0"
+   ],
+   [
+    "r",
+    1,
+    4,
+    "0"
+   ],
+   [
+    "r",
+    1,
+    12,
+    "0"
+   ]
+  ],
+  "hub": false,
+  "p": 2,
+  "profile": "lin",
+  "q": 16,
+  "rho": 0.6,
+  "twist": 0.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.579,
+ "seed": 2026,
+ "strands": 4,
+ "style": "thread"
+}

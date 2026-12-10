@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.132,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.454,
+  "ribbon_min": 3.2,
+  "rim": 4.177,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.002
+ },
+ "crossings": 12,
+ "family": "table",
+ "gap_mm": 1.336,
+ "id": "table-a6-013fbd76",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "K12n329"
+  },
+  "stretch": 1.45
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.454,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

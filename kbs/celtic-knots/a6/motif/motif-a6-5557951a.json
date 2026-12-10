@@ -1,0 +1,36 @@
+{
+ "carve": {
+  "ink_fraction": 0.222,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.813,
+  "ribbon_min": 4.0,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 2.418,
+  "thin_white": 0.235
+ },
+ "crossings": 6,
+ "family": "motif",
+ "gap_mm": 1.744,
+ "id": "motif-a6-5557951a",
+ "params": {
+  "angle": 50.0,
+  "corner": "round",
+  "motif": "heart",
+  "muts": [
+   [
+    "flip",
+    2,
+    "1"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.813,
+ "seed": 2026,
+ "strands": 1,
+ "style": "rope"
+}

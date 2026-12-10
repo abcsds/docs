@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.183,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.816,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.436,
+  "thin_white": 0.235
+ },
+ "crossings": 72,
+ "family": "organic",
+ "gap_mm": 1.2,
+ "id": "organic-a5-d9eee651",
+ "params": {
+  "angle": 50.0,
+  "graph": "rng",
+  "h": 7.126,
+  "outer": 1.5,
+  "relax": 8,
+  "seed": 153045,
+  "shape": "hexagon",
+  "w": 10.159
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.816,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

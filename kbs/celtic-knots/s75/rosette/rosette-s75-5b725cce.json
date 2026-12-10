@@ -1,0 +1,45 @@
+{
+ "carve": {
+  "ink_fraction": 0.305,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.566,
+  "ribbon_min": 3.5,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 0.46,
+  "thin_white": 0.001
+ },
+ "crossings": 10,
+ "family": "rosette",
+ "gap_mm": 1.37,
+ "id": "rosette-s75-5b725cce",
+ "params": {
+  "angle": 45.0,
+  "breaks": [
+   [
+    "h",
+    0,
+    2,
+    "1"
+   ],
+   [
+    "h",
+    0,
+    5,
+    "1"
+   ]
+  ],
+  "hub": true,
+  "p": 1,
+  "profile": "tight",
+  "q": 6,
+  "rho": 0.8,
+  "twist": 0.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.566,
+ "seed": 2026,
+ "strands": 3,
+ "style": "band"
+}

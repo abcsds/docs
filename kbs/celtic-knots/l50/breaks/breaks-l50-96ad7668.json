@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.28,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.271,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.564,
+  "thin_white": 0.235
+ },
+ "crossings": 9,
+ "family": "breaks",
+ "gap_mm": 1.2,
+ "id": "breaks-l50-96ad7668",
+ "params": {
+  "angle": 40.0,
+  "aspect": 1.0,
+  "corner": "round",
+  "nx": 3,
+  "ny": 3,
+  "pattern": "XX0XXXX1XX1X",
+  "sym": "D1y"
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.271,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.285,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.371,
+  "ribbon_min": 4.0,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 0.783,
+  "thin_white": 1.777
+ },
+ "crossings": 38,
+ "family": "plait",
+ "gap_mm": 1.311,
+ "id": "plait-a6-502017e6",
+ "params": {
+  "angle": 50.0,
+  "aspect": 0.75,
+  "corner": "round",
+  "nx": 6,
+  "ny": 4
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.371,
+ "seed": 2026,
+ "strands": 2,
+ "style": "rope"
+}

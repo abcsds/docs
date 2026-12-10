@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.292,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.082,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 7,
+ "family": "tangle",
+ "gap_mm": 1.225,
+ "id": "tangle-s75-ab14a8bc",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "kind": "rational",
+   "p": 13,
+   "q": 9
+  },
+  "stretch": 0.85
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.082,
+ "seed": 2026,
+ "strands": 1,
+ "style": "band"
+}

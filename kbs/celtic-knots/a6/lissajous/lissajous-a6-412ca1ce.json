@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.371,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.891,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.267,
+  "thin_white": 0.235
+ },
+ "crossings": 17,
+ "family": "lissajous",
+ "gap_mm": 1.767,
+ "id": "lissajous-a6-412ca1ce",
+ "params": {
+  "flip": 0,
+  "mode": "z",
+  "nx": 3,
+  "ny": 4,
+  "nz": 1,
+  "phi": 1.5707963267948966,
+  "pz": 2.356194490192345,
+  "sy": 0.7
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.891,
+ "seed": 2026,
+ "strands": 1,
+ "style": "beaded"
+}

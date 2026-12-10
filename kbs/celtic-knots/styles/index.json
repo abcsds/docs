@@ -1,0 +1,242 @@
+[
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "band",
+  "file": "s75-plait-band.svg",
+  "ribbon": 3.71,
+  "ok": true
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "contour",
+  "file": "s75-plait-contour.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "median",
+  "file": "s75-plait-median.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "inset",
+  "file": "s75-plait-inset.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "double",
+  "file": "s75-plait-double.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "triple",
+  "file": "s75-plait-triple.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "beaded",
+  "file": "s75-plait-beaded.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "rope",
+  "file": "s75-plait-rope.svg",
+  "ribbon": 3.71,
+  "ok": false
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "shadow",
+  "file": "s75-plait-shadow.svg",
+  "ribbon": 3.71,
+  "ok": true
+ },
+ {
+  "plate": "s75",
+  "family": "plait",
+  "style": "thread",
+  "file": "s75-plait-thread.svg",
+  "ribbon": 3.71,
+  "ok": true
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "band",
+  "file": "a6-plait-band.svg",
+  "ribbon": 5.52,
+  "ok": true
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "contour",
+  "file": "a6-plait-contour.svg",
+  "ribbon": 5.52,
+  "ok": true
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "median",
+  "file": "a6-plait-median.svg",
+  "ribbon": 5.52,
+  "ok": true
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "inset",
+  "file": "a6-plait-inset.svg",
+  "ribbon": 5.52,
+  "ok": false
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "double",
+  "file": "a6-plait-double.svg",
+  "ribbon": 5.52,
+  "ok": false
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "triple",
+  "file": "a6-plait-triple.svg",
+  "ribbon": 5.52,
+  "ok": false
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "beaded",
+  "file": "a6-plait-beaded.svg",
+  "ribbon": 5.52,
+  "ok": true
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "rope",
+  "file": "a6-plait-rope.svg",
+  "ribbon": 5.52,
+  "ok": false
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "shadow",
+  "file": "a6-plait-shadow.svg",
+  "ribbon": 5.52,
+  "ok": true
+ },
+ {
+  "plate": "a6",
+  "family": "plait",
+  "style": "thread",
+  "file": "a6-plait-thread.svg",
+  "ribbon": 5.52,
+  "ok": true
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "band",
+  "file": "a5-plait-band.svg",
+  "ribbon": 5.49,
+  "ok": true
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "contour",
+  "file": "a5-plait-contour.svg",
+  "ribbon": 5.49,
+  "ok": true
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "median",
+  "file": "a5-plait-median.svg",
+  "ribbon": 5.49,
+  "ok": true
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "inset",
+  "file": "a5-plait-inset.svg",
+  "ribbon": 5.49,
+  "ok": false
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "double",
+  "file": "a5-plait-double.svg",
+  "ribbon": 5.49,
+  "ok": false
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "triple",
+  "file": "a5-plait-triple.svg",
+  "ribbon": 5.49,
+  "ok": false
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "beaded",
+  "file": "a5-plait-beaded.svg",
+  "ribbon": 5.49,
+  "ok": true
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "rope",
+  "file": "a5-plait-rope.svg",
+  "ribbon": 5.49,
+  "ok": false
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "shadow",
+  "file": "a5-plait-shadow.svg",
+  "ribbon": 5.49,
+  "ok": false
+ },
+ {
+  "plate": "a5",
+  "family": "plait",
+  "style": "thread",
+  "file": "a5-plait-thread.svg",
+  "ribbon": 5.49,
+  "ok": true
+ }
+]

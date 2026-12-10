@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.33,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.789,
+  "ribbon_min": 4.2,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 0.436,
+  "thin_white": 0.001
+ },
+ "crossings": 124,
+ "family": "breaks",
+ "gap_mm": 1.437,
+ "id": "breaks-a5-6234b431",
+ "params": {
+  "angle": 45.0,
+  "aspect": 1.0,
+  "corner": "round",
+  "nx": 10,
+  "ny": 8,
+  "pattern": "XXXXXXX1XXXXXXXXX0XXX0XX0XXXXXXXXXXXXXXXXXXXXXX0XX0XXX0XXXXXXXXX1XXXXXXXXXXXX0XXXXXX1XXXXXXXXXXX1XXX1XXX0XXXX0XXX1XXX1XXXXXXXXXXX1XXXXXX0XXXXX",
+  "sym": "C2"
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.789,
+ "seed": 2026,
+ "strands": 6,
+ "style": "median"
+}

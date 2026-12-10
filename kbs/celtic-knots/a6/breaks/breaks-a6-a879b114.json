@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.259,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.301,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.555,
+  "thin_white": 0.235
+ },
+ "crossings": 32,
+ "family": "breaks",
+ "gap_mm": 1.29,
+ "id": "breaks-a6-a879b114",
+ "params": {
+  "angle": 40.0,
+  "aspect": 1.3333333333333333,
+  "corner": "round",
+  "nx": 6,
+  "ny": 4,
+  "pattern": "XXXXXXXXXXXXXXXXXXXXXX00XXXX11XXXX00XX",
+  "sym": "D2"
+ },
+ "plate": "a6",
+ "ribbon_mm": 4.301,
+ "seed": 2026,
+ "strands": 4,
+ "style": "median"
+}

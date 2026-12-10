@@ -1,0 +1,44 @@
+{
+ "carve": {
+  "ink_fraction": 0.164,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.969,
+  "ribbon_min": 3.2,
+  "rim": 3.934,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 9,
+ "family": "tangle",
+ "gap_mm": 1.2,
+ "id": "tangle-s75-85a71b91",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "kind": "montesinos",
+   "tangles": [
+    [
+     1,
+     2
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     -3,
+     4
+    ]
+   ]
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.969,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

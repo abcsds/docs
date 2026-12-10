@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.253,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 7.965,
+  "ribbon_min": 4.0,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.166,
+  "thin_white": 2.453
+ },
+ "crossings": 11,
+ "family": "table",
+ "gap_mm": 2.389,
+ "id": "table-a5-4eed26c3",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "L11a132"
+  },
+  "stretch": 1.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 7.965,
+ "seed": 2026,
+ "strands": 2,
+ "style": "rope"
+}

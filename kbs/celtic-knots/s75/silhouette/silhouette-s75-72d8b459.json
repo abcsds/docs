@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.272,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.758,
+  "ribbon_min": 3.5,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 1.448,
+  "thin_white": 1.856
+ },
+ "crossings": 23,
+ "family": "silhouette",
+ "gap_mm": 1.2,
+ "id": "silhouette-s75-72d8b459",
+ "params": {
+  "angle": 45.0,
+  "h": 4.959,
+  "lat_rot": 0.0,
+  "mesh": "square",
+  "outer": 1.9,
+  "ox": 0.5,
+  "oy": 0.0,
+  "rot": 0.0,
+  "shape": "shield",
+  "shape_file": "",
+  "w": 4.959
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.758,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

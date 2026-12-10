@@ -1,0 +1,270 @@
+/* Celtic knots for linocut: gallery styles.
+   Every knot is a white proof sheet with crop marks on a grey board; the chrome stays quiet around them. */
+
+@font-face { font-family: "Alegreya"; src: url("fonts/alegreya.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Alegreya"; src: url("fonts/alegreya-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Alegreya"; src: url("fonts/alegreya-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Alegreya"; src: url("fonts/alegreya-extrabold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --board: #e4e3de;
+  --board-deep: #d6d5cf;
+  --paper: #ffffff;
+  --ink: #000000;
+  --text: #1f1f1c;
+  --graphite: #5a5a55;
+  --rule: #c4c3bc;
+  --verdigris: #23675b;
+  --verdigris-soft: #d3e2dc;
+  --serif: "Alegreya", "Iowan Old Style", Georgia, serif;
+  --sans: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  --measure: 38rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --board: #262623;
+    --board-deep: #1c1c1a;
+    --text: #e9e8e2;
+    --graphite: #aeada5;
+    --rule: #47463f;
+    --verdigris: #7fc4b2;
+    --verdigris-soft: #2c4842;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--board);
+  color: var(--text);
+  font: 400 1.125rem/1.6 var(--serif);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--verdigris); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--verdigris); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 78rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ------------------------------------------------------------------ top bar */
+.top { border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 1rem; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; align-items: baseline; padding-top: .9rem; padding-bottom: .9rem; }
+.top .home { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; margin-right: auto; }
+.top nav { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; }
+.top nav a { color: var(--graphite); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--text); text-decoration: underline; }
+
+/* ------------------------------------------------------------------ type */
+h1, h2, h3 { font-family: var(--serif); color: var(--text); line-height: 1.12; margin: 0; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.35rem; font-weight: 700; }
+p { margin: 0 0 1em; max-width: var(--measure); }
+.lead { font-size: 1.32rem; line-height: 1.5; }
+.small { font-family: var(--sans); font-size: .95rem; color: var(--graphite); }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+
+/* ------------------------------------------------------------------ proof: the white sheet with crop marks
+   .proof is the paper; .plate is the plate area (the knot SVG). Crop marks are short ticks in the paper margin,
+   in line with the plate edges and stopping short of the corners, as on the printed sheets. */
+.proof {
+  --pad: 20px;
+  --mk: 15px;
+  background: var(--paper);
+  padding: var(--pad);
+}
+.plate { position: relative; }
+.plate img { width: 100%; height: auto; aspect-ratio: var(--ar, 1); }
+.plate::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: calc(-1 * var(--mk));
+  --c: #8d8c85;
+  --l: calc(var(--mk) - 5px);
+  background:
+    linear-gradient(var(--c), var(--c)) left 0 top var(--mk) / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) left var(--mk) top 0 / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) right 0 top var(--mk) / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) right var(--mk) top 0 / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) left 0 bottom var(--mk) / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) left var(--mk) bottom 0 / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) right 0 bottom var(--mk) / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) right var(--mk) bottom 0 / 1px var(--l);
+  background-repeat: no-repeat;
+}
+.proof.tight { --pad: 14px; --mk: 11px; }
+
+.pencil {
+  font-family: var(--serif); font-style: italic; color: var(--graphite);
+  font-size: 1rem; line-height: 1.35;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem;
+  margin: .45rem 0 0;
+}
+.pencil span:last-child { text-align: right; }
+
+/* ------------------------------------------------------------------ home: hero */
+.hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 4rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.hero h1 { margin-bottom: 1.4rem; max-width: 11ch; }
+.hero .facts { font-family: var(--sans); color: var(--graphite); font-size: 1.05rem; margin-top: 1.6rem; }
+.hero .facts strong { color: var(--text); font-weight: 500; }
+.hero figure { margin: 0; }
+@media (max-width: 52rem) { .hero .wrap { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ plate glyphs and switcher */
+.plates { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.2rem 2rem; margin: 0; padding: 0; list-style: none; }
+.plate-glyph { display: block; border: 1.5px solid currentColor; background: transparent; }
+.plates li { display: grid; gap: .45rem; justify-items: start; font-family: var(--sans); font-size: .98rem; color: var(--graphite); }
+.plates li b { color: var(--text); font-weight: 500; }
+
+.switch, .styles-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+/* a floated legend is an ordinary flex item, so the label sits on the row with its buttons */
+.switch legend, .styles-filter legend { float: left; font-family: var(--sans); color: var(--graphite); font-size: .98rem; padding: 0; margin-right: .5rem; }
+.switch button {
+  font: 500 .98rem/1 var(--sans); color: var(--graphite);
+  background: transparent; border: 1px solid transparent; border-radius: 3px;
+  padding: .4rem .6rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .45rem;
+}
+.switch button .plate-glyph { border-width: 1.2px; }
+.switch button:hover { color: var(--text); border-color: var(--rule); }
+.switch button[aria-pressed="true"] { color: var(--text); background: var(--paper); border-color: var(--paper); }
+@media (prefers-color-scheme: dark) { .switch button[aria-pressed="true"] { color: #1f1f1c; } }
+.switch button .count { font-weight: 400; color: var(--graphite); }
+.switch button[disabled] { opacity: .45; cursor: default; }
+
+/* ------------------------------------------------------------------ home: families */
+.section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--rule); }
+.section > .wrap > h2 { margin-bottom: .6rem; }
+.section > .wrap > p { margin-bottom: 2rem; }
+
+.engine { margin-top: 3rem; }
+.engine:first-of-type { margin-top: 2rem; }
+.engine > header { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: .3rem 2rem; align-items: baseline; margin-bottom: 1.2rem; }
+.engine > header p { margin: 0; color: var(--graphite); font-size: 1.05rem; }
+@media (max-width: 44rem) { .engine > header { grid-template-columns: 1fr; } }
+
+.families { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 2.2rem 2rem; }
+.family { display: block; color: inherit; text-decoration: none; }
+.family .proof { transition: transform .25s ease; }
+.family:hover .proof { transform: translateY(-3px); }
+.family h3 { margin: .7rem 0 .2rem; }
+.family:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.family p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--graphite); }
+.family .tally { font-family: var(--sans); font-size: .92rem; color: var(--graphite); margin: .55rem 0 0; display: flex; gap: .9rem; flex-wrap: wrap; }
+.family .tally span { display: inline-flex; align-items: flex-end; gap: .3rem; }
+.family .tally .none { opacity: .45; }
+
+/* ------------------------------------------------------------------ prose blocks */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 3rem; }
+.cols h3 { margin-bottom: .5rem; }
+.cols p { font-size: 1.05rem; }
+
+table.counts { border-collapse: collapse; font-family: var(--sans); font-size: .98rem; width: 100%; max-width: 46rem; }
+table.counts caption { text-align: left; font-family: var(--serif); font-style: italic; color: var(--graphite); padding-bottom: .6rem; }
+table.counts th, table.counts td { padding: .35rem .8rem; border-bottom: 1px solid var(--rule); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+table.counts th:first-child, table.counts td:first-child { text-align: left; }
+table.counts thead th { font-weight: 500; color: var(--graphite); border-bottom-color: var(--text); }
+table.counts td.short { color: var(--graphite); }
+table.counts td.zero { color: var(--graphite); opacity: .55; }
+table.counts tfoot td { font-weight: 500; border-bottom: 0; }
+details.reasons { margin-top: 1.5rem; max-width: 46rem; font-family: var(--sans); font-size: .98rem; }
+details.reasons summary { cursor: pointer; color: var(--verdigris); }
+details.reasons dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.2rem; margin: 1rem 0 0; }
+details.reasons dt { font-weight: 500; }
+details.reasons dd { margin: 0; color: var(--graphite); }
+
+/* ------------------------------------------------------------------ family page */
+.fam-head { padding: clamp(2rem, 5vw, 3.5rem) 0 1.5rem; }
+.fam-head .crumb { font-family: var(--sans); font-size: 1rem; color: var(--graphite); margin-bottom: 1.2rem; }
+.fam-head .crumb a { color: var(--graphite); }
+.fam-head h1 { margin-bottom: 1rem; }
+.fam-head .lead { margin-bottom: .4rem; }
+
+.controls { position: sticky; top: 0; z-index: 2; background: var(--board); border-bottom: 1px solid var(--rule); }
+@media (max-width: 44rem) { .controls { position: static; } }
+.controls .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; align-items: center; padding-top: .55rem; padding-bottom: .55rem; }
+.styles-filter button {
+  font: 400 .95rem/1 var(--sans); color: var(--text);
+  background: transparent; border: 1px solid var(--rule); border-radius: 999px;
+  padding: .35rem .7rem; cursor: pointer;
+}
+.styles-filter button:hover { border-color: var(--graphite); }
+.styles-filter button[aria-pressed="true"] { background: var(--verdigris); border-color: var(--verdigris); color: #fff; }
+@media (prefers-color-scheme: dark) { .styles-filter button[aria-pressed="true"] { color: #10211d; } }
+
+.plate-sec { padding: 2rem 0 4rem; }
+.plate-sec[hidden] { display: none; }
+.plate-sec > .wrap > header { display: flex; flex-wrap: wrap; gap: .3rem 2rem; align-items: baseline; justify-content: space-between; margin-bottom: 1.4rem; }
+.plate-sec > .wrap > header p { margin: 0; font-family: var(--sans); color: var(--graphite); font-size: 1rem; }
+.shortfall { font-family: var(--serif); font-style: italic; color: var(--graphite); max-width: var(--measure); margin: -.6rem 0 1.6rem; }
+.empty { font-style: italic; color: var(--graphite); }
+
+.knots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cell, 13rem)), 1fr)); gap: 1.6rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 44rem) { .knots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; } .knots .proof.tight { --pad: 10px; --mk: 8px; } }
+.knots li[hidden] { display: none; }
+.knots a.open { display: block; color: inherit; text-decoration: none; cursor: zoom-in; }
+.knots a.open:focus-visible { outline: none; }
+.knots a.open:focus-visible .proof { outline: 2px solid var(--verdigris); outline-offset: 3px; }
+.knots a.open:hover .pencil span:first-child { color: var(--text); }
+.knots .pencil { font-size: .95rem; }
+.downloads { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-family: var(--sans); font-size: 1rem; margin-top: 2rem; }
+
+/* ------------------------------------------------------------------ detail dialog */
+dialog.detail {
+  border: 0; padding: 0; margin: auto; max-width: min(72rem, 96vw); width: 100%;
+  max-height: 94vh; background: var(--board); color: var(--text);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
+}
+dialog.detail::backdrop { background: rgba(24, 24, 22, .72); }
+dialog.detail .body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr); gap: 2rem; padding: clamp(1rem, 3vw, 2.2rem); max-height: 94vh; overflow: auto; }
+@media (max-width: 52rem) { dialog.detail .body { grid-template-columns: 1fr; } }
+dialog.detail .proof { width: min(100%, calc(68vh * var(--ar, 1) + 2 * var(--pad))); margin: 0 auto; }
+dialog.detail h2 { font-size: 1.7rem; margin-bottom: .2rem; }
+dialog.detail .id { font-family: var(--sans); color: var(--graphite); font-size: .95rem; margin-bottom: 1.2rem; }
+dialog.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; margin: 0 0 1.6rem; font-family: var(--sans); font-size: 1rem; }
+dialog.detail dt { color: var(--graphite); }
+dialog.detail dd { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+dialog.detail .actions { display: grid; gap: .6rem; }
+dialog.detail .actions a {
+  display: block; text-decoration: none; font: 500 1.02rem/1.2 var(--sans);
+  padding: .75rem 1rem; border-radius: 3px; border: 1px solid var(--verdigris); color: var(--verdigris);
+}
+dialog.detail .actions a.primary { background: var(--verdigris); color: #fff; }
+@media (prefers-color-scheme: dark) { dialog.detail .actions a.primary { color: #10211d; } }
+dialog.detail .actions a span { display: block; font-weight: 400; font-size: .9rem; opacity: .85; margin-top: .2rem; }
+dialog.detail .nav { display: flex; gap: .5rem; margin-top: 1.4rem; font-family: var(--sans); }
+dialog.detail .nav button, dialog.detail .close {
+  font: 500 1rem/1 var(--sans); color: var(--text); background: transparent;
+  border: 1px solid var(--rule); border-radius: 3px; padding: .55rem .8rem; cursor: pointer;
+}
+dialog.detail .nav button:hover, dialog.detail .close:hover { border-color: var(--graphite); }
+dialog.detail .close { position: absolute; top: .8rem; right: .8rem; z-index: 1; }
+dialog.detail .carve { font-family: var(--sans); font-size: .92rem; color: var(--graphite); margin-top: 1.4rem; }
+
+/* ------------------------------------------------------------------ styles page */
+.style-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1rem 2.5rem; padding: 2.2rem 0; border-top: 1px solid var(--rule); }
+.style-row:first-of-type { border-top: 0; }
+.style-row h2 { font-size: 1.6rem; margin-bottom: .4rem; }
+.style-row p { font-size: 1.02rem; color: var(--graphite); }
+.style-row .samples { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 1.2rem; }
+.style-row figure { margin: 0; }
+.style-row .fails .proof { opacity: .55; }
+@media (max-width: 44rem) { .style-row { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ footer */
+.foot { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: var(--sans); font-size: .95rem; color: var(--graphite); }
+.foot p { max-width: 60rem; margin: 0 0 .4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

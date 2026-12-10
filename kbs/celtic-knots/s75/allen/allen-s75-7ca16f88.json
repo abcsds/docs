@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.215,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.67,
+  "ribbon_min": 3.2,
+  "rim": 3.785,
+  "small_islands": 0,
+  "thin_black": 0.445,
+  "thin_white": 0.001
+ },
+ "crossings": 23,
+ "family": "allen",
+ "gap_mm": 1.2,
+ "id": "allen-s75-7ca16f88",
+ "params": {
+  "copies": 2,
+  "corner": "round",
+  "ends": "cap",
+  "knot": 6,
+  "orient": "v",
+  "reps": 2
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.67,
+ "seed": 2026,
+ "strands": 4,
+ "style": "thread"
+}

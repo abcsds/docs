@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.28,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.064,
+  "ribbon_min": 4.6,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 0.429,
+  "thin_white": 0.002
+ },
+ "crossings": 3,
+ "family": "polar",
+ "gap_mm": 1.519,
+ "id": "polar-l50-abf342ab",
+ "params": {
+  "R": 3,
+  "corner": "round",
+  "flip": 0,
+  "h": 0.3,
+  "kind": "hypo",
+  "r": 2,
+  "sy": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 5.064,
+ "seed": 2026,
+ "strands": 1,
+ "style": "beaded"
+}

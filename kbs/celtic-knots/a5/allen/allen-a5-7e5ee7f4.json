@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.167,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 7.146,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.329,
+  "thin_white": 0.235
+ },
+ "crossings": 33,
+ "family": "allen",
+ "gap_mm": 2.144,
+ "id": "allen-a5-7e5ee7f4",
+ "params": {
+  "copies": 2,
+  "corner": "round",
+  "ends": "cap",
+  "knot": 4,
+  "orient": "h",
+  "reps": 2
+ },
+ "plate": "a5",
+ "ribbon_mm": 7.146,
+ "seed": 2026,
+ "strands": 6,
+ "style": "thread"
+}

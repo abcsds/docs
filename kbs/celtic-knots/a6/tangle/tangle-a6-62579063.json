@@ -1,0 +1,50 @@
+{
+ "carve": {
+  "ink_fraction": 0.311,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.809,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.238,
+  "thin_white": 0.235
+ },
+ "crossings": 10,
+ "family": "tangle",
+ "gap_mm": 1.743,
+ "id": "tangle-a6-62579063",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 1.0,
+  "layout": "ortho-angular",
+  "soft": 0.275,
+  "src": {
+   "kind": "pretzel",
+   "tangles": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "stretch": 1.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.809,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

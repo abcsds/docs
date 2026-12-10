@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.291,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 8.0,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.235,
+  "thin_white": 0.023
+ },
+ "crossings": 9,
+ "family": "table",
+ "gap_mm": 2.4,
+ "id": "table-a5-87042ef5",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "L9a51"
+  },
+  "stretch": 1.2
+ },
+ "plate": "a5",
+ "ribbon_mm": 8.0,
+ "seed": 2026,
+ "strands": 3,
+ "style": "band"
+}

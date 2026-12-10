@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.292,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.749,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.033,
+  "thin_white": 0.0
+ },
+ "crossings": 18,
+ "family": "turkshead",
+ "gap_mm": 1.2,
+ "id": "turkshead-s75-9cbfe38a",
+ "params": {
+  "a": 0.25,
+  "flip": 1,
+  "mode": "alt",
+  "p": 3,
+  "q": 9,
+  "sy": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.749,
+ "seed": 2026,
+ "strands": 3,
+ "style": "band"
+}

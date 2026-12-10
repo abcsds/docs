@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.137,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.303,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.406,
+  "thin_white": 0.235
+ },
+ "crossings": 37,
+ "family": "plait",
+ "gap_mm": 1.591,
+ "id": "plait-a5-a2e8cdc3",
+ "params": {
+  "angle": 50.0,
+  "aspect": 1.3333333333333333,
+  "corner": "round",
+  "nx": 8,
+  "ny": 3
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.303,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

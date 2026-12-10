@@ -1,0 +1,37 @@
+{
+ "carve": {
+  "ink_fraction": 0.251,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.732,
+  "ribbon_min": 4.2,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 0.41,
+  "thin_white": 0.0
+ },
+ "crossings": 10,
+ "family": "region",
+ "gap_mm": 1.42,
+ "id": "region-s75-23a78e97",
+ "params": {
+  "angle": 50.0,
+  "breaks": [],
+  "corner": "round",
+  "dims": {
+   "h": 2,
+   "t": 1,
+   "w": 2
+  },
+  "mask": [
+   "#.",
+   "##"
+  ],
+  "shape": "L"
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.732,
+ "seed": 2026,
+ "strands": 2,
+ "style": "median"
+}

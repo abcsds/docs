@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.162,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.747,
+  "ribbon_min": 3.2,
+  "rim": 3.824,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 5,
+ "family": "table",
+ "gap_mm": 1.2,
+ "id": "table-l50-d89ea5ee",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 0.8,
+  "src": {
+   "moves": 2,
+   "name": "K3a1",
+   "r2": 0.25,
+   "seed": 1142
+  },
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.747,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

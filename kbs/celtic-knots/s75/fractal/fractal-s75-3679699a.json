@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.267,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.813,
+  "ribbon_min": 3.5,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 1.662,
+  "thin_white": 0.466
+ },
+ "crossings": 6,
+ "family": "fractal",
+ "gap_mm": 1.444,
+ "id": "fractal-s75-3679699a",
+ "params": {
+  "angle": 50.0,
+  "breaks": "XX0X00XXX",
+  "kind": "gasket-1",
+  "outer": 1.9,
+  "rot": 0.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.813,
+ "seed": 2026,
+ "strands": 2,
+ "style": "shadow"
+}

@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.134,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.965,
+  "ribbon_min": 3.2,
+  "rim": 3.932,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 7,
+ "family": "table",
+ "gap_mm": 1.2,
+ "id": "table-s75-58f342f6",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "K7a7"
+  },
+  "stretch": 0.8
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.965,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

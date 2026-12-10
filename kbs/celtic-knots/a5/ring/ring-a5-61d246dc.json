@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.137,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.533,
+  "ribbon_min": 3.2,
+  "rim": 3.718,
+  "small_islands": 0,
+  "thin_black": 0.352,
+  "thin_white": 0.0
+ },
+ "crossings": 60,
+ "family": "ring",
+ "gap_mm": 1.2,
+ "id": "ring-a5-61d246dc",
+ "params": {
+  "angle": 45.0,
+  "breaks": [],
+  "hub": false,
+  "p": 3,
+  "profile": "lin",
+  "q": 12,
+  "rho": 0.35,
+  "twist": 0.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.533,
+ "seed": 2026,
+ "strands": 6,
+ "style": "thread"
+}

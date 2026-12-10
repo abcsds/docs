@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.189,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.77,
+  "ribbon_min": 3.2,
+  "rim": 3.838,
+  "small_islands": 0,
+  "thin_black": 0.517,
+  "thin_white": 0.001
+ },
+ "crossings": 48,
+ "family": "organic",
+ "gap_mm": 1.2,
+ "id": "organic-a6-3663805a",
+ "params": {
+  "angle": 50.0,
+  "graph": "rng",
+  "h": 4.874,
+  "outer": 1.3,
+  "relax": 5,
+  "seed": 764956,
+  "shape": "rounded",
+  "w": 7.159
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.77,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

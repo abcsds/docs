@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.173,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.573,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.417,
+  "thin_white": 0.235
+ },
+ "crossings": 8,
+ "family": "motif",
+ "gap_mm": 1.972,
+ "id": "motif-a6-2a29c126",
+ "params": {
+  "angle": 45.0,
+  "corner": "round",
+  "motif": "quaternary",
+  "muts": [],
+  "ring": false,
+  "stretch": 1.25
+ },
+ "plate": "a6",
+ "ribbon_mm": 6.573,
+ "seed": 2026,
+ "strands": 1,
+ "style": "contour"
+}

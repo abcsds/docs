@@ -1,0 +1,38 @@
+{
+ "carve": {
+  "ink_fraction": 0.24,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.095,
+  "ribbon_min": 4.0,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.719,
+  "thin_white": 0.197
+ },
+ "crossings": 6,
+ "family": "braid",
+ "gap_mm": 1.229,
+ "id": "braid-l50-827a77dc",
+ "params": {
+  "hole": 1.6,
+  "layout": "ringbraid",
+  "src": {
+   "word": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "stretch": 1.0,
+  "window": 0.7
+ },
+ "plate": "l50",
+ "ribbon_mm": 4.095,
+ "seed": 2026,
+ "strands": 2,
+ "style": "rope"
+}

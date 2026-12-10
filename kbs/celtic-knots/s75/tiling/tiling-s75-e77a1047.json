@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.139,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.971,
+  "ribbon_min": 3.2,
+  "rim": 3.939,
+  "small_islands": 0,
+  "thin_black": 0.379,
+  "thin_white": 0.001
+ },
+ "crossings": 19,
+ "family": "tiling",
+ "gap_mm": 1.2,
+ "id": "tiling-s75-e77a1047",
+ "params": {
+  "angle": 45.0,
+  "breaks": "",
+  "centre": 2,
+  "clip": "rect",
+  "h": 3.037,
+  "outer": 1.5,
+  "rot": 15.0,
+  "tiling": "V3.3.3.3.3.3",
+  "w": 3.037
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.971,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

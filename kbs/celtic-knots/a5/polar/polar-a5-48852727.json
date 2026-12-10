@@ -1,0 +1,40 @@
+{
+ "carve": {
+  "ink_fraction": 0.092,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.209,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.855,
+  "thin_white": 0.235
+ },
+ "crossings": 4,
+ "family": "polar",
+ "gap_mm": 1.263,
+ "id": "polar-a5-48852727",
+ "params": {
+  "corner": "round",
+  "flip": 0,
+  "harm": [
+   [
+    1,
+    1.0,
+    0.0
+   ],
+   [
+    -3,
+    0.6,
+    0.0
+   ]
+  ],
+  "kind": "fourier",
+  "sy": 0.7
+ },
+ "plate": "a5",
+ "ribbon_mm": 4.209,
+ "seed": 2026,
+ "strands": 1,
+ "style": "contour"
+}

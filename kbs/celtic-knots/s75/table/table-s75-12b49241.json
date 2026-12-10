@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.243,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.527,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.439,
+  "thin_white": 0.235
+ },
+ "crossings": 8,
+ "family": "table",
+ "gap_mm": 1.2,
+ "id": "table-s75-12b49241",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "L8a15"
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.527,
+ "seed": 2026,
+ "strands": 3,
+ "style": "shadow"
+}

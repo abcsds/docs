@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.165,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.71,
+  "ribbon_min": 3.2,
+  "rim": 4.306,
+  "small_islands": 0,
+  "thin_black": 0.416,
+  "thin_white": 0.0
+ },
+ "crossings": 12,
+ "family": "plait",
+ "gap_mm": 1.413,
+ "id": "plait-s75-b7aeee0f",
+ "params": {
+  "angle": 50.0,
+  "aspect": 0.75,
+  "corner": "round",
+  "nx": 3,
+  "ny": 3
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.71,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

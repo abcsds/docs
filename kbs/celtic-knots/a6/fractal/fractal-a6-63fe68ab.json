@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.147,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.231,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.52,
+  "thin_white": 0.235
+ },
+ "crossings": 6,
+ "family": "fractal",
+ "gap_mm": 1.569,
+ "id": "fractal-a6-63fe68ab",
+ "params": {
+  "angle": 40.0,
+  "breaks": "X1X111XXXX11",
+  "kind": "hanoi-2",
+  "outer": 1.5,
+  "rot": 180.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.231,
+ "seed": 2026,
+ "strands": 3,
+ "style": "contour"
+}

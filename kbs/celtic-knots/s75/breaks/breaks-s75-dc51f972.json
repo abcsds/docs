@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.178,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.501,
+  "ribbon_min": 3.2,
+  "rim": 3.703,
+  "small_islands": 0,
+  "thin_black": 0.368,
+  "thin_white": 0.001
+ },
+ "crossings": 21,
+ "family": "breaks",
+ "gap_mm": 1.2,
+ "id": "breaks-s75-dc51f972",
+ "params": {
+  "angle": 45.0,
+  "aspect": 1.3333333333333333,
+  "corner": "round",
+  "nx": 5,
+  "ny": 3,
+  "pattern": "XXXXXXXXXXXXXX0XXXXXXX",
+  "sym": "D1x"
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.501,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

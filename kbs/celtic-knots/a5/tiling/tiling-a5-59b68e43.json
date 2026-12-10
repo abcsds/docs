@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.157,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.866,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.417,
+  "thin_white": 0.235
+ },
+ "crossings": 43,
+ "family": "tiling",
+ "gap_mm": 1.76,
+ "id": "tiling-a5-59b68e43",
+ "params": {
+  "angle": 40.0,
+  "breaks": "",
+  "centre": 3,
+  "clip": "rect",
+  "h": 6.067,
+  "outer": 1.5,
+  "rot": 15.0,
+  "tiling": "6.6.6",
+  "w": 7.767
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.866,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

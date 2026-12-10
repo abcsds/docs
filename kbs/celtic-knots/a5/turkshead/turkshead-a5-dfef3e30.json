@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.167,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.496,
+  "ribbon_min": 4.2,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 1.797,
+  "thin_white": 0.0
+ },
+ "crossings": 30,
+ "family": "turkshead",
+ "gap_mm": 1.649,
+ "id": "turkshead-a5-dfef3e30",
+ "params": {
+  "a": 0.25,
+  "flip": 1,
+  "mode": "alt",
+  "p": 4,
+  "q": 10,
+  "sy": 1.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 5.496,
+ "seed": 2026,
+ "strands": 2,
+ "style": "median"
+}

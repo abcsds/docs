@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.329,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.747,
+  "ribbon_min": 3.5,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 0.414,
+  "thin_white": 0.001
+ },
+ "crossings": 144,
+ "family": "fractal",
+ "gap_mm": 1.2,
+ "id": "fractal-a5-a69d1b51",
+ "params": {
+  "angle": 45.0,
+  "breaks": "XXXXXXXXXX1XXXXXX1X1XXX1X0XXXXXXXXXXXXXXXXXXXXX0XXXXXXX1XX1XXXXX1X1XXXXX0XXXXXXXX0XXXXXXXXX00XXX1XXXX1XXX1XX1XXXX0XXXXXXXXXXXXXXXXXXXXXXXXXXXXX1XXXXXX0X1XXX1XXXXX1XXXXX",
+  "kind": "carpet-2",
+  "outer": 1.9,
+  "rot": 0.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.747,
+ "seed": 2026,
+ "strands": 4,
+ "style": "band"
+}

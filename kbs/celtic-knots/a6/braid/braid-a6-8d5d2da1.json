@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.132,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.63,
+  "ribbon_min": 3.5,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 2.027,
+  "thin_white": 0.251
+ },
+ "crossings": 4,
+ "family": "braid",
+ "gap_mm": 1.2,
+ "id": "braid-a6-8d5d2da1",
+ "params": {
+  "layout": "packing",
+  "outer": 2,
+  "src": {
+   "word": [
+    2,
+    -1,
+    2,
+    1
+   ]
+  },
+  "stretch": 1.25
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.63,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

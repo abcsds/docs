@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.457,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.244,
+  "ribbon_min": 3.5,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 0.492,
+  "thin_white": 0.011
+ },
+ "crossings": 8,
+ "family": "breaks",
+ "gap_mm": 1.873,
+ "id": "breaks-s75-38b0c908",
+ "params": {
+  "angle": 40.0,
+  "aspect": 1.0,
+  "corner": "round",
+  "nx": 3,
+  "ny": 3,
+  "pattern": "XX11XXX1XX1X",
+  "sym": "C4"
+ },
+ "plate": "s75",
+ "ribbon_mm": 6.244,
+ "seed": 2026,
+ "strands": 5,
+ "style": "band"
+}

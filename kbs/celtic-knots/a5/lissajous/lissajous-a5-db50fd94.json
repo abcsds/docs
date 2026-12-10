@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.176,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.929,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.935,
+  "thin_white": 0.235
+ },
+ "crossings": 17,
+ "family": "lissajous",
+ "gap_mm": 2.079,
+ "id": "lissajous-a5-db50fd94",
+ "params": {
+  "flip": 0,
+  "mode": "z",
+  "nx": 3,
+  "ny": 4,
+  "nz": 5,
+  "phi": 1.5707963267948966,
+  "pz": 0.7853981633974483,
+  "sy": 0.9
+ },
+ "plate": "a5",
+ "ribbon_mm": 6.929,
+ "seed": 2026,
+ "strands": 1,
+ "style": "contour"
+}

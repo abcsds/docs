@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.341,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.704,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.997,
+  "thin_white": 0.235
+ },
+ "crossings": 4,
+ "family": "polar",
+ "gap_mm": 1.411,
+ "id": "polar-s75-7052a122",
+ "params": {
+  "R": 4,
+  "corner": "round",
+  "flip": 0,
+  "h": 3.0,
+  "kind": "epi",
+  "r": 1,
+  "sy": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.704,
+ "seed": 2026,
+ "strands": 1,
+ "style": "beaded"
+}

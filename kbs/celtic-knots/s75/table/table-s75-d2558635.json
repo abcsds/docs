@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.332,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.588,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.235
+ },
+ "crossings": 9,
+ "family": "table",
+ "gap_mm": 1.2,
+ "id": "table-s75-d2558635",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 0.8,
+  "src": {
+   "moves": 2,
+   "name": "L9a34",
+   "r2": 0.25,
+   "seed": 9931
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.588,
+ "seed": 2026,
+ "strands": 2,
+ "style": "band"
+}

@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.121,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.797,
+  "ribbon_min": 3.2,
+  "rim": 3.849,
+  "small_islands": 0,
+  "thin_black": 0.487,
+  "thin_white": 0.0
+ },
+ "crossings": 42,
+ "family": "ring",
+ "gap_mm": 1.2,
+ "id": "ring-a6-3d45edfc",
+ "params": {
+  "angle": 50.0,
+  "breaks": [],
+  "hub": false,
+  "p": 2,
+  "profile": "tight",
+  "q": 14,
+  "rho": 0.65,
+  "twist": 0.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.797,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

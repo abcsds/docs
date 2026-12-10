@@ -1,0 +1,40 @@
+{
+ "carve": {
+  "ink_fraction": 0.233,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.539,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.996,
+  "thin_white": 0.235
+ },
+ "crossings": 3,
+ "family": "polar",
+ "gap_mm": 1.662,
+ "id": "polar-a6-5a8927ee",
+ "params": {
+  "corner": "round",
+  "flip": 0,
+  "harm": [
+   [
+    2,
+    1.0,
+    0.0
+   ],
+   [
+    -1,
+    0.3,
+    0.0
+   ]
+  ],
+  "kind": "fourier",
+  "sy": 0.65
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.539,
+ "seed": 2026,
+ "strands": 1,
+ "style": "band"
+}

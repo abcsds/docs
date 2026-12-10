@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.457,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.836,
+  "ribbon_min": 4.6,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 0.423,
+  "thin_white": 0.002
+ },
+ "crossings": 4,
+ "family": "plait",
+ "gap_mm": 2.051,
+ "id": "plait-l50-4839c93c",
+ "params": {
+  "angle": 45.0,
+  "aspect": 1.0,
+  "corner": "round",
+  "nx": 2,
+  "ny": 2
+ },
+ "plate": "l50",
+ "ribbon_mm": 6.836,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

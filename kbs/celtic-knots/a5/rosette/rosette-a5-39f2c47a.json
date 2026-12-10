@@ -1,0 +1,51 @@
+{
+ "carve": {
+  "ink_fraction": 0.1,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.591,
+  "ribbon_min": 3.2,
+  "rim": 3.747,
+  "small_islands": 0,
+  "thin_black": 0.383,
+  "thin_white": 0.001
+ },
+ "crossings": 27,
+ "family": "rosette",
+ "gap_mm": 1.2,
+ "id": "rosette-a5-39f2c47a",
+ "params": {
+  "angle": 45.0,
+  "breaks": [
+   [
+    "r",
+    1,
+    1,
+    "0"
+   ],
+   [
+    "r",
+    1,
+    3,
+    "1"
+   ],
+   [
+    "s",
+    0,
+    0,
+    "1"
+   ]
+  ],
+  "hub": false,
+  "p": 2,
+  "profile": "lin",
+  "q": 10,
+  "rho": 0.3,
+  "twist": -0.5
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.591,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

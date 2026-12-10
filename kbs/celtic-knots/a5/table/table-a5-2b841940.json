@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.297,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.088,
+  "ribbon_min": 3.5,
+  "rim": 3.482,
+  "small_islands": 0,
+  "thin_black": 0.187,
+  "thin_white": 0.022
+ },
+ "crossings": 14,
+ "family": "table",
+ "gap_mm": 1.908,
+ "id": "table-a5-2b841940",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 0.6,
+  "layout": "ortho-angular",
+  "soft": 0.275,
+  "src": {
+   "moves": 1,
+   "name": "L12n2077",
+   "r2": 0.25,
+   "seed": 1914
+  },
+  "stretch": 1.25
+ },
+ "plate": "a5",
+ "ribbon_mm": 6.36,
+ "seed": 2026,
+ "strands": 4,
+ "style": "band"
+}

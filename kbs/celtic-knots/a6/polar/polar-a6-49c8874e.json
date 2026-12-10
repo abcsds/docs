@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.151,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.229,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.912,
+  "thin_white": 0.249
+ },
+ "crossings": 4,
+ "family": "polar",
+ "gap_mm": 1.569,
+ "id": "polar-a6-49c8874e",
+ "params": {
+  "a": 1,
+  "corner": "round",
+  "d": 3,
+  "e": 0.5,
+  "flip": 0,
+  "kind": "rose",
+  "n": 2,
+  "sy": 1.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.229,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

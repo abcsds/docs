@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.119,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.691,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 2.283,
+  "thin_white": 0.257
+ },
+ "crossings": 2,
+ "family": "polar",
+ "gap_mm": 1.2,
+ "id": "polar-a5-1f5e4222",
+ "params": {
+  "R": 2,
+  "corner": "round",
+  "flip": 0,
+  "h": 1.6,
+  "kind": "epi",
+  "r": 1,
+  "sy": 1.0
+ },
+ "plate": "a5",
+ "ribbon_mm": 3.691,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

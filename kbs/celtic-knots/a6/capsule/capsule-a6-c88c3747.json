@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.192,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.244,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.455,
+  "thin_white": 0.235
+ },
+ "crossings": 25,
+ "family": "capsule",
+ "gap_mm": 1.2,
+ "id": "capsule-a6-c88c3747",
+ "params": {
+  "angle": 40.0,
+  "aspect": 1.43,
+  "door_state": "1",
+  "doors": 1,
+  "gap": 0.243,
+  "members": [
+   "grid-3x2"
+  ],
+  "outer": 1.9,
+  "pitch": 0.27,
+  "template": "medallion"
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.244,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

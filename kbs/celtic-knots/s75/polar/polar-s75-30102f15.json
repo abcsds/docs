@@ -1,0 +1,31 @@
+{
+ "carve": {
+  "ink_fraction": 0.223,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.493,
+  "ribbon_min": 6.2,
+  "rim": 3.002,
+  "small_islands": 0,
+  "thin_black": 1.588,
+  "thin_white": 0.0
+ },
+ "crossings": 5,
+ "family": "polar",
+ "gap_mm": 1.948,
+ "id": "polar-s75-30102f15",
+ "params": {
+  "R": 5,
+  "corner": "round",
+  "flip": 1,
+  "h": 0.3,
+  "kind": "hypo",
+  "r": 2,
+  "sy": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 6.493,
+ "seed": 2026,
+ "strands": 1,
+ "style": "double"
+}

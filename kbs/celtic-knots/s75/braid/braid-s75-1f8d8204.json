@@ -1,0 +1,39 @@
+{
+ "carve": {
+  "ink_fraction": 0.144,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.838,
+  "ribbon_min": 3.2,
+  "rim": 4.369,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.0
+ },
+ "crossings": 6,
+ "family": "braid",
+ "gap_mm": 1.451,
+ "id": "braid-s75-1f8d8204",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 0.6,
+  "layout": "ortho-angular",
+  "soft": 0.295,
+  "src": {
+   "word": [
+    -2,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2
+   ]
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.838,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.255,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.629,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.412,
+  "thin_white": 0.001
+ },
+ "crossings": 11,
+ "family": "table",
+ "gap_mm": 1.689,
+ "id": "table-a6-27a9c99c",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "moves": 2,
+   "name": "K11a105",
+   "r2": 0.25,
+   "seed": 4493
+  },
+  "stretch": 1.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.629,
+ "seed": 2026,
+ "strands": 1,
+ "style": "shadow"
+}

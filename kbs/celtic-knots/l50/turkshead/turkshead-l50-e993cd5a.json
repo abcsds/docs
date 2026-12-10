@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.159,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.951,
+  "ribbon_min": 3.2,
+  "rim": 3.927,
+  "small_islands": 0,
+  "thin_black": 1.169,
+  "thin_white": 0.0
+ },
+ "crossings": 3,
+ "family": "turkshead",
+ "gap_mm": 1.2,
+ "id": "turkshead-l50-e993cd5a",
+ "params": {
+  "a": 0.35,
+  "flip": 0,
+  "mode": "alt",
+  "p": 2,
+  "q": 3,
+  "sy": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.951,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

@@ -1,0 +1,40 @@
+{
+ "carve": {
+  "ink_fraction": 0.183,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.356,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.802,
+  "thin_white": 0.003
+ },
+ "crossings": 8,
+ "family": "tangle",
+ "gap_mm": 1.907,
+ "id": "tangle-a5-65415ac4",
+ "params": {
+  "layout": "packing",
+  "outer": 0,
+  "src": {
+   "kind": "montesinos",
+   "tangles": [
+    [
+     -1,
+     4
+    ],
+    [
+     -1,
+     4
+    ]
+   ]
+  },
+  "stretch": 1.4
+ },
+ "plate": "a5",
+ "ribbon_mm": 6.356,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.227,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.745,
+  "ribbon_min": 3.5,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 2.27,
+  "thin_white": 2.444
+ },
+ "crossings": 9,
+ "family": "fractal",
+ "gap_mm": 1.2,
+ "id": "fractal-s75-3f50d626",
+ "params": {
+  "angle": 50.0,
+  "breaks": "XXX11XXXXX1X",
+  "kind": "hanoi-2",
+  "outer": 1.9,
+  "rot": 90.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 3.745,
+ "seed": 2026,
+ "strands": 2,
+ "style": "shadow"
+}

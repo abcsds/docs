@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.331,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.891,
+  "ribbon_min": 3.5,
+  "rim": 3.558,
+  "small_islands": 0,
+  "thin_black": 0.478,
+  "thin_white": 0.029
+ },
+ "crossings": 14,
+ "family": "rosette",
+ "gap_mm": 1.459,
+ "id": "rosette-s75-dce974fb",
+ "params": {
+  "angle": 40.0,
+  "breaks": [],
+  "hub": true,
+  "p": 1,
+  "profile": "lin",
+  "q": 7,
+  "rho": 0.95,
+  "twist": 0.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 4.863,
+ "seed": 2026,
+ "strands": 1,
+ "style": "band"
+}

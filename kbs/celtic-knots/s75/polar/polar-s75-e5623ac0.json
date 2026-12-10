@@ -1,0 +1,45 @@
+{
+ "carve": {
+  "ink_fraction": 0.199,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.12,
+  "ribbon_min": 4.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.313,
+  "thin_white": 0.0
+ },
+ "crossings": 2,
+ "family": "polar",
+ "gap_mm": 1.536,
+ "id": "polar-s75-e5623ac0",
+ "params": {
+  "corner": "round",
+  "flip": 1,
+  "harm": [
+   [
+    1,
+    1.0,
+    0.0
+   ],
+   [
+    3,
+    0.45,
+    0.0
+   ],
+   [
+    5,
+    0.3,
+    2.443461
+   ]
+  ],
+  "kind": "fourier",
+  "sy": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 5.12,
+ "seed": 2026,
+ "strands": 1,
+ "style": "median"
+}

@@ -1,0 +1,35 @@
+{
+ "carve": {
+  "ink_fraction": 0.262,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 7.437,
+  "ribbon_min": 3.5,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.007
+ },
+ "crossings": 10,
+ "family": "table",
+ "gap_mm": 2.231,
+ "id": "table-a5-ea7f7c26",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 1.0,
+  "layout": "ortho-angular",
+  "soft": 0.221,
+  "src": {
+   "moves": 3,
+   "name": "L8n5",
+   "r2": 0.25,
+   "seed": 3063
+  },
+  "stretch": 1.2
+ },
+ "plate": "a5",
+ "ribbon_mm": 7.437,
+ "seed": 2026,
+ "strands": 3,
+ "style": "band"
+}

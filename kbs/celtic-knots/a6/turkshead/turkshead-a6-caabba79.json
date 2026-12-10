@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.146,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.764,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 1.307,
+  "thin_white": 0.235
+ },
+ "crossings": 8,
+ "family": "turkshead",
+ "gap_mm": 1.2,
+ "id": "turkshead-a6-caabba79",
+ "params": {
+  "a": 0.55,
+  "flip": 0,
+  "mode": "torus",
+  "p": 3,
+  "q": 4,
+  "sy": 0.7
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.764,
+ "seed": 2026,
+ "strands": 1,
+ "style": "thread"
+}

@@ -1,0 +1,29 @@
+{
+ "carve": {
+  "ink_fraction": 0.277,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 4.911,
+  "ribbon_min": 4.2,
+  "rim": 3.004,
+  "small_islands": 0,
+  "thin_black": 0.508,
+  "thin_white": 0.0
+ },
+ "crossings": 4,
+ "family": "plait",
+ "gap_mm": 1.473,
+ "id": "plait-l50-28519eaa",
+ "params": {
+  "angle": 50.0,
+  "aspect": 1.3333333333333333,
+  "corner": "round",
+  "nx": 2,
+  "ny": 2
+ },
+ "plate": "l50",
+ "ribbon_mm": 4.911,
+ "seed": 2026,
+ "strands": 2,
+ "style": "median"
+}

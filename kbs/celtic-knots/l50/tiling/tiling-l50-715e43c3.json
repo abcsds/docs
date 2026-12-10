@@ -1,0 +1,33 @@
+{
+ "carve": {
+  "ink_fraction": 0.227,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.962,
+  "ribbon_min": 3.2,
+  "rim": 3.932,
+  "small_islands": 0,
+  "thin_black": 0.341,
+  "thin_white": 0.001
+ },
+ "crossings": 12,
+ "family": "tiling",
+ "gap_mm": 1.2,
+ "id": "tiling-l50-715e43c3",
+ "params": {
+  "angle": 50.0,
+  "breaks": "",
+  "centre": 0,
+  "clip": "rect",
+  "h": 2.126,
+  "outer": 1.9,
+  "rot": 90.0,
+  "tiling": "V4.4.4.4",
+  "w": 2.126
+ },
+ "plate": "l50",
+ "ribbon_mm": 3.962,
+ "seed": 2026,
+ "strands": 3,
+ "style": "thread"
+}

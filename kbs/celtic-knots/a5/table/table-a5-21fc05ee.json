@@ -1,0 +1,32 @@
+{
+ "carve": {
+  "ink_fraction": 0.248,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 6.095,
+  "ribbon_min": 4.6,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.235,
+  "thin_white": 0.008
+ },
+ "crossings": 12,
+ "family": "table",
+ "gap_mm": 1.828,
+ "id": "table-a5-21fc05ee",
+ "params": {
+  "corner": "chamfer",
+  "cut_frac": 0.6,
+  "layout": "ortho-angular",
+  "soft": 0.275,
+  "src": {
+   "name": "L12a526"
+  },
+  "stretch": 1.4
+ },
+ "plate": "a5",
+ "ribbon_mm": 6.095,
+ "seed": 2026,
+ "strands": 2,
+ "style": "beaded"
+}

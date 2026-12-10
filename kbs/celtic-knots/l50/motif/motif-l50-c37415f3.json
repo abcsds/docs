@@ -1,0 +1,36 @@
+{
+ "carve": {
+  "ink_fraction": 0.339,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.486,
+  "ribbon_min": 4.6,
+  "rim": 3.001,
+  "small_islands": 0,
+  "thin_black": 0.339,
+  "thin_white": 0.007
+ },
+ "crossings": 3,
+ "family": "motif",
+ "gap_mm": 1.646,
+ "id": "motif-l50-c37415f3",
+ "params": {
+  "angle": 50.0,
+  "corner": "round",
+  "motif": "bowen",
+  "muts": [
+   [
+    "flip",
+    0,
+    "1"
+   ]
+  ],
+  "ring": false,
+  "stretch": 1.0
+ },
+ "plate": "l50",
+ "ribbon_mm": 5.486,
+ "seed": 2026,
+ "strands": 1,
+ "style": "beaded"
+}

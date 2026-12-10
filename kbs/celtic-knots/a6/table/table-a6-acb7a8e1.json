@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.106,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.741,
+  "ribbon_min": 3.2,
+  "rim": 4.821,
+  "small_islands": 0,
+  "thin_black": 0.235,
+  "thin_white": 0.001
+ },
+ "crossings": 9,
+ "family": "table",
+ "gap_mm": 1.722,
+ "id": "table-a6-acb7a8e1",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "L9n10"
+  },
+  "stretch": 1.2
+ },
+ "plate": "a6",
+ "ribbon_mm": 5.741,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}

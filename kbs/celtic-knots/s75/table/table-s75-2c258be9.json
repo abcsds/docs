@@ -1,0 +1,30 @@
+{
+ "carve": {
+  "ink_fraction": 0.235,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 5.83,
+  "ribbon_min": 4.2,
+  "rim": 3.003,
+  "small_islands": 0,
+  "thin_black": 0.236,
+  "thin_white": 0.001
+ },
+ "crossings": 6,
+ "family": "table",
+ "gap_mm": 1.749,
+ "id": "table-s75-2c258be9",
+ "params": {
+  "layout": "ortho",
+  "round_frac": 1.0,
+  "src": {
+   "name": "K6a2"
+  },
+  "stretch": 1.0
+ },
+ "plate": "s75",
+ "ribbon_mm": 5.83,
+ "seed": 2026,
+ "strands": 1,
+ "style": "median"
+}

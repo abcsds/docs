@@ -1,0 +1,45 @@
+{
+ "carve": {
+  "ink_fraction": 0.153,
+  "ok": true,
+  "preset": "beginner",
+  "ribbon": 3.42,
+  "ribbon_min": 3.2,
+  "rim": 3.0,
+  "small_islands": 0,
+  "thin_black": 0.571,
+  "thin_white": 0.235
+ },
+ "crossings": 10,
+ "family": "ring",
+ "gap_mm": 1.2,
+ "id": "ring-a6-df38728d",
+ "params": {
+  "angle": 50.0,
+  "breaks": [
+   [
+    "r",
+    0,
+    0,
+    "0"
+   ],
+   [
+    "r",
+    0,
+    2,
+    "1"
+   ]
+  ],
+  "hub": false,
+  "p": 2,
+  "profile": "tight",
+  "q": 4,
+  "rho": 0.4,
+  "twist": 0.0
+ },
+ "plate": "a6",
+ "ribbon_mm": 3.42,
+ "seed": 2026,
+ "strands": 2,
+ "style": "thread"
+}
